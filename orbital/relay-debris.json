@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "mesh": "meshes/furniture-kit/kitchenfridge.glb",
+    "sha256": "8af4f4bbb1b5525ad8226e97926a5af60fa8fb20a3cb74dbda5328a9d320dbab",
+    "vertices": 384,
+    "triangles": 250,
+    "model_extents_at_unit_contact_radius": [
+      0.8138870658511068,
+      1.7413397714213756,
+      0.5525609871375537
+    ]
+  },
+  {
+    "id": 2,
+    "mesh": "meshes/furniture-kit/toaster.glb",
+    "sha256": "38c1fb7b122be9997758c8ee855d87f28014cf282f24d66d39f4e8d8b236d2af",
+    "vertices": 346,
+    "triangles": 220,
+    "model_extents_at_unit_contact_radius": [
+      1.5070333493453647,
+      1.0421876487031152,
+      0.8016828480462604
+    ]
+  }
+]
