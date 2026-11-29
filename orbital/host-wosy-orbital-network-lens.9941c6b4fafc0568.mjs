@@ -17,9 +17,9 @@ import {visorCue,bindDebrisKeys} from "./debris-visor.ced65e21d8ad2cc8.mjs";
 import {createGameEntry,requestsWosy} from "./game-entry-default-wosy.09426d2c797a1397.mjs";
 const gameEntry=createGameEntry(window);
 let entryAwaitingFrame=false,wosyWall=null,apple=null,appleElapsed=0,appleClockAt=null,appleInView=null,appleRadius=0,appleWasVisible=false,appleLastDrawAge=-1;
-import {createFreeTouches, boundZoom, wheelZoom, waypointZoom, magnifiedOptics} from "./visor-zoom.cff9b279657d457f.mjs";
+import {createFreeTouches,wheelPixels,magnifiedOptics} from "./visor-lens-events.3270595fade2110c.mjs";
 import {targetSurface,pickFragment,bindEquipment,equipmentPicker} from "./equipment-pick.56a3198358e42612.mjs";
-import {hudText,flightStatusText,equipmentInstruction} from "./hud-text-cartridge.f79b23e6989bd220.mjs";
+import {hudText,flightStatusText,equipmentInstruction} from "./hud-text-cooling-remap.2a92eb3be3e64da7.mjs";
 import {reentryGlow} from "./reentry-glow.b934ac302e0ea400.mjs";
 import {earthDetail} from "./earth-detail.ec4d1dc5aee98554.mjs";
 import {exteriorSky} from "./exterior-sky.cdc104dc0f9accba.mjs";
@@ -995,8 +995,7 @@ function bakeBackdrop(bind,w,h,orbit){
 const zoomHud=$("visor-zoom");
 let visorZoom=1,zoomTimer;
 function hideZoom(){clearTimeout(zoomTimer);zoomHud.hidden=true;}
-function setVisorZoom(value,notify=true){
- const next=boundZoom(value);
+function applyLens(next,notify=true){
  if(next===visorZoom)return;
  visorZoom=next;worldVersion++;skyDetailEpoch++;pickFrame=null;
  if(notify&&active&&canPlay()){
@@ -1008,14 +1007,14 @@ function setVisorZoom(value,notify=true){
   clearTimeout(zoomTimer);zoomTimer=setTimeout(hideZoom,1200);
  }
 }
-const freeTouches=createFreeTouches(()=>visorZoom,next=>setVisorZoom(next));
+const freeTouches=createFreeTouches(()=>visorZoom,next=>applyLens(engine.interface_lens(1,next)));
 const waypoint=$("waypoint"),waypointSymbol=["◇","▸","◂","▴","▾"];
 let lastWaypoint=0,lastWaypointX=0,lastWaypointY=0,lastWaypointEdge=0;
 function updateWaypoint(){
  const route=active&&canPlay()?visual[60]:0;
  if(route!==lastWaypoint){waypoint.hidden=route===0;lastWaypoint=route;}
  if(!route)return;
- const [x,y,edge]=waypointZoom(visual[61],visual[62],visual[63],visorZoom);
+ const [x,y,edge]=visual.subarray(61,64);
  if(x!==lastWaypointX||y!==lastWaypointY){
   waypoint.style.left=(50+50*x)+"%";waypoint.style.top=(50-50*y)+"%";
   lastWaypointX=x;lastWaypointY=y;
@@ -1311,7 +1310,7 @@ function hud(){
  const eva=frame[15]===1;
  engine.hud_view();
  const [speed,driftAngle,showDrift,isEntry,lost,,,flightStatus]=hudRow;
- const view=hudText(hudRow,frame[16]);
+ const view=hudText(hudRow,frame[16],coarseShadow);
  if(hudRow[8]!==lastEquipmentId||active!==lastHudActive){
   lastEquipmentId=hudRow[8];lastHudActive=active;worldVersion++;
  }
@@ -1554,8 +1553,7 @@ function dragDistance(e,start){return Math.hypot(e.clientX-start.startX,e.client
 function clear(){engine?.input_clear();clearPointers();}
 canvas.addEventListener("wheel",e=>{
  if(!active||!canPlay()||e.metaKey||e.altKey||!Number.isFinite(e.deltaY)||!e.deltaY||!e.cancelable)return;
- const next=wheelZoom(visorZoom,e.deltaY,e.deltaMode,canvas.clientHeight);
- e.preventDefault();setVisorZoom(next);
+ e.preventDefault();applyLens(engine.interface_lens(2,wheelPixels(e.deltaY,e.deltaMode,canvas.clientHeight)));
 },{passive:false});
 canvas.addEventListener("pointerdown",e=>{
  if(!active||e.button!==0)return;
@@ -1667,7 +1665,7 @@ function enter(which,preview=false){
  clearDriftProjection();
  appleElapsed=0;appleClockAt=null;
  if(wallView)dismissWosyIntro();
- hideZoom();setVisorZoom(1,false);
+ hideZoom();applyLens(engine.interface_lens(3,0),false);
  clear();engine.input_advance(0,0);if(which===2)engine.select_reentry();else engine.select_deck(which);engine.tick(0,0,0,0);
  active=true;last=performance.now();$("intro").hidden=true;hud();
  if(which===1&&!preview)relayReadiness.request();
@@ -1761,7 +1759,7 @@ function shadowBuffer(size){
  }
 try{
  if(!gl)throw Error("WebGL 2 is required to render the station.");
- const response=await fetch(new URL("./orbital-wosy-network.4c53da65439155ed.wasm",import.meta.url));
+ const response=await fetch(new URL("./orbital-wosy-network.b58a7378b98f4b0d.wasm",import.meta.url));
  if(!response.ok)throw Error("The station engine could not be downloaded.");
  const {instance}=await WebAssembly.instantiate(await response.arrayBuffer(),{
   orbital:{
@@ -1780,7 +1778,7 @@ try{
   wasi_snapshot_preview1:{proc_exit(n){throw Error("Station exited: "+n);}}
  });
  engine=instance.exports;
- for(const key of ["interface_command","interface_actions","context_action","mission_message","mission_target","opening_prop","scan_contacts","scan_value","spare_descriptor","world_use_ray","field_debris_count","field_debris"])if(typeof engine[key]!=="function")throw Error("The station engine is missing "+key+".");
+ for(const key of ["interface_command","interface_actions","context_action","interface_lens","mission_message","mission_target","opening_prop","scan_contacts","scan_value","spare_descriptor","world_use_ray","field_debris_count","field_debris"])if(typeof engine[key]!=="function")throw Error("The station engine is missing "+key+".");
  avatarRig=bindAvatarRig(engine,produce=>{rigRow=null;produce();return rigRow;});engine._start();engine.celestial_profile();engine.material_profile();
  orbitalSun=skyArt.subarray(0,3);
  const sun=sunShader(skyArt);

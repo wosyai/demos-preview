@@ -6,7 +6,7 @@ const initial="Follow the lit rails to the coolant cartridge cradle. Counterthru
 const approach=rail=>"Approach the "+rail.toLowerCase();
 const findHatch=side=>["Return to the airlock",`Look ${side} to find the round hatch. Slow down before gripping.`,`Look ${side}`,`Look ${side} to find hatch`];
 const messages=[
- (rail,showTouch)=>[approach(rail),initial,"Too far",showTouch?"Left: move / Right: up-down / Drag: look":"Drift to lit rail"],
+ (rail,showTouch)=>[approach(rail),initial,"Too far",showTouch?"Left: strafe / rise / fall. Right: forward / back. Drag to look.":"Drift to lit rail"],
  ["Letting go","Clear the rail before flying onward.","Letting go"],
  rail=>[rail+" secured","Let go to stay put, or use Push off to travel under the rail.","Let go"],
  ["Gripping the rail","Your drift is arrested.","Grip rail"],
@@ -69,11 +69,11 @@ function counter(vertical,along,side,action){
  if(vertical)return "Aim "+(vertical<0?"below":"above")+" drift";
  return action+" "+[along<0?"back":along>0?"forward":"",side<0?"left":side>0?"right":""].filter(Boolean).join(" + ");
 }
-export function hudText(row,leg){
+export function hudText(row,leg,coarse=false){
  const [, , , , ,showFirstLookHint,copyIntent]=row;
  const [message,section,marker,aimAction,vertical,along,side,flags]=row.subarray(15);
  const entry=messages[message];
- let [objective,tip,action,short=""]=typeof entry==="function"?entry(rails[leg],Boolean(showFirstLookHint)):entry;
+ let [objective,tip,action,short=""]=typeof entry==="function"?entry(rails[leg],Boolean(showFirstLookHint&&coarse)):entry;
  if(aimAction)action=signedAim[aimAction];
  if(copyIntent===1){
   short=counter(vertical,along,side,"Thrust");
