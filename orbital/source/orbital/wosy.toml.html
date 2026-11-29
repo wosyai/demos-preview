@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wosy.toml · Orbital source</title><link rel="stylesheet" href="../source.725.css">
+<body><header><a href="../index.html">Orbital source</a><nav aria-label="Orbital"><a href="../../network.html">Game ↗</a><a href="../engine-source.zip" download>Download source</a></nav></header>
+<main><p><a href="../index.html">All files</a></p><h1 class="file-name">orbital/wosy.toml</h1>
+ <p class="build">90 lines · 2,356 bytes · <a href="../files/orbital/wosy.toml" download>Download file</a></p>
+ <pre tabindex="0" aria-label="orbital/wosy.toml source code"><code>[package]
+name = &quot;orbital&quot;
+default_target = &quot;app&quot;
+
+[comments]
+categories = []
+
+[builders.web]
+command = [&quot;python3&quot;, &quot;./build-wasm.py&quot;]
+args = []
+toolchain_identity = &quot;llvm-18.1.8;wosy-orbital-browser-v1&quot;
+
+[runners.web]
+command = [&quot;node&quot;, &quot;./verify-wasm.mjs&quot;]
+args = []
+
+[targets.app]
+root = &quot;engine.w&quot;
+
+[targets.app.artifacts.main]
+artifact = &quot;Main&quot;
+
+[targets.app.artifacts.main.profiles.dev]
+backend = &quot;llvm&quot;
+output = &quot;wasm-wasip1&quot;
+builder = &quot;web&quot;
+run_runner = &quot;web&quot;
+
+[targets.app.artifacts.main.profiles.dev.exports]
+reset = &quot;reset&quot;
+tick = &quot;tick&quot;
+select_deck = &quot;select_deck&quot;
+select_arm = &quot;select_arm&quot;
+set_thrust = &quot;set_thrust&quot;
+set_rotator = &quot;set_rotator&quot;
+select_reentry = &quot;select_reentry&quot;
+camera_clip = &quot;camera_clip&quot;
+hud_code = &quot;hud_code&quot;
+scenery_motion = &quot;scenery_motion&quot;
+entry_flow = &quot;entry_flow&quot;
+project_visual = &quot;project_visual&quot;
+forward_marker = &quot;forward_marker&quot;
+camera_mode = &quot;camera_mode&quot;
+globe_tiles = &quot;globe_tiles&quot;
+reentry_shell = &quot;reentry_shell&quot;
+reentry_visual = &quot;reentry_visual&quot;
+input_key = &quot;input_key&quot;
+input_action = &quot;input_action&quot;
+input_clear = &quot;input_clear&quot;
+input_release = &quot;input_release&quot;
+input_pointer = &quot;input_pointer&quot;
+input_stick = &quot;input_stick&quot;
+input_status = &quot;input_status&quot;
+input_advance = &quot;input_advance&quot;
+quality_adapt = &quot;quality_adapt&quot;
+quality_plan = &quot;quality_plan&quot;
+quality_shadow = &quot;quality_shadow&quot;
+hud_view = &quot;hud_view&quot;
+equipment_activate = &quot;equipment_activate&quot;
+network_status = &quot;network_status&quot;
+network_select = &quot;network_select&quot;
+network_shape = &quot;network_shape&quot;
+debris_control = &quot;debris_control&quot;
+debris_status = &quot;debris_status&quot;
+debris_pose = &quot;debris_pose&quot;
+relay_effects = &quot;relay_effects&quot;
+relay_render_ready = &quot;relay_render_ready&quot;
+eva_leg_sample = &quot;eva_leg_sample&quot;
+eva_boot_limit = &quot;eva_boot_limit&quot;
+kit_status = &quot;kit_status&quot;
+kit_take = &quot;kit_take&quot;
+network_release = &quot;network_release&quot;
+network_route = &quot;network_route&quot;
+celestial_profile = &quot;celestial_profile&quot;
+draw_plan = &quot;draw_plan&quot;
+sky_plan = &quot;sky_plan&quot;
+globe_request = &quot;globe_request&quot;
+globe_retry = &quot;globe_retry&quot;
+material_profile = &quot;material_profile&quot;
+avatar_grip = &quot;avatar_grip&quot;
+avatar_approach = &quot;avatar_approach&quot;
+avatar_facing = &quot;avatar_facing&quot;
+avatar_mmu = &quot;avatar_mmu&quot;
+avatar_mmu_grasps = &quot;avatar_mmu_grasps&quot;
+avatar_elbow = &quot;avatar_elbow&quot;
+avatar_grasp_style = &quot;avatar_grasp_style&quot;
+avatar_training_wrist = &quot;avatar_training_wrist&quot;
+
+[targets.app.profiles.dev]
+main_artifact = &quot;main&quot;
+</code></pre></main></body></html>
