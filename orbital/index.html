@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Orbital / Kestrel Station</title><link rel="stylesheet" href="style.3142f453052d8009.css"><script type="module" src="host.a07342ef0cdd392d.mjs"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Orbital / Kestrel Station</title><link rel="stylesheet" href="style.bef712c2436ea4ba.css"><script type="module" src="host.44a606ea405d9c5e.mjs"></script></head>
 <body><main aria-label="Orbital station simulator">
 <canvas id="view" aria-label="Kestrel Station view. Click or tap highlighted equipment. E selects equipment in the center of the view." tabindex="0"></canvas>
 <header><div class="lockup"><div class="orb" aria-hidden="true">◉</div><div><strong>ORBITAL</strong><small>KESTREL STATION</small></div></div><div class="telemetry"><span aria-hidden="true"></span><b id="systems">SYSTEMS ONLINE</b><button id="menu" aria-label="Pause exercise" title="Pause exercise">☰</button><button id="camera" aria-label="Switch to third-person camera" title="Switch camera" disabled>▣</button><button id="reset" aria-label="Reset exercise" title="Reset exercise">↺</button></div></header>
 <section class="task visor-instructions" id="visor-instructions" hidden><small id="exercise">EVA / 1 OF 3</small><strong id="objective" aria-live="polite">Approach the airlock rail</strong><p id="help">Tap forward thrust. Tap opposite thrust to slow down.</p><p id="compact-help" hidden></p><p id="equipment-prompt" hidden></p></section>
 <span id="waypoint" aria-hidden="true" hidden>◇</span>
 <div id="reticle" class="cross" aria-hidden="true">+</div>
-<div class="touch" aria-label="Touch flight controls">
- <div class="thumb-zone" id="move-stick" aria-label="Drag left side to thrust"></div>
- <div class="thumb-zone" id="look-stick" aria-label="Drag right side to look"></div>
+<div class="touch" id="touch-controls" aria-label="Touch flight controls" hidden>
+ <div class="thumb-zone" id="move-stick" aria-label="Drag for lateral or forward and backward thrust"><span aria-hidden="true">✥</span></div>
+ <div class="thumb-zone" id="elevation-stick" aria-label="Drag vertically for up or down thrust"><span aria-hidden="true">↕</span></div>
 </div>
 <footer id="controls"><b id="flight-keys">WASD <span>left thrust</span> · ↑↓←→ <span>right look</span> · SPACE / C <span>vertical</span> · SHIFT <span>fine</span> · CLICK / E <span>select equipment</span></b><b id="entry-keys" hidden>DRAG <span>look</span> · CAMERA <span>switch view</span> · RESET <span>replay</span></b></footer>
 <div id="flight-instrument" class="flight-instrument" aria-hidden="true" hidden><span id="jet"></span><b id="flight-speed"></b><span id="drift-vector"></span></div>
