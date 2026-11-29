@@ -1,5 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Orbital / Kestrel Station</title><script>(()=>{if(new URLSearchParams(location.search).get("entry")!=="wosy")return;const root=document.documentElement;root.dataset.wosyOpening="loading";document.addEventListener("error",event=>{if(event.target?.tagName!=="SCRIPT"||event.target.type!=="module"||root.dataset.wosyOpening!=="loading")return;const status=document.getElementById("wosy-opening-status");if(status){status.textContent="Orbital could not load. Reload to try again.";root.dataset.wosyOpening="error";}},true);})();</script><style>#wosy-loading{display:none}html[data-wosy-opening] #intro{display:none!important}</style><link rel="stylesheet" href="style.9b0ff61b8d6089dc.css"><script type="module" src="plaque-entry.923cd69d321dd5b0.mjs"></script><link rel="stylesheet" href="network-visor.4b1380ba85a2801f.css"><link rel="stylesheet" href="relay-readiness.73af168715c3815e.css"><link rel="stylesheet" href="visor-instrument.e6570ef4bbb437a0.css"><link rel="stylesheet" href="wosy-plaque.bdda15b14bff303c.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Orbital / Kestrel Station</title><script>(()=>{if(new URLSearchParams(location.search).get("entry")!=="wosy")return;const root=document.documentElement;root.dataset.wosyOpening="loading";document.addEventListener("error",event=>{if(event.target?.tagName!=="SCRIPT"||event.target.type!=="module"||root.dataset.wosyOpening!=="loading")return;const status=document.getElementById("wosy-opening-status");if(status){status.textContent="Orbital could not load. Reload to try again.";root.dataset.wosyOpening="error";}},true);})();</script><style>#wosy-loading{display:none}html[data-wosy-opening] #intro{display:none!important}</style><link rel="stylesheet" href="style.9b0ff61b8d6089dc.css"><script type="module" src="plaque-charcoal-entry.e954bd2b2050705e.mjs"></script><link rel="stylesheet" href="network-visor.4b1380ba85a2801f.css"><link rel="stylesheet" href="relay-readiness.73af168715c3815e.css"><link rel="stylesheet" href="visor-instrument.e6570ef4bbb437a0.css"><link rel="stylesheet" href="wosy-plaque.bdda15b14bff303c.css"><style>@font-face{font-family:Wosy Chassis;src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:swap}
+html[data-wosy-opening],html[data-wosy-opening] body,html[data-wosy-opening] main{background:#101010}
+html[data-wosy-opening] #wosy-loading{
+ background:#101010;color:#f2f2eb;font:600 1rem/1.4 "Wosy Chassis",system-ui,sans-serif;
+ background-image:radial-gradient(ellipse at 42% 40%,#191919,transparent 70%);
+}
+#wosy-loading .wosy-loading-board{
+ width:min(100%,28rem);padding:clamp(1.35rem,5vw,2.25rem);background:transparent;
+ border:0;box-shadow:none;
+}
+#wosy-loading h1{
+ margin:0 0 .43em;font:600 clamp(3rem,11vw,5rem)/.9 "Wosy Chassis",system-ui,sans-serif;letter-spacing:-.06em;
+}
+#wosy-loading h1+p{color:#f5d34a;font-size:clamp(1.05rem,3.8vw,1.38rem);margin:.25rem 0 1.35rem}
+#wosy-loading #wosy-opening-status{
+ color:#c9c8c0;border-top:1px solid #515151;padding-top:.85rem;margin:0 0 1.05rem;
+}
+html[data-wosy-opening="error"] #wosy-loading #wosy-opening-status{color:#f2f2eb}
+#wosy-loading a{
+ color:#f5d34a;text-decoration:underline;text-underline-offset:.24em;margin:0 1rem .5rem 0;display:inline-block
+}
+#wosy-loading a[hidden]{display:none}
+#wosy-loading a:focus-visible{outline:2px solid #f5d34a;outline-offset:4px}
+main[data-wosy-intro] #controls{
+ width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important;
+ padding:0!important;margin:-1px!important;border:0!important;pointer-events:none!important;
+}
+</style></head>
 <body><main aria-label="Orbital station simulator">
 <p hidden class="plaque-semantic" id="wosy-plaque-summary"></p><a hidden class="plaque-semantic" id="wosy-plaque-link" href="https://github.com/wosyai/lang" target="_blank" rel="noopener" aria-describedby="wosy-plaque-summary"></a><canvas id="view" aria-label="Kestrel Station view. Click or tap highlighted equipment. E selects equipment in the center of the view." tabindex="0"></canvas>
 <header><div class="lockup"><div class="orb" aria-hidden="true">◉</div><div><strong>ORBITAL</strong><small>KESTREL STATION</small></div></div><div class="telemetry"><span aria-hidden="true"></span><b id="systems">SYSTEMS ONLINE</b><button id="menu" aria-label="Pause exercise" title="Pause exercise">☰</button><button id="camera" aria-label="Switch to third-person camera" title="Switch camera" disabled>▣</button><button id="reset" aria-label="Reset exercise" title="Reset exercise">↺</button></div></header>
@@ -17,4 +44,4 @@
 <button id="coast" class="coast" type="button" aria-pressed="false" hidden>Coast ×120</button>
 <div id="intro"><section><small>KESTREL STATION · EVA PROGRAM</small><h1>Orbital<span>.</span></h1><p>Step outside Kestrel Station. Cross the starboard truss and secure a cargo bay latch. Use three handholds to control your drift.</p><button id="start" disabled>Begin spacewalk <span aria-hidden="true">↗</span></button><button id="training" disabled>Indoor training</button><button id="reentry" disabled>Reentry scenario</button><div id="launch-settings"><label class="quality-label" for="render-quality">Resolution <select id="render-quality"><option value="auto">Auto</option><option value="full">Full detail</option></select></label></div><p id="error" role="alert"></p></section></div>
 <dialog id="pause" aria-labelledby="pause-heading"><h2 id="pause-heading">Exercise paused</h2><button id="resume" type="button" autofocus>Resume</button><button id="pause-restart" type="button">Restart exercise</button><div id="pause-settings"></div></dialog>
-<section id="wosy-loading" aria-label="Wosy"><div class="wosy-loading-board"><h1>Wosy</h1><p>A programming language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Loading Orbital…</p><a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a><a id="wosy-opening-fallback" href="./network.html" hidden>Open Orbital without the plaque</a></div></section></main></body></html>
+<section id="wosy-loading" aria-label="Wosy"><div class="wosy-loading-board"><h1>Wosy</h1><p>A language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Loading Orbital…</p><a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a><a id="wosy-opening-fallback" href="./network.html" hidden>Open Orbital without the plaque</a></div></section></main></body></html>
