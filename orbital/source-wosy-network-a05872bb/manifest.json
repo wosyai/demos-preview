@@ -1,0 +1,162 @@
+{
+  "entry": "orbital/engine.w",
+  "wasm": "../orbital-wosy-network.a05872bb913b9623.wasm",
+  "wasm_sha256": "a05872bb913b9623a47eb66e115ed7a839d3a7948f83b1f404f1693a0a918730",
+  "files": [
+    {
+      "path": "BUILD.md",
+      "sha256": "8530861dcb09b666cea8a46370a5bf1439850e3588d84df36ef17e76aeaf9d25",
+      "bytes": 1466
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "credits/APOLLO-LICENSE.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    {
+      "path": "credits/APOLLO-NOTICE.txt",
+      "sha256": "40949f5c773adc2085eb9cdb246d6b572fd3b71ca392459d9efb56e5842a7e1b",
+      "bytes": 1341
+    },
+    {
+      "path": "credits/EVA-ART.md",
+      "sha256": "3bd94093aa2750706e233ffe7382a3c1deea7b3c1291c0864362a2d4ab9d645a",
+      "bytes": 5702
+    },
+    {
+      "path": "credits/KENNEY-APPLE.txt",
+      "sha256": "32a081c2035dd4db47d850c83244da048165f0e53d71c076b76c1afc0590bc7f",
+      "bytes": 711
+    },
+    {
+      "path": "credits/KENNEY-RELAY-LICENSE.txt",
+      "sha256": "32a081c2035dd4db47d850c83244da048165f0e53d71c076b76c1afc0590bc7f",
+      "bytes": 711
+    },
+    {
+      "path": "credits/NETWORK-DEBRIS.txt",
+      "sha256": "825721eb9df12c764909a6475b4daf4fbba3db43e2ad9f40626ed83d88b8d260",
+      "bytes": 507
+    },
+    {
+      "path": "orbital/ambient-field.w",
+      "sha256": "17b45fc5b6837c0fb15a61ac20542a08063887f9f43ea1e426d986862e6587df",
+      "bytes": 2576
+    },
+    {
+      "path": "orbital/avatar-kinematics.w",
+      "sha256": "966298162fc49ba0f5f84b29715c4368ec1f6a92eb10ee02d9910f674a8e4dd7",
+      "bytes": 11247
+    },
+    {
+      "path": "orbital/build-wasm.py",
+      "sha256": "0e33753708dfeed6035b1ecdabf37a68aebb361af958c2aec1f1eb73d8300626",
+      "bytes": 2511
+    },
+    {
+      "path": "orbital/constellation.w",
+      "sha256": "55224742a0592d0c2d948e5e5a355698da00313b69f34d534c937604f2e3c280",
+      "bytes": 4391
+    },
+    {
+      "path": "orbital/controls.w",
+      "sha256": "d0456adf3d42a8ff0f9a75374490d734fcc9b8cafa89b419b007c7f55163b2d5",
+      "bytes": 2692
+    },
+    {
+      "path": "orbital/debris.w",
+      "sha256": "51c576fbf8bad13be18edd061455467d9ccf7a4e122d7537967e69a300f7921d",
+      "bytes": 4903
+    },
+    {
+      "path": "orbital/engine.w",
+      "sha256": "6460bc46510f6f49669a456027de5f8f02bb3d59daadf4851d5c063abbcb3e46",
+      "bytes": 217274
+    },
+    {
+      "path": "orbital/entry-presentation.w",
+      "sha256": "77fbe75dca94087a84201f39943cbf72ddd3591f4265ceb60c0752d482d8ef83",
+      "bytes": 1991
+    },
+    {
+      "path": "orbital/eva-contact.w",
+      "sha256": "22987ee5e9d96313c7f133dfdaa5a583a077fb41822086d9e38679cdb15a951d",
+      "bytes": 23884
+    },
+    {
+      "path": "orbital/eva-object-animation.w",
+      "sha256": "3bce2cf4825a055609d63d66f2fc099dad4a99685e40d99a90660ee90bc37dc6",
+      "bytes": 3728
+    },
+    {
+      "path": "orbital/eva_legs.w",
+      "sha256": "f9ee966aa83f9ff672f545c77ad22bde76b4dbe7b6e74e4d5ac7476e304f6688",
+      "bytes": 1570
+    },
+    {
+      "path": "orbital/field-motion.w",
+      "sha256": "a7695ae3894b83de23a4ced9f5d7befa260377a717c2a8cbea2f39df46fba00f",
+      "bytes": 8998
+    },
+    {
+      "path": "orbital/globe-tiles.w",
+      "sha256": "a7bfe4adf70dd658d78269fb8a38246e583aa171bf6eda0cae5bb206f6e2b00e",
+      "bytes": 6216
+    },
+    {
+      "path": "orbital/hud.w",
+      "sha256": "4fe53e99fd05784024b1f982a52bc9879867da9e6576a918f37ab9acbfe38572",
+      "bytes": 10024
+    },
+    {
+      "path": "orbital/indexed-pack.w",
+      "sha256": "8ed455928f3a8c99ea0e8d7cf13f9b7160f48235fdb77fa4d132ad6dc98b49ed",
+      "bytes": 5864
+    },
+    {
+      "path": "orbital/presentation.w",
+      "sha256": "fce2da6b2d3ea06003813218b02d15ec7082756b48610dbf62dc4fca13e1b246",
+      "bytes": 1850
+    },
+    {
+      "path": "orbital/render-budget.w",
+      "sha256": "78df572626d25590c7e5b320aad507c838f163732683b16b6be6cbb8aa4d3f1c",
+      "bytes": 1641
+    },
+    {
+      "path": "orbital/sky-art.w",
+      "sha256": "b69607d0352316811d998a8125796567ff4e946e2a76b7ed4c7d2c41a2a3fa99",
+      "bytes": 972
+    },
+    {
+      "path": "orbital/spatial.w",
+      "sha256": "ae6991a04bb08a80c87ccbe62b0e7629f619fa2597cc605ba1b5e2c24a95f8ad",
+      "bytes": 3374
+    },
+    {
+      "path": "orbital/station-material.w",
+      "sha256": "68cb09c168940f3a7d0d63a432faf1843e9774025aa06002a3f980216b5e5cdb",
+      "bytes": 1748
+    },
+    {
+      "path": "orbital/station.w",
+      "sha256": "0b9ba795e3c164978f28abd573ec64478b978d1d8b934df183faf3f630dfbd4f",
+      "bytes": 9593
+    },
+    {
+      "path": "orbital/wosy.toml",
+      "sha256": "de1b3aa121f6fa45d13e4cfe35ef33e03462d654b2a3e3a3d5a4130f77473a08",
+      "bytes": 3776
+    },
+    {
+      "path": "tools/start.ll",
+      "sha256": "c36bb5b3494e771921cb7878efb639bbf5b058591b9cece2ee74ad75b5af4f58",
+      "bytes": 147
+    }
+  ]
+}
