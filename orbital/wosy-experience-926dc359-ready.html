@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Wosy — A language for agents</title><meta name="description" content="Explore Wosy through an interactive station simulation in WebAssembly."><script>(()=>{const q=new URLSearchParams(location.search);if(q.get("entry")==="orbital"||q.get("suit")==="procedural"){document.title="Orbital / Kestrel Station";return;}const root=document.documentElement;root.dataset.wosyBrand="";root.dataset.wosyOpening="loading";document.addEventListener("error",event=>{if(event.target?.tagName!=="SCRIPT"||event.target.type!=="module"||root.dataset.wosyOpening!=="loading")return;const status=document.getElementById("wosy-opening-status");if(status){status.textContent="Wosy could not load the station view. Reload to try again.";root.dataset.wosyOpening="error";}},true);})();</script><style>#wosy-loading{display:none}html[data-wosy-opening] #intro{display:none!important}</style><link rel="stylesheet" href="style.9b0ff61b8d6089dc.css"><script type="module" src="wosy-ready-entry.45741011a721a716.mjs"></script><link rel="stylesheet" href="network-visor.4b1380ba85a2801f.css"><link rel="stylesheet" href="relay-readiness.73af168715c3815e.css"><link rel="stylesheet" href="visor-instrument.e6570ef4bbb437a0.css"><link rel="stylesheet" href="wosy-plaque.bdda15b14bff303c.css"><style>@font-face{font-family:Wosy Chassis;src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:swap}
+html[data-wosy-opening],html[data-wosy-opening] body,html[data-wosy-opening] main{background:#101010}
+html[data-wosy-opening] #wosy-loading{
+ background:#101010;color:#f2f2eb;font:600 1rem/1.4 "Wosy Chassis",system-ui,sans-serif;
+ background-image:radial-gradient(ellipse at 42% 40%,#191919,transparent 70%);
+}
+#wosy-loading .wosy-loading-board{
+ width:min(100%,28rem);padding:clamp(1.35rem,5vw,2.25rem);background:transparent;
+ border:0;box-shadow:none;
+}
+#wosy-loading h1{
+ margin:0 0 .43em;font:600 clamp(3rem,11vw,5rem)/.9 "Wosy Chassis",system-ui,sans-serif;letter-spacing:-.06em;
+}
+#wosy-loading h1+p{color:#f5d34a;font-size:clamp(1.05rem,3.8vw,1.38rem);margin:.25rem 0 1.35rem}
+#wosy-loading #wosy-opening-status{
+ color:#c9c8c0;border-top:1px solid #515151;padding-top:.85rem;margin:0 0 1.05rem;
+}
+html[data-wosy-opening="error"] #wosy-loading #wosy-opening-status{color:#f2f2eb}
+#wosy-loading a{
+ color:#f5d34a;text-decoration:underline;text-underline-offset:.24em;margin:0 1rem .5rem 0;display:inline-block
+}
+#wosy-loading a[hidden]{display:none}
+#wosy-loading a:focus-visible{outline:2px solid #f5d34a;outline-offset:4px}
+main[data-wosy-intro] #controls{
+ width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important;
+ padding:0!important;margin:-1px!important;border:0!important;pointer-events:none!important;
+}
+
+:is(#wosy-plaque-link,#wosy-start-action):not([hidden]){
+ position:fixed;z-index:2;margin:0;padding:0;overflow:hidden;white-space:nowrap;
+ color:transparent;background:transparent;text-decoration:none;cursor:pointer;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;
+}
+:is(#wosy-plaque-link,#wosy-start-action)[hidden]{display:none}
+:is(#wosy-plaque-link,#wosy-start-action):focus-visible{outline:none}
+#wosy-loading .wosy-loading-board{margin:auto}
+
+#wosy-start-action{border:0;appearance:none}
+html[data-wosy-brand] header .lockup{display:none!important}
+html[data-wosy-brand] header{justify-content:flex-end}
+main:is([data-wosy-session="ready"],[data-wosy-session="starting"])>:is(header,.task,.touch,#flight-instrument,#waypoint,#reticle,#push-off,#coast,#controls,#visor-zoom){display:none!important}
+main[data-wosy-presentation="telemetry"]>header{display:flex!important}
+main[data-wosy-presentation="telemetry"]>header button{display:none!important}
+#wosy-launch:not([hidden]){
+ position:fixed;z-index:3;left:50%;bottom:max(1.2rem,env(safe-area-inset-bottom));
+ transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);
+ padding:.72rem 1rem;background:#101010ed;border:1px solid #545454;color:#f2f2eb;
+ font:600 1rem/1.3 "Wosy Chassis",system-ui,sans-serif;text-align:center;
+}
+#wosy-launch-skip{color:#f5d34a;border:0;background:none;font:inherit;text-decoration:underline;padding:.45rem .3rem;margin-left:.6rem;cursor:pointer}
+</style><style>html:not([data-wosy-brand]) .pinned-wosy-source{display:none}.pinned-wosy-source a{color:inherit;text-underline-offset:.2em}</style></head>
+<body><main aria-label="Orbital station simulator">
+<p hidden class="plaque-semantic" id="wosy-plaque-summary"></p><button hidden id="wosy-start-action" type="button" aria-describedby="wosy-plaque-summary">Start mission</button><a hidden id="wosy-plaque-link" href="https://github.com/wosyai/lang" target="_blank" rel="noopener" aria-describedby="wosy-plaque-summary"></a><canvas id="view" aria-label="Kestrel Station view. Click or tap highlighted equipment. E selects equipment in the center of the view." tabindex="0"></canvas>
+<header><div class="lockup"><div class="orb" aria-hidden="true">◉</div><div><strong>ORBITAL</strong><small>KESTREL STATION</small></div></div><div class="telemetry"><span aria-hidden="true"></span><b id="systems">SYSTEMS ONLINE</b><button id="menu" aria-label="Pause exercise" title="Pause exercise">☰</button><button id="camera" aria-label="Switch to third-person camera" title="Switch camera" disabled>▣</button><button id="reset" aria-label="Reset exercise" title="Reset exercise">↺</button></div></header>
+<section class="task visor-instructions" id="visor-instructions" hidden><small id="exercise">EVA / 1 OF 3</small><strong id="objective" aria-live="polite">Approach the airlock rail</strong><p id="help">Tap forward thrust. Tap opposite thrust to slow down.</p><p id="compact-help" hidden></p><p id="equipment-prompt" hidden></p></section>
+<output id="visor-zoom" role="status" aria-live="polite" hidden></output>
+<span id="waypoint" aria-hidden="true" hidden>◇</span>
+<div id="reticle" class="cross" aria-hidden="true">+</div>
+<div class="touch" id="touch-controls" aria-label="Touch flight controls" hidden>
+ <div class="thumb-zone" id="move-stick" aria-label="Drag for lateral or forward and backward thrust"><span aria-hidden="true">✥</span></div>
+ <div class="thumb-zone" id="elevation-stick" aria-label="Drag vertically for up or down thrust"><span aria-hidden="true">↕</span></div>
+</div>
+<footer id="controls"><b id="flight-keys">WASD <span>left thrust</span> · ↑↓←→ <span>right look</span> · SPACE / C <span>vertical</span> · SHIFT <span>fine</span> · CLICK / E <span>select equipment</span></b><b id="entry-keys" hidden>DRAG <span>look</span> · CAMERA <span>switch view</span> · RESET <span>replay</span></b></footer>
+<div id="flight-instrument" class="flight-instrument" aria-hidden="true" hidden><span id="jet"></span><b id="flight-speed"></b><span id="drift-vector"></span></div>
+<button id="push-off" class="coast" type="button" hidden>Push off</button>
+<button id="coast" class="coast" type="button" aria-pressed="false" hidden>Coast ×120</button>
+<div id="intro"><section><small>KESTREL STATION · EVA PROGRAM</small><h1>Orbital<span>.</span></h1><p>Step outside Kestrel Station. Cross the starboard truss and secure a cargo bay latch. Use three handholds to control your drift.</p><button id="start" disabled>Begin spacewalk <span aria-hidden="true">↗</span></button><button id="training" disabled>Indoor training</button><button id="reentry" disabled>Reentry scenario</button><div id="launch-settings"><label class="quality-label" for="render-quality">Resolution <select id="render-quality"><option value="auto">Auto</option><option value="full">Full detail</option></select></label></div><p id="error" role="alert"></p></section></div>
+<section hidden id="wosy-launch" aria-label="Flight systems"><output id="wosy-launch-status" role="status" aria-live="polite"></output><button id="wosy-launch-skip" type="button">Skip briefing</button></section><dialog id="pause" aria-labelledby="pause-heading"><h2 id="pause-heading">Exercise paused</h2><button id="resume" type="button" autofocus>Resume</button><button id="pause-restart" type="button">Restart exercise</button><div id="pause-settings"></div><p class="pinned-wosy-source"><a href="source-wosy-926dc359-ready/index.html">Read the game source</a></p></dialog>
+<section id="wosy-loading" aria-label="Wosy"><div class="wosy-loading-board"><h1>Wosy</h1><p>A language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Preparing the station view…</p><a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a><a id="wosy-opening-fallback" href="./network.html" hidden>Open the station view without the plaque</a></div></section></main></body></html>
