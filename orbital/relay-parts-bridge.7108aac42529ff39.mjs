@@ -1,0 +1,139 @@
+export async function bindRelayParts(engine, bytes) {
+ const poses=[],earthPages=new Int32Array(9).fill(-1);
+ let earthRequest;
+ const rock={id:0,center:new Float64Array(3),axes:new Float32Array(9),radius:0};
+ const sparks={visible:true,strength:0,points:new Float32Array(60)};
+ const ephemera={rock:null,sparks:null};
+ const fieldPool=[],fieldRows=[];
+ const apple={center:new Float64Array(3),axes:new Float32Array(9),spin:new Float32Array(2)};
+ const cargo={position:new Float64Array(3),axis:new Float64Array(3)};
+ let ink,appleParts,assetData,assetMeshes,fallbackParts,appleNode,appleIndices;
+ const {instance}=await WebAssembly.instantiate(bytes,{relay_parts_scene:engine,earth_residency_scene:{
+  request(mask,inFlight){return engine.globe_request(mask,inFlight);},
+  backoff(now){return engine.globe_retry(now);},
+ },earth_residency_view:{
+  launch(layer,id,x,y){earthRequest=[layer,id,x,y];},
+  page(layer,id){earthPages[layer]=id;},
+ },relay_parts_view:{
+  clear(){poses.length=0;},
+  pose(slot,phase,id,x,y,z,radius,c,s,cx,cz,reach){poses.push({slot,phase,id,center:[x,y,z],radius,axes:new Float32Array([c,0,s,0,1,0,cx,0,cz]),reachable:!!reach});},
+  ink(id,x,y,distance,level,kind,reserved0,reserved1,offered){ink.push([id,x,y,distance,level,kind,reserved0,reserved1,!!offered]);},
+ },ephemera_view:{
+  rock(id,x,y,z,ax,ay,az,bx,by,bz,cx,cy,cz,radius){
+   rock.id=id;rock.radius=radius;
+   rock.center[0]=x;rock.center[1]=y;rock.center[2]=z;
+   rock.axes[0]=ax;rock.axes[1]=ay;rock.axes[2]=az;rock.axes[3]=bx;rock.axes[4]=by;rock.axes[5]=bz;
+   rock.axes[6]=cx;rock.axes[7]=cy;rock.axes[8]=cz;
+  },
+  spark(strength){sparks.strength=strength;},
+  knot(index,value){sparks.points[index]=value;},
+  field(slot,id,px,py,pz,ax,ay,az,bx,by,bz,cx,cy,cz,radius,reachable){
+   const row=fieldPool[slot]??={center:new Float64Array(3),axes:new Float32Array(9)};
+   row.id=id;row.radius=radius;row.reachable=reachable;
+   row.center[0]=px;row.center[1]=py;row.center[2]=pz;
+   row.axes[0]=ax;row.axes[1]=ay;row.axes[2]=az;row.axes[3]=bx;row.axes[4]=by;row.axes[5]=bz;
+   row.axes[6]=cx;row.axes[7]=cy;row.axes[8]=cz;
+   fieldRows.push(row);
+  },
+ },debris_asset_buffer:{
+  word(at){return assetData.getInt32(at,true);},
+  coordinate(at){return assetData.getFloat32(at,true);},
+  index(at){return assetData.getUint16(at,true);},
+  mesh(id,vertexStart,vertexLength,indexStart,indexLength){
+   const bytes=assetData.buffer;
+   assetMeshes.set(id,{verts:new Float32Array(bytes,vertexStart,vertexLength),indices:new Uint16Array(bytes,indexStart,indexLength)});
+  },
+ },apple_fallback_mesh:{
+  vertex(slot,x,y,z,nx,ny,nz,u,v){
+   const p=fallbackParts[slot]??={pos:[],normal:[],uv:[],indices:[]};
+   p.pos.push(x,y,z);p.normal.push(nx,ny,nz);p.uv.push(u,v);
+  },
+  triangle(slot,a,b,c){fallbackParts[slot].indices.push(a,b,c);},
+  material(slot,r,g,b,a){fallbackParts[slot].shade=[r,g,b,a];},
+ },apple_asset_buffer:{
+  node_value(which,index){const n=appleNode[which][index];return typeof n==="number"?n:NaN;},
+  triangle_index(index){return appleIndices[index];},
+  vertices(part){return appleParts[part].pos.length/3;},
+  read(part,index,axis){return appleParts[part].pos[index*3+axis];},
+  write(part,index,x,y,z){
+   const pos=appleParts[part].pos,at=index*3;
+   pos[at]=x;pos[at+1]=y;pos[at+2]=z;
+  },
+ },apple_frame_view:{
+  opening(x,y,z,c,s){
+   apple.center[0]=x;apple.center[1]=y;apple.center[2]=z;
+   apple.rigid=0;apple.reachable=0;apple.spin[0]=c;apple.spin[1]=s;
+  },
+  rigid(x,y,z,ax,ay,az,bx,by,bz,cx,cy,cz,ready){
+   apple.center[0]=x;apple.center[1]=y;apple.center[2]=z;
+   apple.rigid=1;apple.reachable=ready;
+   apple.axes[0]=ax;apple.axes[1]=ay;apple.axes[2]=az;apple.axes[3]=bx;apple.axes[4]=by;apple.axes[5]=bz;
+   apple.axes[6]=cx;apple.axes[7]=cy;apple.axes[8]=cz;
+  },
+ },cargo_presentation_view:{
+  view(near,phase,fill,located,x,y,z,nx,ny,nz,spin,door,glow,ready,scan){
+   cargo.position[0]=x;cargo.position[1]=y;cargo.position[2]=z;
+   cargo.axis[0]=nx;cargo.axis[1]=ny;cargo.axis[2]=nz;
+   cargo.near=near;cargo.phase=phase;cargo.fill=fill;cargo.located=located;cargo.spin=spin;cargo.door=door;cargo.glow=glow;cargo.ready=ready;cargo.scan=scan;
+  }
+ }});
+ const policy=instance.exports;
+ policy._start();
+ const earth={pages:earthPages,update(ids){for(const [i,id] of ids.entries())policy.earth_tile_wanted(i,id);},
+  current:policy.earth_tile_current,finish:policy.earth_tile_finish,version:policy.earth_tile_version,
+  next(now){earthRequest=null;policy.earth_tile_next(now);return earthRequest;}};
+ return {poses,cargo,ephemera,apple,earth,decodeDebris(bytes){
+  assetData=new DataView(bytes);assetMeshes=new Map();
+  try{
+   const status=policy.debris_decode(bytes.byteLength);
+   if(status!==1)throw Error("Invalid relay debris asset ("+status+").");
+   return assetMeshes;
+  }finally{assetData=null;assetMeshes=null;}
+ },inspectApple(bytes){
+  assetData=new DataView(bytes);
+  try{
+   const length=policy.apple_glb_header(bytes.byteLength);
+   if(length<0)throw Error("Invalid apple GLB.");
+   return length;
+  }finally{assetData=null;}
+ },appleAssetView:policy.apple_glb_view,appleAssetAccessor:policy.apple_glb_accessor,
+ applePrimitive:policy.apple_glb_primitive,appleAccessShape:policy.apple_glb_shape,
+ appleNode(count,n){
+  appleNode=[n?.rotation,n?.scale,n?.translation];
+  const shape=(v,allowEmpty)=>v===undefined?0:Array.isArray(v)&&(v.length||allowEmpty)?v.length:-1;
+  try{return !!policy.apple_glb_node(count,Number.isInteger(n?.mesh)&&n.mesh>=0,shape(n?.children,true),n?.matrix!==undefined,...appleNode.map(v=>shape(v,false)));}
+  finally{appleNode=null;}
+ },
+ appleAttributes(pos,normal,uv,indices){
+  appleIndices=indices;
+  try{return !!policy.apple_glb_attributes(pos.length,normal.length,uv.length,indices.length,
+   pos instanceof Float32Array&&normal instanceof Float32Array&&uv instanceof Float32Array,
+   indices instanceof Uint8Array||indices instanceof Uint16Array||indices instanceof Uint32Array);}
+  finally{appleIndices=null;}
+ },
+ fallbackApple(radius){
+  fallbackParts=[];
+  try{
+   if(!policy.apple_fallback_mesh(radius))throw Error("Invalid Wosy apple radius.");
+   return {radius,parts:fallbackParts.map(p=>({pos:new Float32Array(p.pos),normal:new Float32Array(p.normal),uv:new Float32Array(p.uv),
+    indices:new Uint16Array(p.indices),shade:p.shade,image:null}))};
+  }finally{fallbackParts=null;}
+ },normalizeApple(parts,radius){
+  appleParts=parts;
+  try{return !!policy.apple_normalize(parts.length,radius);}
+  finally{appleParts=null;}
+ },appleFrame(asset,age,radius,camera){
+  return !!policy.apple_render_frame(asset,age,radius,...camera.eye,...camera.basis,...camera.roll,...camera.optics);
+ },updateEphemera(active,playing,deck,kit){
+  const flags=policy.relay_live_frame(active,playing,deck,kit);
+  ephemera.rock=flags&1?rock:null;ephemera.sparks=flags&2?sparks:null;
+  return !!(flags&4);
+ },fieldFrame(visible,playing){
+  fieldRows.length=0;policy.field_render_frame(visible,playing);return fieldRows;
+ },prepareCargo(station,asset,playing,eye){
+  return policy.cargo_render_packet(station,asset,playing,...eye);
+ },packet(visible,camera,scan,rows){
+  ink=rows;
+  return policy.relay_parts_packet(visible,scan,...camera.eye,...camera.basis,...camera.roll,...camera.optics);
+ }};
+}
