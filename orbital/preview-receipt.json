@@ -3177,8 +3177,8 @@
       "url": "wosy-original-semibold.e99a4258393f7465.woff2"
     },
     "index.html": {
-      "bytes": 9889,
-      "sha256": "4fff2a47efdf4de5edfb8ddd85be5974f8283fd245ceca6d0a924fc24450622c",
+      "bytes": 9880,
+      "sha256": "18c9084786ee1721493ed97de15ad9e6c74baa9317d7adbd020067efdb205868",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3490,5 +3490,5 @@
     }
   },
   "opening_shell_sha256": "1fcbb9ab26d5cfd26890e09a9f32ee19a628699e0c59665442e055a800822e1e",
-  "source_wosy": "9307b946ec27f7087c000614d0ec15f07124736f"
+  "source_wosy": "b660978d635d41e6c5146fc048c71940dc50b9d1"
 }
