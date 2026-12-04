@@ -3172,7 +3172,7 @@
     },
     "index.html": {
       "bytes": 9881,
-      "sha256": "a73bc9cf216216f95ff3b35babe255df599ee8d464fb3b1597b4f4909db5708f",
+      "sha256": "957363c845b9e3f17a14e07805c59376c4bf3a43f7b65de140ef4517490e8524",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3261,10 +3261,10 @@
       "url": "session.f947faf92405ab08.wasm"
     },
     "wasm/spacecraft.wasm": {
-      "bytes": 7039,
-      "sha256": "87bf46afc1c065b9dd74c0150c75c4620b7a2252de7c3ecaa1b6241a1fdf29ee",
+      "bytes": 8625,
+      "sha256": "118ca451c49ad6784781a0f65a3491713d085bdb38a7acae192152bea5409e7d",
       "source": "wasm/spacecraft.wasm",
-      "url": "spacecraft.87bf46afc1c065b9.wasm"
+      "url": "spacecraft.118ca451c49ad678.wasm"
     },
     "wasm/turned_mesh.wasm": {
       "bytes": 11940,
@@ -3375,10 +3375,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 133995,
-      "sha256": "002832cebf3fe5096e8e98c7e89ae48a60ce439c7c6740678727c0946a189c58",
+      "bytes": 134134,
+      "sha256": "ff5e58d749f95e7c2125a0a508839e8848f22d5d74044626fd78fdf98be78505",
       "source": "web/host.mjs",
-      "url": "host.002832cebf3fe509.mjs"
+      "url": "host.ff5e58d749f95e7c.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3435,10 +3435,10 @@
       "url": "scene-render-policy.f5a7b23651bbc4c8.mjs"
     },
     "web/spacecraft-art.mjs": {
-      "bytes": 1692,
-      "sha256": "aaf10fb0bd51ea63bc9b8617e2b73a84d96fe0a61771137aa1f0e474225d7b77",
+      "bytes": 2130,
+      "sha256": "574501e32ac14ea12766b4dd52f65ae76f77564c6388b10c8fe156f66ac19dc9",
       "source": "web/spacecraft-art.mjs",
-      "url": "spacecraft-art.aaf10fb0bd51ea63.mjs"
+      "url": "spacecraft-art.574501e32ac14ea1.mjs"
     },
     "web/style.css": {
       "bytes": 124324,
@@ -3504,5 +3504,5 @@
       "recipe_sha256": "7edd7760cee58742aecbb5854e7115ed840e92ac34bdb4771b26dd4a0bcbe61e"
     }
   },
-  "source_wosy": "bfec999525550adb08d4f1c6fc4428a27afd73ae"
+  "source_wosy": "98fb7f78bb81d5207196102211a14fd817e137f4"
 }
