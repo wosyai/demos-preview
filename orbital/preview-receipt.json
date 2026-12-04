@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 10889,
-      "sha256": "76dc8a5af9d4ccedb0ea263d7bc43232496bfaf5e949bb7884e1e0dc9ea2a3cd",
+      "sha256": "67fa5618c473bf5032027192cdc306bf7591c36ab1b80c27f00ab62b2e4fc9b8",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3231,10 +3231,10 @@
       "url": "menu.da99be2e33d975d7.wasm"
     },
     "wasm/mission.wasm": {
-      "bytes": 40924,
-      "sha256": "ac23f706339b62e36cef700dc5c66039402f7b02d10d79905f6360630c2b1645",
+      "bytes": 40944,
+      "sha256": "9c31b032361dc4952b0d06c06f9f9eb50213b79d8f04f3aea24e4c483aa9c4be",
       "source": "wasm/mission.wasm",
-      "url": "mission.ac23f706339b62e3.wasm"
+      "url": "mission.9c31b032361dc495.wasm"
     },
     "wasm/plaque.wasm": {
       "bytes": 43143,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100244,
-      "sha256": "d58f502b7b6828bdd711c04a14ff528168cdca1837f87e34a04306c7fa4dcb8b",
+      "sha256": "93b30304c0e1c81092b0872073fbee588e1cc7c53e1d5e575d4893dce0d6cdf9",
       "source": "web/host.mjs",
-      "url": "host.d58f502b7b6828bd.mjs"
+      "url": "host.93b30304c0e1c810.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3666,5 +3666,5 @@
       "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
     }
   },
-  "source_wosy": "e28df2f1ce233a7904c989eb9b07b13ac9735ade"
+  "source_wosy": "51cb29e7456a8d1f3d49b634c76a8828993d27c0"
 }
