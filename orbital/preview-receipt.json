@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 11883,
-      "sha256": "639b20aa6bd344c8fce5bd32670e6fab6f40c55ff57712251aaa9aff096ba093",
+      "sha256": "6e53aa82b010767c64cd0ed52d475c43f47f9a4ea944c4ad5720130210525027",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3243,10 +3243,10 @@
       "url": "plaque.53c46db245f407ce.wasm"
     },
     "wasm/pointer.wasm": {
-      "bytes": 14124,
-      "sha256": "305bd9e9aa75dcd527b72efffa4be3d597e0b7d15b15cd302ac215b9687f8baf",
+      "bytes": 14135,
+      "sha256": "3e9aff01d3a3fd39cf98f76054fad7f308d607497484fb165711c0cccd718597",
       "source": "wasm/pointer.wasm",
-      "url": "pointer.305bd9e9aa75dcd5.wasm"
+      "url": "pointer.3e9aff01d3a3fd39.wasm"
     },
     "wasm/relay_parts.wasm": {
       "bytes": 71615,
@@ -3291,10 +3291,10 @@
       "url": "warning.b38056fffe343602.wasm"
     },
     "web/apollo-woven-suit.mjs": {
-      "bytes": 27021,
-      "sha256": "49fb5a0ea7ef0f66ec856edabddb1a212485329f261a7210fcebd5da851de2c9",
+      "bytes": 26911,
+      "sha256": "3df3feaa3f214ddb5205c4e473812e6b79fe9fdee1ec044fb40b690d0698126d",
       "source": "web/apollo-woven-suit.mjs",
-      "url": "apollo-woven-suit.49fb5a0ea7ef0f66.mjs"
+      "url": "apollo-woven-suit.3df3feaa3f214ddb.mjs"
     },
     "web/apple-physical.mjs": {
       "bytes": 8438,
@@ -3381,10 +3381,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 139479,
-      "sha256": "0ab9e5d9d98fa2bec3f259569409d70eeb4306ab8737573f38369889def79be1",
+      "bytes": 139127,
+      "sha256": "1c384e602e6836cd22bec2bc8516bba828fc5168e397f5d50b493109edaaa097",
       "source": "web/host.mjs",
-      "url": "host.0ab9e5d9d98fa2be.mjs"
+      "url": "host.1c384e602e6836cd.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3522,5 +3522,5 @@
       "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
     }
   },
-  "source_wosy": "f1a922510a522c8929d192c532610c2cbcf9b421"
+  "source_wosy": "2338e7370f63d6fb8bf345e98688d63d2fc34b1f"
 }
