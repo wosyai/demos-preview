@@ -3178,15 +3178,15 @@
     },
     "index.html": {
       "bytes": 10889,
-      "sha256": "c7a60d6026531e9af922c7fbb3913ee00f4d20d5aadd7b4530b4b56821f9abf3",
+      "sha256": "76dc8a5af9d4ccedb0ea263d7bc43232496bfaf5e949bb7884e1e0dc9ea2a3cd",
       "source": "index.html",
       "url": "preview.html"
     },
     "wasm/apollo_hand.wasm": {
       "bytes": 209791,
-      "sha256": "bee897aa3d3e4540044460adfaa8f732ff04742b76dd1c9e596dc5346b69f3d7",
+      "sha256": "ffcd698603da91b8db932cf81e897d8c64894de0de7c1207af6dd9679730a71b",
       "source": "wasm/apollo_hand.wasm",
-      "url": "apollo_hand.bee897aa3d3e4540.wasm"
+      "url": "apollo_hand.ffcd698603da91b8.wasm"
     },
     "wasm/audio.wasm": {
       "bytes": 16650,
@@ -3208,9 +3208,9 @@
     },
     "wasm/engine.wasm": {
       "bytes": 612264,
-      "sha256": "8ea44e374ec9d60706e824e02f67071d94fbfaa6e4e15eb7763762a0fefeda45",
+      "sha256": "d260a77058cdc1b5c42a98b420068fc7a29fadf930b3e94edc8adb06ab1c0194",
       "source": "wasm/engine.wasm",
-      "url": "engine.8ea44e374ec9d607.wasm"
+      "url": "engine.d260a77058cdc1b5.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100244,
-      "sha256": "d5c929184f08ec970ec51784a653f41947b2330cb2f1f42c3df6b6360d9f8a66",
+      "sha256": "d58f502b7b6828bdd711c04a14ff528168cdca1837f87e34a04306c7fa4dcb8b",
       "source": "web/host.mjs",
-      "url": "host.d5c929184f08ec97.mjs"
+      "url": "host.d58f502b7b6828bd.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3666,5 +3666,5 @@
       "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
     }
   },
-  "source_wosy": "4288860703054c7912b45cbb31330e730a8b81b6"
+  "source_wosy": "e28df2f1ce233a7904c989eb9b07b13ac9735ade"
 }
