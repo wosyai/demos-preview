@@ -2,12 +2,6 @@
   "binary_assets_source": "demos-preview@95670724bf27c2d193b0bf2cd0ea7def3f85f967",
   "compiler_sha256": "b2625783a8ead8983cc178d3a285d81718d9a88fb0c2a2a34d7f4c786ad41a87",
   "files": {
-    "assets/apollo-arm.bin": {
-      "bytes": 166230,
-      "sha256": "70d2aa1609e333d5340dcc7b3dc138d66c4b7182a8180402da694a98bea68f81",
-      "source": "assets/apollo-arm.bin",
-      "url": "apollo-arm.70d2aa1609e333d5.bin"
-    },
     "assets/apollo-body.glb": {
       "bytes": 1710140,
       "sha256": "eb11bcc9a7c4817035dddc5cb6f85e979e4ea2cce9f283761e03f6a6012c79c1",
@@ -3177,28 +3171,28 @@
       "url": "wosy-original-semibold.e99a4258393f7465.woff2"
     },
     "index.html": {
-      "bytes": 9880,
-      "sha256": "18c9084786ee1721493ed97de15ad9e6c74baa9317d7adbd020067efdb205868",
+      "bytes": 9770,
+      "sha256": "01a3956466654fc9bf9a9ef5f583823f81f1e3d8eab0eaba453e8a4e9180c31c",
       "source": "index.html",
       "url": "preview.html"
     },
     "wasm/apollo_hand.wasm": {
-      "bytes": 125832,
-      "sha256": "b0f888038bb262877b4a4253821e9b81224b91099fbfcbb65ed985f4bd8d28b6",
+      "bytes": 128856,
+      "sha256": "4ba63216b6afeeec78ac30296e5903565ac9a95fb58ea5066877cde0d8f10b53",
       "source": "wasm/apollo_hand.wasm",
-      "url": "apollo_hand.b0f888038bb26287.wasm"
+      "url": "apollo_hand.4ba63216b6afeeec.wasm"
     },
     "wasm/audio.wasm": {
-      "bytes": 17282,
-      "sha256": "98cbed133ab993d15c6904b90d8ff3d20ebe572def7f77206307c33432bfc41b",
+      "bytes": 17450,
+      "sha256": "f1e16b2ac1063aaafdb9e6a4a1abc4d28c887958186050a8d7f8dbcdd02d2385",
       "source": "wasm/audio.wasm",
-      "url": "audio.98cbed133ab993d1.wasm"
+      "url": "audio.f1e16b2ac1063aaa.wasm"
     },
     "wasm/contact_layout.wasm": {
-      "bytes": 21010,
-      "sha256": "f6bdefccbfaad3eacf0a4975d23200c67508bd7c129aec189f862b670dd902a1",
+      "bytes": 22594,
+      "sha256": "2adf6172c3ccfc324455318fdb226bcf0d25a9b410c0ec083c7945ce87a1314d",
       "source": "wasm/contact_layout.wasm",
-      "url": "contact_layout.f6bdefccbfaad3ea.wasm"
+      "url": "contact_layout.2adf6172c3ccfc32.wasm"
     },
     "wasm/drift.wasm": {
       "bytes": 2790,
@@ -3207,10 +3201,10 @@
       "url": "drift.2f92c2828b94476a.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 606576,
-      "sha256": "5733489d47146129f500d348e8983a0ecf9a7f736101726e31f3af49cd1ad807",
+      "bytes": 607453,
+      "sha256": "9ba6480eafadabf092454b86a617d24b0b8d0207d51689e54ee6f658cef197ed",
       "source": "wasm/engine.wasm",
-      "url": "engine.5733489d47146129.wasm"
+      "url": "engine.9ba6480eafadabf0.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40142,
@@ -3225,22 +3219,22 @@
       "url": "marker.fca0a4bbb98a29fe.wasm"
     },
     "wasm/menu.wasm": {
-      "bytes": 54089,
-      "sha256": "081fdd9917a2a8f864a789a5aa8be68d7a0220abdc1a70b209052a928d3eee77",
+      "bytes": 55713,
+      "sha256": "e0f4577230e2f88923c3499fa96c1ac2123c378986965adc879acea7da5a36cb",
       "source": "wasm/menu.wasm",
-      "url": "menu.081fdd9917a2a8f8.wasm"
+      "url": "menu.e0f4577230e2f889.wasm"
     },
     "wasm/mission.wasm": {
-      "bytes": 45999,
-      "sha256": "23759802caceb62f4c4be53b8ed4cff999b72f5d53a718d18cb8776ac86fbe06",
+      "bytes": 46259,
+      "sha256": "6009fbb1ea3c0342b14d6eacd9765af323f36ae3dbd71f88a9e91889d003b793",
       "source": "wasm/mission.wasm",
-      "url": "mission.23759802caceb62f.wasm"
+      "url": "mission.6009fbb1ea3c0342.wasm"
     },
     "wasm/plaque.wasm": {
-      "bytes": 17968,
-      "sha256": "434c1976cd2f3d65daf79a3b4e78210d5eaccf96d2c6183b27475fa52779d08d",
+      "bytes": 20625,
+      "sha256": "8b7de3a5c05736ade7dc975212a6f7f5d9e00974947aa9cd5f5829340e30d230",
       "source": "wasm/plaque.wasm",
-      "url": "plaque.434c1976cd2f3d65.wasm"
+      "url": "plaque.8b7de3a5c05736ad.wasm"
     },
     "wasm/pointer.wasm": {
       "bytes": 8490,
@@ -3249,22 +3243,22 @@
       "url": "pointer.b91ff7283f42b8e1.wasm"
     },
     "wasm/relay_parts.wasm": {
-      "bytes": 67411,
-      "sha256": "2ff8faf76edf52588580e7494ce9350b32750e1a69ad13e594c7b5f64ebd9b7f",
+      "bytes": 68239,
+      "sha256": "0d8263d58810718519293b256e77bf73d203a820e2a55b11090548ed085e019d",
       "source": "wasm/relay_parts.wasm",
-      "url": "relay_parts.2ff8faf76edf5258.wasm"
+      "url": "relay_parts.0d8263d588107185.wasm"
     },
     "wasm/render_scene.wasm": {
-      "bytes": 5635,
-      "sha256": "04d500524f349d88fefb91efdaea33d4591c9d25ec818169e7d709fe25ec55ef",
+      "bytes": 6271,
+      "sha256": "87fe248f3ee7112fb3fbec7a52d190ac51d4df5008dad9c198572c0ec974d209",
       "source": "wasm/render_scene.wasm",
-      "url": "render_scene.04d500524f349d88.wasm"
+      "url": "render_scene.87fe248f3ee7112f.wasm"
     },
     "wasm/session.wasm": {
-      "bytes": 4469,
-      "sha256": "073811a1a71540a04ccb256f08059257beee5a7d04aa4b4d3eb7a3947ee49940",
+      "bytes": 4618,
+      "sha256": "241c434c44b9e0e0e32fb02b8bfca54ed09e79c18a5ed54cdc6532b6b8fd91f2",
       "source": "wasm/session.wasm",
-      "url": "session.073811a1a71540a0.wasm"
+      "url": "session.241c434c44b9e0e0.wasm"
     },
     "wasm/spacecraft.wasm": {
       "bytes": 6175,
@@ -3273,10 +3267,10 @@
       "url": "spacecraft.63ec94156ef9bea4.wasm"
     },
     "wasm/turned_mesh.wasm": {
-      "bytes": 11858,
-      "sha256": "9ea9efaac1597c5041d6aa2f571a8f917e8b7a4c84e84c252f6a3c05224c0fdb",
+      "bytes": 11940,
+      "sha256": "000a90e6a38ce84e4e2341d98731b692f3c740a0ca9ca416090b87340e9822a0",
       "source": "wasm/turned_mesh.wasm",
-      "url": "turned_mesh.9ea9efaac1597c50.wasm"
+      "url": "turned_mesh.000a90e6a38ce84e.wasm"
     },
     "wasm/visor_text.wasm": {
       "bytes": 5390,
@@ -3291,28 +3285,28 @@
       "url": "warning.e1605647dd09341e.wasm"
     },
     "web/apollo-woven-suit.mjs": {
-      "bytes": 32286,
-      "sha256": "3c663cfb1bdbc43a1dc1bdb0ec0dcbd246666303fb262a0c67173877d6122e7c",
+      "bytes": 33255,
+      "sha256": "a1fc4434a3d9a0deed771c1b8b2f2c943f2925e8883e3e3c2f845ad076a4d737",
       "source": "web/apollo-woven-suit.mjs",
-      "url": "apollo-woven-suit.3c663cfb1bdbc43a.mjs"
+      "url": "apollo-woven-suit.a1fc4434a3d9a0de.mjs"
     },
     "web/apple-physical.mjs": {
-      "bytes": 8177,
-      "sha256": "c3b3570395a63f9e903dba12e5c050da6a78794fe062bbab4bad6ed1d6080141",
+      "bytes": 7882,
+      "sha256": "ee5d1e95c121f9265c0074471559820af2e5ee8c9dc761e41ae4c75c731b4f67",
       "source": "web/apple-physical.mjs",
-      "url": "apple-physical.c3b3570395a63f9e.mjs"
+      "url": "apple-physical.ee5d1e95c121f926.mjs"
     },
     "web/audio_bridge.mjs": {
-      "bytes": 2440,
-      "sha256": "2b09fb88921947d1bb1604e3da634a7fce650a3548a72ed7dedf40a2b550317d",
+      "bytes": 2370,
+      "sha256": "fca6c9b1e46bef8c9926ec02f9fbd6120d76edca87001dc21f3dde90a2950096",
       "source": "web/audio_bridge.mjs",
-      "url": "audio_bridge.2b09fb88921947d1.mjs"
+      "url": "audio_bridge.fca6c9b1e46bef8c.mjs"
     },
     "web/audio_device.mjs": {
-      "bytes": 3636,
-      "sha256": "aee2fdb4323127461a498e689869586b0e334724e6de01eedd7ccd91b9535ad0",
+      "bytes": 3402,
+      "sha256": "6a4d8e8e894d0c6bce9546ff00f70cbc562b5a97e22178e3472259ae3ee03457",
       "source": "web/audio_device.mjs",
-      "url": "audio_device.aee2fdb432312746.mjs"
+      "url": "audio_device.6a4d8e8e894d0c6b.mjs"
     },
     "web/cargo-interaction-mix.mjs": {
       "bytes": 73,
@@ -3321,10 +3315,10 @@
       "url": "cargo-interaction-mix.d4b7dc37674dc5b1.mjs"
     },
     "web/contact-ink-cargo-cycle.mjs": {
-      "bytes": 4928,
-      "sha256": "ab679b85c39540b996ffdfcbfe8e7102da8e425c824873257d300c591f55a6ec",
+      "bytes": 4962,
+      "sha256": "f40658e6655ac9bd5a0072e009206c604f7d79aa198590eb61fb84eda8a66079",
       "source": "web/contact-ink-cargo-cycle.mjs",
-      "url": "contact-ink-cargo-cycle.ab679b85c39540b9.mjs"
+      "url": "contact-ink-cargo-cycle.f40658e6655ac9bd.mjs"
     },
     "web/coolant-cartridge-recessed.mjs": {
       "bytes": 3397,
@@ -3339,16 +3333,16 @@
       "url": "drift-projection.3b538d1bc98939b5.mjs"
     },
     "web/earth-detail.mjs": {
-      "bytes": 2821,
-      "sha256": "cb0ac0e11fd86fb6c5ef823555af6e506f72fbb1c36babe1df75b2ccd20239b0",
+      "bytes": 2847,
+      "sha256": "e7303b3e5f51967c238e8a2b95d837bc217476db1cd714ede4391f01e0c3b085",
       "source": "web/earth-detail.mjs",
-      "url": "earth-detail.cb0ac0e11fd86fb6.mjs"
+      "url": "earth-detail.e7303b3e5f51967c.mjs"
     },
     "web/equipment-pick.mjs": {
-      "bytes": 2989,
-      "sha256": "e9940ef3e85f59b3577dbc64236b3d03487ef4207970598819c55aaf25ecd908",
+      "bytes": 3204,
+      "sha256": "b72d0a97892e5f88109ca97eaebdace7ba62c6ec66c47776adc1c62e200c1650",
       "source": "web/equipment-pick.mjs",
-      "url": "equipment-pick.e9940ef3e85f59b3.mjs"
+      "url": "equipment-pick.b72d0a97892e5f88.mjs"
     },
     "web/exterior-sky-airglow.mjs": {
       "bytes": 9615,
@@ -3357,10 +3351,10 @@
       "url": "exterior-sky-airglow.780226e65e797932.mjs"
     },
     "web/field-debris-drawing.mjs": {
-      "bytes": 2408,
-      "sha256": "52b1acc071d0a04fb4349c4d97d7dd1d9488a8eb280e9edf7d7762f6ec18352c",
+      "bytes": 2417,
+      "sha256": "fcd18187fc8a6a3c3401b5e6a5d1a1d5f52375048c7bcfb4482c82286673fc64",
       "source": "web/field-debris-drawing.mjs",
-      "url": "field-debris-drawing.52b1acc071d0a04f.mjs"
+      "url": "field-debris-drawing.fcd18187fc8a6a3c.mjs"
     },
     "web/hologram-controls-held.mjs": {
       "bytes": 5910,
@@ -3381,10 +3375,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 130083,
-      "sha256": "5519cf7a219e5583218f160cbe54691d3de1c52d4fad2e3d3f39774558ae7d6e",
+      "bytes": 130551,
+      "sha256": "f09daa33fa7180dbf2a8ed89b598120e3275c1a04d7f326386102a12c6d4a131",
       "source": "web/host.mjs",
-      "url": "host.5519cf7a219e5583.mjs"
+      "url": "host.f09daa33fa7180db.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3399,10 +3393,10 @@
       "url": "pointer-intent.8532e94fff2fdf6b.mjs"
     },
     "web/power-module-drawing.mjs": {
-      "bytes": 1969,
-      "sha256": "befd7a3f8a49bc168cab9feceedd08d28bdf32861e045b4748ca9059ea957baa",
+      "bytes": 1985,
+      "sha256": "e50ab36a34862804c464cd213baec5ea5775f683df182df9a9f09b6478cbaee7",
       "source": "web/power-module-drawing.mjs",
-      "url": "power-module-drawing.befd7a3f8a49bc16.mjs"
+      "url": "power-module-drawing.e50ab36a34862804.mjs"
     },
     "web/reentry-glow.mjs": {
       "bytes": 2940,
@@ -3417,10 +3411,10 @@
       "url": "relay-effects-continuous.fe3b50d5bfa9fce4.mjs"
     },
     "web/relay-parts-bridge.mjs": {
-      "bytes": 12954,
-      "sha256": "9434bf5bb798edb5b91ac8e09a0501be66ab7c0aed98457584e5b5465fb380f4",
+      "bytes": 12974,
+      "sha256": "d03dd8b837b002f58dc1c90549434a404f3f5a83e09c79ee195f6d8b98ad7672",
       "source": "web/relay-parts-bridge.mjs",
-      "url": "relay-parts-bridge.9434bf5bb798edb5.mjs"
+      "url": "relay-parts-bridge.d03dd8b837b002f5.mjs"
     },
     "web/relay-readiness.css": {
       "bytes": 572,
@@ -3429,10 +3423,10 @@
       "url": "relay-readiness.73af168715c3815e.css"
     },
     "web/rig-wosy-apple-cradle.mjs": {
-      "bytes": 12351,
-      "sha256": "fa9d8dbf73b3888575c6c85c1e865f5cfc7b1b495dc18f8a4fb2eca6176a993c",
+      "bytes": 13076,
+      "sha256": "ebd1e211d0e23174fa80555d2f71c21a51497d8a33fb90d4ea2d55fd8980eb78",
       "source": "web/rig-wosy-apple-cradle.mjs",
-      "url": "rig-wosy-apple-cradle.fa9d8dbf73b38885.mjs"
+      "url": "rig-wosy-apple-cradle.ebd1e211d0e23174.mjs"
     },
     "web/scene-render-policy.mjs": {
       "bytes": 961,
@@ -3452,23 +3446,29 @@
       "source": "web/style.css",
       "url": "style.db63409035c6046f.css"
     },
+    "web/suit-loading.mjs": {
+      "bytes": 274,
+      "sha256": "d852e3c06fb012834f74811288c894d7e3b11747e85272710cd0c66162ab6086",
+      "source": "web/suit-loading.mjs",
+      "url": "suit-loading.d852e3c06fb01283.mjs"
+    },
     "web/turned_mesh_bridge.mjs": {
-      "bytes": 1243,
-      "sha256": "34eb19f1db9a9bf4846c8cdb909b47cfd36e4450a8bad3c012f7210be46a930b",
+      "bytes": 1287,
+      "sha256": "f7f2be4f9da0e8c35e9a7f36e2fd8a40a8d4c43bc2292963ccfa17d722439814",
       "source": "web/turned_mesh_bridge.mjs",
-      "url": "turned_mesh_bridge.34eb19f1db9a9bf4.mjs"
+      "url": "turned_mesh_bridge.f7f2be4f9da0e8c3.mjs"
     },
     "web/visor-boot-lidar-wosy.mjs": {
-      "bytes": 2639,
-      "sha256": "e1f132820442d0781a0bc2d0d8898b89fbc7859a889a40e9d047dcb5e73fa34d",
+      "bytes": 2670,
+      "sha256": "959f75bb437391b11732faad07ee0178ecfab7e7362118ba0e661193f1503422",
       "source": "web/visor-boot-lidar-wosy.mjs",
-      "url": "visor-boot-lidar-wosy.e1f132820442d078.mjs"
+      "url": "visor-boot-lidar-wosy.959f75bb437391b1.mjs"
     },
     "web/visor-holograph-thin.mjs": {
-      "bytes": 13768,
-      "sha256": "5d5af7bfa7ceeee951845b5c415b2072e4dd40b3d0c2a261ab2a9744a5937fd7",
+      "bytes": 13938,
+      "sha256": "d9077c1be305646d69f36c2e4d41a849065b4cea8239f5f5af77df02a10db91c",
       "source": "web/visor-holograph-thin.mjs",
-      "url": "visor-holograph-thin.5d5af7bfa7ceeee9.mjs"
+      "url": "visor-holograph-thin.d9077c1be305646d.mjs"
     },
     "web/visor-instrument.css": {
       "bytes": 936,
@@ -3483,12 +3483,12 @@
       "url": "wosy-plaque.bdda15b14bff303c.css"
     },
     "web/wosy-wall-plaque-wosy.mjs": {
-      "bytes": 14586,
-      "sha256": "56bdd8279e326b2ca7f651253f6d37dce460c7f56a3ce358a208681662f97f92",
+      "bytes": 14936,
+      "sha256": "a4beea0562c201cdff3831488b400ac2dcb9b602ea3543d3c13b3c84f4c6f2b7",
       "source": "web/wosy-wall-plaque-wosy.mjs",
-      "url": "wosy-wall-plaque-wosy.56bdd8279e326b2c.mjs"
+      "url": "wosy-wall-plaque-wosy.a4beea0562c201cd.mjs"
     }
   },
   "opening_shell_sha256": "1fcbb9ab26d5cfd26890e09a9f32ee19a628699e0c59665442e055a800822e1e",
-  "source_wosy": "b660978d635d41e6c5146fc048c71940dc50b9d1"
+  "source_wosy": "0bf99ed593d2312440c99a8c21dbbf910747a87f"
 }
