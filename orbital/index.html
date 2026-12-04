@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Wosy — A language for agents</title><meta name="description" content="Explore Wosy through an interactive station simulation in WebAssembly."><script data-wosy-shell="AGFzbQEAAAABKARgAn9/AX9gBn9/fHx8fAF/YAp/fHx8fH98fHx8AX9gBX9/f39/AX8DBQQAAQIDBQMBAAIGCAF/AUGAiAQLBz4EBm1lbW9yeQIADW9wZW5pbmdfc2hlbGwAAA9vcGVuaW5nX3JlcXVlc3QAAg9vcGVuaW5nX2ZhaWx1cmUAAwrIBAQIACAAIAFyRQuZAwEBfyAAQQNGIAFBBEZxIAJEAIAZQB0AW0JhcSADRAAAAAAAAFtAYXEgAEECRiABQQFGcSACRAAAAAAAgEhAYXEgA0QAAAAAAAAAAGFxciAERAAAAAAAAAAAYXEgBUQAAAAAAAAAAGEiBnEgAEEBRiABQQpGcSACRAAAHIAcwFtCYXEgA0QAwBhAGQBZQmFxIAREAEAdgBxAWEJhcSAFRAAAAAAAAFtAYXFyIABFIAFBB0ZxIAJEAMAbgByAWEJhcSADRABAGgAdQFhCYXEgBEQAAAAAAABbQGFxIAZxciEGAkACQAJAIABBfnFBBEYNACAAQQZHDQIgAUEGRg0BDAILIAFBBkcNAQtBASAGIAVEAAAAAAAAAABhGyAGIAREAAAAAAAAAABhGyAGIANEAEAYwBhAXkJhGyAGIAJEAAAbQBnAWUJhGyEGC0EBIAYgBUQAAAAAAAAAAGEbIAYgBEQAAAAAAAAAAGEbIAYgA0QAQBqAG8BZQmEbIAYgAkQAAB1AGkBbQmEbIAYgAUEGRhsgBiAAQQdGGwsoAEEAIAAgASACIAMgBBCBgICAAEEBIAUgBiAHIAggCRCBgICAAHJFC3kBAX8CQAJAAkACQCAADgIAAgELQQchBSACDQICQCADDQBBCw8LIARBAEdBBHRBA0EBIAEbcg8LQQIhBQJAIABBAkcNACABDQILQQJBASABG0EAIABBA0YbDwsCQCADRQ0AIARBAEdBBHQPCyABQQBHQQR0IQULIAUL">(()=>{
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Wosy — A language for agents</title><meta name="description" content="Explore Wosy through an interactive station simulation in WebAssembly."><script data-wosy-shell="AGFzbQEAAAABLQVgAn9/AX9gBn9/fHx8fAF/YAp/fHx8fH98fHx8AX9gAX8Bf2AFf39/f38BfwMGBQABAgMEBQMBAAIGCAF/AUGAiAQLB1EFBm1lbW9yeQIADW9wZW5pbmdfc2hlbGwAAA9vcGVuaW5nX3JlcXVlc3QAAhBvcGVuaW5nX3Jlc291cmNlAAMPb3BlbmluZ19mYWlsdXJlAAQK2gQFCAAgACABckULmQMBAX8gAEEDRiABQQRGcSACRACAGUAdAFtCYXEgA0QAAAAAAABbQGFxIABBAkYgAUEBRnEgAkQAAAAAAIBIQGFxIANEAAAAAAAAAABhcXIgBEQAAAAAAAAAAGFxIAVEAAAAAAAAAABhIgZxIABBAUYgAUEKRnEgAkQAAByAHMBbQmFxIANEAMAYQBkAWUJhcSAERABAHYAcQFhCYXEgBUQAAAAAAABbQGFxciAARSABQQdGcSACRADAG4AcgFhCYXEgA0QAQBoAHUBYQmFxIAREAAAAAAAAW0BhcSAGcXIhBgJAAkACQCAAQX5xQQRGDQAgAEEGRw0CIAFBBkYNAQwCCyABQQZHDQELQQEgBiAFRAAAAAAAAAAAYRsgBiAERAAAAAAAAAAAYRsgBiADRABAGMAYQF5CYRsgBiACRAAAG0AZwFlCYRshBgtBASAGIAVEAAAAAAAAAABhGyAGIAREAAAAAAAAAABhGyAGIANEAEAagBvAWUJhGyAGIAJEAAAdQBpAW0JhGyAGIAFBBkYbIAYgAEEHRhsLKABBACAAIAEgAiADIAQQgYCAgABBASAFIAYgByAIIAkQgYCAgAByRQsRAEEBQX9BACAAGyAAQQFGGwt5AQF/AkACQAJAAkAgAA4CAAIBC0EHIQUgAg0CAkAgAw0AQQsPCyAEQQBHQQR0QQNBASABG3IPC0ECIQUCQCAAQQJHDQAgAQ0CC0ECQQEgARtBACAAQQNGGw8LAkAgA0UNACAEQQBHQQR0DwsgAUEAR0EEdCEFCyAFCw==">(()=>{
  const root=document.documentElement;
  const writeFailure=(effect,message)=>{
   if(effect&1){const general=document.getElementById("error");if(general)general.textContent=message;}
@@ -10,15 +10,17 @@
  if(!bytes){hardFailure("Build the WOSY browser package before serving this page.");return;}
  const q=new URLSearchParams(location.search);
  const wire=key=>{const s=q.get(key)??"";const c=i=>s.charCodeAt(i)||0;return[s.length,...[0,3,6,9].map(i=>c(i)+65536*c(i+1)+4294967296*c(i+2))];};
- let openingFailure,receipt;
+ let openingFailure,receipt,resource;
  try{
   const wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(bytes),c=>c.charCodeAt(0))));
   openingFailure=wasm.exports.opening_failure;
   receipt=wasm.exports.opening_request(...wire("entry"),...wire("suit"));
-  if(!(Object.is(receipt,0)||receipt===1)||typeof openingFailure!=="function")throw Error("Invalid WOSY opening receipt.");
+  resource=wasm.exports.opening_resource(receipt);
+  if(!(Object.is(receipt,0)||receipt===1)||!(Object.is(resource,0)||resource===1)||typeof openingFailure!=="function")throw Error("Invalid WOSY opening receipt.");
  }catch{hardFailure("The WOSY opening selector did not load. Reload the packaged game.");return;}
  Object.defineProperty(globalThis,"orbitalOpeningFault",{value:openingFailure});
  Object.defineProperty(globalThis,"orbitalOpeningReceipt",{value:receipt});
+ Object.defineProperty(globalThis,"orbitalOpeningResource",{value:resource});
  if(receipt===0)document.title="Orbital / Kestrel Station";
  else{root.dataset.wosyBrand="";root.dataset.wosyOpening="loading";}
  document.addEventListener("error",event=>{
@@ -28,7 +30,7 @@
   if(!document.getElementById("error"))document.addEventListener("DOMContentLoaded",()=>writeFailure(effect,message),{once:true});
   else writeFailure(effect,message);
  },true);
-})();</script><style>#wosy-loading{display:none}html[data-wosy-opening] #intro{display:none!important}</style><link rel="stylesheet" href="./style.db63409035c6046f.css"><script id="orbital-host-entry" type="module" src="./host.3b61b2b951ed513d.mjs"></script><link rel="stylesheet" href="./network-visor.4b1380ba85a2801f.css"><link rel="stylesheet" href="./relay-readiness.73af168715c3815e.css"><link rel="stylesheet" href="./visor-instrument.e6570ef4bbb437a0.css"><link rel="stylesheet" href="./wosy-plaque.bdda15b14bff303c.css"><link rel="stylesheet" href="./hologram-interface.1e953a2fbb0b8338.css"><style>@font-face{font-family:Wosy Chassis;src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:swap}
+})();</script><style>#wosy-loading{display:none}html[data-wosy-opening] #intro{display:none!important}</style><link rel="stylesheet" href="./style.db63409035c6046f.css"><script id="orbital-host-entry" type="module" src="./host.c64e84f2c775af95.mjs"></script><link rel="stylesheet" href="./network-visor.4b1380ba85a2801f.css"><link rel="stylesheet" href="./relay-readiness.73af168715c3815e.css"><link rel="stylesheet" href="./visor-instrument.e6570ef4bbb437a0.css"><link rel="stylesheet" href="./wosy-plaque.bdda15b14bff303c.css"><link rel="stylesheet" href="./hologram-interface.1e953a2fbb0b8338.css"><style>@font-face{font-family:Wosy Chassis;src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:swap}
 html[data-wosy-opening],html[data-wosy-opening] body,html[data-wosy-opening] main{background:#101010}
 html[data-wosy-opening] #wosy-loading{
  background:#101010;color:#f2f2eb;font:600 1rem/1.4 "Wosy Chassis",system-ui,sans-serif;
