@@ -3130,9 +3130,9 @@
     },
     "assets/spacecraft-art.mesh": {
       "bytes": 236260,
-      "sha256": "e903b7996a659a583d7faf9651ed8e899d65f674327fa23d098f1f55b6ec1483",
+      "sha256": "ff9ba34ba4463c927a1bfd3b15979fd8a4d9d5e3211e5b9b10c48f3058951beb",
       "source": "assets/spacecraft-art.mesh",
-      "url": "spacecraft-art.e903b7996a659a58.mesh"
+      "url": "spacecraft-art.ff9ba34ba4463c92.mesh"
     },
     "assets/starfield.jpg": {
       "bytes": 518196,
@@ -3172,7 +3172,7 @@
     },
     "index.html": {
       "bytes": 9881,
-      "sha256": "957363c845b9e3f17a14e07805c59376c4bf3a43f7b65de140ef4517490e8524",
+      "sha256": "5bc077ef52ab7a0e74793e4886f402d57a1567b8f7587177b5051cf8c1166730",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3201,10 +3201,10 @@
       "url": "drift.2f92c2828b94476a.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 608011,
-      "sha256": "a5b764a5515466387baaf60c06dd3319afa403afc668c7baf5d414496112a580",
+      "bytes": 608059,
+      "sha256": "636d8d8d90bbde34fd1885ffad032488f038b9240e88676d34e8e02979028073",
       "source": "wasm/engine.wasm",
-      "url": "engine.a5b764a551546638.wasm"
+      "url": "engine.636d8d8d90bbde34.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40142,
@@ -3375,10 +3375,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 134134,
-      "sha256": "ff5e58d749f95e7c2125a0a508839e8848f22d5d74044626fd78fdf98be78505",
+      "bytes": 134728,
+      "sha256": "730ce1f58f1518063bb359c80fd36844e0713ba868d501d65a9d345ae59245be",
       "source": "web/host.mjs",
-      "url": "host.ff5e58d749f95e7c.mjs"
+      "url": "host.730ce1f58f151806.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3501,8 +3501,8 @@
       "baseline": "0bf99ed593d2312440c99a8c21dbbf910747a87f",
       "baseline_sha256": "beabad87c0890b62813b91e280ad6d4035ff64f521850fbf9d15144f3d6e57f7",
       "recipe": "tools/bake-rack-faces.py",
-      "recipe_sha256": "7edd7760cee58742aecbb5854e7115ed840e92ac34bdb4771b26dd4a0bcbe61e"
+      "recipe_sha256": "0625426bcb90dee31247b4b0ef3bd3d6729e6f4385e7d485636ff0a203e5cc50"
     }
   },
-  "source_wosy": "98fb7f78bb81d5207196102211a14fd817e137f4"
+  "source_wosy": "0cb636588f74a71bc26bd731401b025d1a7aca5c"
 }
