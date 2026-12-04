@@ -3130,9 +3130,9 @@
     },
     "assets/spacecraft-art.mesh": {
       "bytes": 236260,
-      "sha256": "beabad87c0890b62813b91e280ad6d4035ff64f521850fbf9d15144f3d6e57f7",
+      "sha256": "e903b7996a659a583d7faf9651ed8e899d65f674327fa23d098f1f55b6ec1483",
       "source": "assets/spacecraft-art.mesh",
-      "url": "spacecraft-art.beabad87c0890b62.mesh"
+      "url": "spacecraft-art.e903b7996a659a58.mesh"
     },
     "assets/starfield.jpg": {
       "bytes": 518196,
@@ -3171,8 +3171,8 @@
       "url": "wosy-original-semibold.e99a4258393f7465.woff2"
     },
     "index.html": {
-      "bytes": 9770,
-      "sha256": "01a3956466654fc9bf9a9ef5f583823f81f1e3d8eab0eaba453e8a4e9180c31c",
+      "bytes": 9783,
+      "sha256": "f04893bdaa7e9e3fa99e54c70250ec88cb0bc09a2fda607001a355cd8f1bcd25",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3201,10 +3201,10 @@
       "url": "drift.2f92c2828b94476a.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 607453,
-      "sha256": "9ba6480eafadabf092454b86a617d24b0b8d0207d51689e54ee6f658cef197ed",
+      "bytes": 607991,
+      "sha256": "d15ec0118cef284642894b8ef9073d7cad059ad0234859e9480152be3e2062d9",
       "source": "wasm/engine.wasm",
-      "url": "engine.9ba6480eafadabf0.wasm"
+      "url": "engine.d15ec0118cef2846.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40142,
@@ -3249,10 +3249,10 @@
       "url": "relay_parts.0d8263d588107185.wasm"
     },
     "wasm/render_scene.wasm": {
-      "bytes": 6271,
-      "sha256": "87fe248f3ee7112fb3fbec7a52d190ac51d4df5008dad9c198572c0ec974d209",
+      "bytes": 6544,
+      "sha256": "fca3df19cd5b12b73e3d71bef9a186a63a443268913ea87906f957ed7d5d8cd6",
       "source": "wasm/render_scene.wasm",
-      "url": "render_scene.87fe248f3ee7112f.wasm"
+      "url": "render_scene.fca3df19cd5b12b7.wasm"
     },
     "wasm/session.wasm": {
       "bytes": 4618,
@@ -3261,10 +3261,10 @@
       "url": "session.241c434c44b9e0e0.wasm"
     },
     "wasm/spacecraft.wasm": {
-      "bytes": 6175,
-      "sha256": "63ec94156ef9bea469e436c4828991dcf00cba48279cc9eb61fadc018bc9be60",
+      "bytes": 7039,
+      "sha256": "87bf46afc1c065b9dd74c0150c75c4620b7a2252de7c3ecaa1b6241a1fdf29ee",
       "source": "wasm/spacecraft.wasm",
-      "url": "spacecraft.63ec94156ef9bea4.wasm"
+      "url": "spacecraft.87bf46afc1c065b9.wasm"
     },
     "wasm/turned_mesh.wasm": {
       "bytes": 11940,
@@ -3345,10 +3345,10 @@
       "url": "equipment-pick.b72d0a97892e5f88.mjs"
     },
     "web/exterior-sky-airglow.mjs": {
-      "bytes": 9615,
-      "sha256": "780226e65e797932943cd7e638aa15877850db28935d9327a41e80313a5549b7",
+      "bytes": 9604,
+      "sha256": "7ca1fe9560deb89dca0a3075b9e2055f1545719ded4679a532f4c01d87297da5",
       "source": "web/exterior-sky-airglow.mjs",
-      "url": "exterior-sky-airglow.780226e65e797932.mjs"
+      "url": "exterior-sky-airglow.7ca1fe9560deb89d.mjs"
     },
     "web/field-debris-drawing.mjs": {
       "bytes": 2417,
@@ -3375,10 +3375,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 130551,
-      "sha256": "f09daa33fa7180dbf2a8ed89b598120e3275c1a04d7f326386102a12c6d4a131",
+      "bytes": 131002,
+      "sha256": "4eb599375e0fc4c98366b5612a503e8532ec27db5471060caefc0aee53195a66",
       "source": "web/host.mjs",
-      "url": "host.f09daa33fa7180db.mjs"
+      "url": "host.4eb599375e0fc4c9.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3435,10 +3435,10 @@
       "url": "scene-render-policy.f2903a3fd496eda5.mjs"
     },
     "web/spacecraft-art.mjs": {
-      "bytes": 1550,
-      "sha256": "838ed79120e3628866d1f28054f7f23740c6bac67e55cda3bc5e3ff155ec33db",
+      "bytes": 1692,
+      "sha256": "aaf10fb0bd51ea63bc9b8617e2b73a84d96fe0a61771137aa1f0e474225d7b77",
       "source": "web/spacecraft-art.mjs",
-      "url": "spacecraft-art.838ed79120e36288.mjs"
+      "url": "spacecraft-art.aaf10fb0bd51ea63.mjs"
     },
     "web/style.css": {
       "bytes": 124324,
@@ -3490,5 +3490,13 @@
     }
   },
   "opening_shell_sha256": "1fcbb9ab26d5cfd26890e09a9f32ee19a628699e0c59665442e055a800822e1e",
-  "source_wosy": "0bf99ed593d2312440c99a8c21dbbf910747a87f"
+  "source_assets": {
+    "spacecraft-art.mesh": {
+      "baseline": "0bf99ed593d2312440c99a8c21dbbf910747a87f",
+      "baseline_sha256": "beabad87c0890b62813b91e280ad6d4035ff64f521850fbf9d15144f3d6e57f7",
+      "recipe": "tools/bake-rack-faces.py",
+      "recipe_sha256": "7edd7760cee58742aecbb5854e7115ed840e92ac34bdb4771b26dd4a0bcbe61e"
+    }
+  },
+  "source_wosy": "9111e307f162214473fc581dd860f7b002ef97e5"
 }
