@@ -1,6 +1,6 @@
 {
   "binary_assets_source": "demos-preview@95670724bf27c2d193b0bf2cd0ea7def3f85f967",
-  "compiler_sha256": "80d65302a98d7f4e6ba2bc5316f92a9815c2a5ddb4c831c654fcf5fdff466db7",
+  "compiler_sha256": "46f63840b3d72c7c22f69769438c444d0be2d373e69ea5e26c190d6b6c8fef82",
   "files": {
     "assets/apollo-body.glb": {
       "bytes": 1710140,
@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 10889,
-      "sha256": "13dbe83902ea4eb181379554660c65f398d283f901944c1f3f2cb6904a70668f",
+      "sha256": "c7a60d6026531e9af922c7fbb3913ee00f4d20d5aadd7b4530b4b56821f9abf3",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3225,10 +3225,10 @@
       "url": "marker.d20b303f8eccc26a.wasm"
     },
     "wasm/menu.wasm": {
-      "bytes": 77208,
-      "sha256": "a07a2994b2d1b648377676b442a96c7b1f25ea98f6bac9af2e7c399c4d52d36c",
+      "bytes": 78180,
+      "sha256": "da99be2e33d975d730dd8c775849950a8785bd0137601aa52531868b4406ff67",
       "source": "wasm/menu.wasm",
-      "url": "menu.a07a2994b2d1b648.wasm"
+      "url": "menu.da99be2e33d975d7.wasm"
     },
     "wasm/mission.wasm": {
       "bytes": 40924,
@@ -3279,10 +3279,10 @@
       "url": "turned_mesh.63b348fc075ad2d6.wasm"
     },
     "wasm/visor_text.wasm": {
-      "bytes": 73010,
-      "sha256": "d2226bb734a4e9d4c0865b949431bbbc2c1c7e960d9b0b388d6fb4d729a54825",
+      "bytes": 74065,
+      "sha256": "8b2a411f21c0f5baa35dd7fbc61d7c5fea07e282292499cdd202f4148ed2cb99",
       "source": "wasm/visor_text.wasm",
-      "url": "visor_text.d2226bb734a4e9d4.wasm"
+      "url": "visor_text.8b2a411f21c0f5ba.wasm"
     },
     "wasm/warning.wasm": {
       "bytes": 4677,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100244,
-      "sha256": "0c776d0009553d27025a23fe5564e64b244242393f803b7f8ba01862018e1342",
+      "sha256": "d5c929184f08ec970ec51784a653f41947b2330cb2f1f42c3df6b6360d9f8a66",
       "source": "web/host.mjs",
-      "url": "host.0c776d0009553d27.mjs"
+      "url": "host.d5c929184f08ec97.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3666,5 +3666,5 @@
       "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
     }
   },
-  "source_wosy": "8dfb003f26032bfce3753b05e34828a5afd81f4b"
+  "source_wosy": "4288860703054c7912b45cbb31330e730a8b81b6"
 }
