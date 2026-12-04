@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 11883,
-      "sha256": "fd282d53441e562a2ce9e866cff4ba71560ace2664a87e9b642d29cebe91fcfc",
+      "sha256": "639b20aa6bd344c8fce5bd32670e6fab6f40c55ff57712251aaa9aff096ba093",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3381,10 +3381,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 139395,
-      "sha256": "c64e84f2c775af953f660aa9f6b7b9070db90bcc0532ba6216d1cb850c52db53",
+      "bytes": 139479,
+      "sha256": "0ab9e5d9d98fa2bec3f259569409d70eeb4306ab8737573f38369889def79be1",
       "source": "web/host.mjs",
-      "url": "host.c64e84f2c775af95.mjs"
+      "url": "host.0ab9e5d9d98fa2be.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3522,5 +3522,5 @@
       "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
     }
   },
-  "source_wosy": "93ecad5fd5265b4e079422773dbb7506b31623ed"
+  "source_wosy": "f1a922510a522c8929d192c532610c2cbcf9b421"
 }
