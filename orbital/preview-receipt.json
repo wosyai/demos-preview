@@ -8,11 +8,11 @@
       "source": "assets/apollo-body.glb",
       "url": "apollo-body.eb11bcc9a7c48170.glb"
     },
-    "assets/apollo-material.png": {
-      "bytes": 379116,
-      "sha256": "3bb8aafeba6e79d5759645276403ef28042000b5b5cce1ff7e4e0abf238fd615",
-      "source": "assets/apollo-material.png",
-      "url": "apollo-material.3bb8aafeba6e79d5.png"
+    "assets/apollo-material.webp": {
+      "bytes": 334966,
+      "sha256": "dc4fbd6c72e0f0f3f4f331603006cc4aebf916308f84a34d1dd4a626ad939ee5",
+      "source": "assets/apollo-material.webp",
+      "url": "apollo-material.dc4fbd6c72e0f0f3.webp"
     },
     "assets/art/kenney-apple.glb": {
       "bytes": 25120,
@@ -3171,8 +3171,8 @@
       "url": "wosy-original-semibold.e99a4258393f7465.woff2"
     },
     "index.html": {
-      "bytes": 9783,
-      "sha256": "f04893bdaa7e9e3fa99e54c70250ec88cb0bc09a2fda607001a355cd8f1bcd25",
+      "bytes": 9784,
+      "sha256": "59d439694e9a017b5f1e1291fbc262da234212573cd1f74ce03eb75fcc64bbfb",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3375,10 +3375,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 131002,
-      "sha256": "4eb599375e0fc4c98366b5612a503e8532ec27db5471060caefc0aee53195a66",
+      "bytes": 130999,
+      "sha256": "73d8e2e25ebfd9aadc796e650762514c3f5dbd4932de30505cb228f1b10f5535",
       "source": "web/host.mjs",
-      "url": "host.4eb599375e0fc4c9.mjs"
+      "url": "host.73d8e2e25ebfd9aa.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3491,6 +3491,12 @@
   },
   "opening_shell_sha256": "1fcbb9ab26d5cfd26890e09a9f32ee19a628699e0c59665442e055a800822e1e",
   "source_assets": {
+    "apollo-material.webp": {
+      "baseline": "9111e307f162214473fc581dd860f7b002ef97e5",
+      "baseline_sha256": "3bb8aafeba6e79d5759645276403ef28042000b5b5cce1ff7e4e0abf238fd615",
+      "recipe": "tools/bake-apollo-webp.py",
+      "recipe_sha256": "50463b180080c66eee99022fbcc855631db676aff1988983a9d6b7e49e82920e"
+    },
     "spacecraft-art.mesh": {
       "baseline": "0bf99ed593d2312440c99a8c21dbbf910747a87f",
       "baseline_sha256": "beabad87c0890b62813b91e280ad6d4035ff64f521850fbf9d15144f3d6e57f7",
@@ -3498,5 +3504,5 @@
       "recipe_sha256": "7edd7760cee58742aecbb5854e7115ed840e92ac34bdb4771b26dd4a0bcbe61e"
     }
   },
-  "source_wosy": "9111e307f162214473fc581dd860f7b002ef97e5"
+  "source_wosy": "e0807822f17fdd662427a3f0925ce32bb16b190f"
 }
