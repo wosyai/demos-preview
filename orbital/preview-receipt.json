@@ -4,7 +4,7 @@
   "entry_aliases": {
     "preview.html": {
       "bytes": 11645,
-      "sha256": "de95ef5e666f9064e58dc87f7bad950c04313d49ee3729809c3be527f34ddd27",
+      "sha256": "198a578fc9dcf2d1fe1b98de7975a2cb5222435363d495082c1d9f24fcfaeacc",
       "target": "index.html",
       "url": "preview.html"
     }
@@ -3180,7 +3180,7 @@
     },
     "index.html": {
       "bytes": 11645,
-      "sha256": "de95ef5e666f9064e58dc87f7bad950c04313d49ee3729809c3be527f34ddd27",
+      "sha256": "198a578fc9dcf2d1fe1b98de7975a2cb5222435363d495082c1d9f24fcfaeacc",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3209,10 +3209,10 @@
       "url": "drift.2f92c2828b94476a.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 610522,
-      "sha256": "fb448d5e80a767b7450ffcea4184703c611911c515d0fd31d8616ed1d6449cdf",
+      "bytes": 610570,
+      "sha256": "c84d00d10f0ccb947300ba11869b421d3ea74bd1eb400c10773c7829f7094493",
       "source": "wasm/engine.wasm",
-      "url": "engine.fb448d5e80a767b7.wasm"
+      "url": "engine.c84d00d10f0ccb94.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3383,10 +3383,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 137270,
-      "sha256": "58565370b96f7e67249aa1880decd67d6f9bfdd006af133dd68822f9ab659f63",
+      "bytes": 137642,
+      "sha256": "e6b5a3120ece2a6ce966953f57c8d67cfefab9e8df721c6cb4ef7e5b4fbec712",
       "source": "web/host.mjs",
-      "url": "host.58565370b96f7e67.mjs"
+      "url": "host.e6b5a3120ece2a6c.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3512,5 +3512,5 @@
       "recipe_sha256": "f16e86f55fa20b5ef3b285bd42d89746ca321b1036704d178510b6b6820b6083"
     }
   },
-  "source_wosy": "cd37720df0ac91f8777bd3487b1d5d1d8a57cebe"
+  "source_wosy": "8de49c5aba325975a5c98fecf501533966b68d7c"
 }
