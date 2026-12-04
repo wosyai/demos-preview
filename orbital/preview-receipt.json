@@ -3172,7 +3172,7 @@
     },
     "index.html": {
       "bytes": 9881,
-      "sha256": "85d69e0eff6697822d6eea0cb2b943773a453295a53edadff20cb91cf93f75b7",
+      "sha256": "05362eba73607640eabc0c2dafb9b5f4c035f8b90af44da1a22e8dcafaec3213",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3285,10 +3285,10 @@
       "url": "warning.e1605647dd09341e.wasm"
     },
     "web/apollo-woven-suit.mjs": {
-      "bytes": 34009,
-      "sha256": "a415e3bc5e751147a55331d15e1d5290ca2a79a2dbcb37d7abc81a266b95e381",
+      "bytes": 34003,
+      "sha256": "f729d8a4353f9fbe3ae781259a68a7ebe624731288cd00c97baa6e9dd4ca8843",
       "source": "web/apollo-woven-suit.mjs",
-      "url": "apollo-woven-suit.a415e3bc5e751147.mjs"
+      "url": "apollo-woven-suit.f729d8a4353f9fbe.mjs"
     },
     "web/apple-physical.mjs": {
       "bytes": 8011,
@@ -3376,9 +3376,9 @@
     },
     "web/host.mjs": {
       "bytes": 133995,
-      "sha256": "a4a27154205b1bc542e96027ab6c3555e4a07076efbc486fcb62321ba02158b0",
+      "sha256": "cf044d1310100f25b26a5a2636386815617e726bb5eb5617f87b94c7a4c8a400",
       "source": "web/host.mjs",
-      "url": "host.a4a27154205b1bc5.mjs"
+      "url": "host.cf044d1310100f25.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3504,5 +3504,5 @@
       "recipe_sha256": "7edd7760cee58742aecbb5854e7115ed840e92ac34bdb4771b26dd4a0bcbe61e"
     }
   },
-  "source_wosy": "f07cd34f2c5174c2e32a9dcd7801ad0310945ea7"
+  "source_wosy": "fd4fa7d9c795552717496fbb43ccc78bd6ab9055"
 }
