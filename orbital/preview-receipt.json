@@ -4,7 +4,7 @@
   "entry_aliases": {
     "preview.html": {
       "bytes": 11645,
-      "sha256": "ea86504547f557ce12cbc20e9037178dc6a139c4eb79405dc8784304d0df0665",
+      "sha256": "095800fe36e6ec3d51066736eb4ab885d80e3057ecf24c39f7c4eff3e7260d97",
       "target": "index.html",
       "url": "preview.html"
     }
@@ -3180,7 +3180,7 @@
     },
     "index.html": {
       "bytes": 11645,
-      "sha256": "ea86504547f557ce12cbc20e9037178dc6a139c4eb79405dc8784304d0df0665",
+      "sha256": "095800fe36e6ec3d51066736eb4ab885d80e3057ecf24c39f7c4eff3e7260d97",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3251,10 +3251,10 @@
       "url": "pointer.143dd83a67c15696.wasm"
     },
     "wasm/relay_parts.wasm": {
-      "bytes": 67135,
-      "sha256": "2a181c3a54e39f5af0d161d5aa7579a2fe451add81ae39647f336fa37d9cd937",
+      "bytes": 67185,
+      "sha256": "662275e2a5d26f7b6348e25a9956c7496451f670677f439965a0f4c79dd81386",
       "source": "wasm/relay_parts.wasm",
-      "url": "relay_parts.2a181c3a54e39f5a.wasm"
+      "url": "relay_parts.662275e2a5d26f7b.wasm"
     },
     "wasm/render_scene.wasm": {
       "bytes": 8079,
@@ -3384,9 +3384,9 @@
     },
     "web/host.mjs": {
       "bytes": 137270,
-      "sha256": "c84d68556303be6e31a3e7af3e0ae18f751adfa0dd22d7bc33b0fa7614ab691b",
+      "sha256": "f2aa9fca6f5ac0b2f3c30c10af94f9acbd9e7870bab4a7e663df5a97e1fdfd7f",
       "source": "web/host.mjs",
-      "url": "host.c84d68556303be6e.mjs"
+      "url": "host.f2aa9fca6f5ac0b2.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3512,5 +3512,5 @@
       "recipe_sha256": "f16e86f55fa20b5ef3b285bd42d89746ca321b1036704d178510b6b6820b6083"
     }
   },
-  "source_wosy": "296137d0e6bd290500448bd943f97fa070014bfc"
+  "source_wosy": "f46579198acf87531318daaf2ab7dcbc4a2fc54f"
 }
