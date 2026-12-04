@@ -3136,9 +3136,9 @@
     },
     "assets/spacecraft-art.mesh": {
       "bytes": 236260,
-      "sha256": "122cdf246e9ee7a0451a1e7b3c1f1ba75e7c853260d3ebcac665f5e509b0238d",
+      "sha256": "91edaa185239a8614a0c457a53618c870b4e3087e982fe8ed8db05a930f7ce1b",
       "source": "assets/spacecraft-art.mesh",
-      "url": "spacecraft-art.122cdf246e9ee7a0.mesh"
+      "url": "spacecraft-art.91edaa185239a861.mesh"
     },
     "assets/star-anchors.bin": {
       "bytes": 464265,
@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 10889,
-      "sha256": "27ef4c7b7f17b86139cd5c8fff293558012452c60edc714383f28bcad5664f50",
+      "sha256": "13dbe83902ea4eb181379554660c65f398d283f901944c1f3f2cb6904a70668f",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3207,10 +3207,10 @@
       "url": "drift.05f2610094ea0440.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 612150,
-      "sha256": "ab3db50c4303df229bdac4bf8399ed9d9c62fda4eb70af4aa876cd64f5d2443e",
+      "bytes": 612264,
+      "sha256": "8ea44e374ec9d60706e824e02f67071d94fbfaa6e4e15eb7763762a0fefeda45",
       "source": "wasm/engine.wasm",
-      "url": "engine.ab3db50c4303df22.wasm"
+      "url": "engine.8ea44e374ec9d607.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100244,
-      "sha256": "c59468d5ff599ac1d45890f47e3cf937d38d232492c5d7048b451aff23a80f24",
+      "sha256": "0c776d0009553d27025a23fe5564e64b244242393f803b7f8ba01862018e1342",
       "source": "web/host.mjs",
-      "url": "host.c59468d5ff599ac1.mjs"
+      "url": "host.0c776d0009553d27.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3441,10 +3441,10 @@
       "url": "equipment-pick-targetSurface-1.2b6413d324cf9801.glsl"
     },
     "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl": {
-      "bytes": 10458,
-      "sha256": "beee238bb838a0e649ff1a26082b1209dc6fd4b5b76ffe47117d028525fa093c",
+      "bytes": 12012,
+      "sha256": "040172c8730b61f3798cc17dfc0e41b7fd8287251f86f0b65cf389417179fcfa",
       "source": "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl",
-      "url": "exterior-sky-airglow-exteriorSky-1.beee238bb838a0e6.glsl"
+      "url": "exterior-sky-airglow-exteriorSky-1.040172c8730b61f3.glsl"
     },
     "web/shaders/field-debris-drawing-fragment-2.glsl": {
       "bytes": 429,
@@ -3657,7 +3657,7 @@
       "baseline": "0bf99ed593d2312440c99a8c21dbbf910747a87f",
       "baseline_sha256": "beabad87c0890b62813b91e280ad6d4035ff64f521850fbf9d15144f3d6e57f7",
       "recipe": "tools/bake-rack-faces.py",
-      "recipe_sha256": "f16e86f55fa20b5ef3b285bd42d89746ca321b1036704d178510b6b6820b6083"
+      "recipe_sha256": "136f78b1057b23a8a297604a2cf8cfbd2408718522916c091c64ef97b4c45359"
     },
     "star-anchors.bin": {
       "baseline": "0658d3f19c05832a4bcaa7d36a22b9757b233a95",
@@ -3666,5 +3666,5 @@
       "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
     }
   },
-  "source_wosy": "36c0e853db11625240a9629b15b1d77c0c99d448"
+  "source_wosy": "8dfb003f26032bfce3753b05e34828a5afd81f4b"
 }
