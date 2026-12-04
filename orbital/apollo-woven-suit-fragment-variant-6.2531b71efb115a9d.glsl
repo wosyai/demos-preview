@@ -1,0 +1,1 @@
+float sunVisibility=stationSun&&direct>0.?shadowAt(world,N,direct):1.;

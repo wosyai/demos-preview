@@ -1,0 +1,1 @@
+const float sunVisibility=1.;

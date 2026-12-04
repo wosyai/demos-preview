@@ -1,6 +1,6 @@
 {
   "binary_assets_source": "demos-preview@95670724bf27c2d193b0bf2cd0ea7def3f85f967",
-  "compiler_sha256": "b2625783a8ead8983cc178d3a285d81718d9a88fb0c2a2a34d7f4c786ad41a87",
+  "compiler_sha256": "80d65302a98d7f4e6ba2bc5316f92a9815c2a5ddb4c831c654fcf5fdff466db7",
   "files": {
     "assets/apollo-body.glb": {
       "bytes": 1710140,
@@ -3177,28 +3177,28 @@
       "url": "wosy-original-semibold.e99a4258393f7465.woff2"
     },
     "index.html": {
-      "bytes": 11883,
-      "sha256": "6e53aa82b010767c64cd0ed52d475c43f47f9a4ea944c4ad5720130210525027",
+      "bytes": 10889,
+      "sha256": "27ef4c7b7f17b86139cd5c8fff293558012452c60edc714383f28bcad5664f50",
       "source": "index.html",
-      "url": "index.html"
+      "url": "preview.html"
     },
     "wasm/apollo_hand.wasm": {
-      "bytes": 196199,
-      "sha256": "c3bc1530d5ff051581dd0a11eaa4386d9032358640711bd39ebd0a80ec62d2b4",
+      "bytes": 209791,
+      "sha256": "bee897aa3d3e4540044460adfaa8f732ff04742b76dd1c9e596dc5346b69f3d7",
       "source": "wasm/apollo_hand.wasm",
-      "url": "apollo_hand.c3bc1530d5ff0515.wasm"
+      "url": "apollo_hand.bee897aa3d3e4540.wasm"
     },
     "wasm/audio.wasm": {
-      "bytes": 18986,
-      "sha256": "dbf37bd1aea7b5e4d1ec9a7be381b70d84c8a029350829a77ede210dc45ae622",
+      "bytes": 16650,
+      "sha256": "0965484dcc5ab4f0cf7c557313699f27b77c4276ad19a79ce054b61f97fecd22",
       "source": "wasm/audio.wasm",
-      "url": "audio.dbf37bd1aea7b5e4.wasm"
+      "url": "audio.0965484dcc5ab4f0.wasm"
     },
     "wasm/contact_layout.wasm": {
-      "bytes": 23457,
-      "sha256": "3a2127e7038dfedbc1c8510e3c22284be490b0c4711d3af4fd701ddf92eb44dc",
+      "bytes": 23244,
+      "sha256": "cda329baaf19475a7c434cf8a38941b575c015b34cebcef4f6b3fdfce3120056",
       "source": "wasm/contact_layout.wasm",
-      "url": "contact_layout.3a2127e7038dfedb.wasm"
+      "url": "contact_layout.cda329baaf19475a.wasm"
     },
     "wasm/drift.wasm": {
       "bytes": 2796,
@@ -3207,10 +3207,10 @@
       "url": "drift.05f2610094ea0440.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 613513,
-      "sha256": "3d52894c446321bd2a8dfc15f7dd8e53c9812f3923052fd525b5c21d0a4f3c0c",
+      "bytes": 612150,
+      "sha256": "ab3db50c4303df229bdac4bf8399ed9d9c62fda4eb70af4aa876cd64f5d2443e",
       "source": "wasm/engine.wasm",
-      "url": "engine.3d52894c446321bd.wasm"
+      "url": "engine.ab3db50c4303df22.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3225,64 +3225,64 @@
       "url": "marker.d20b303f8eccc26a.wasm"
     },
     "wasm/menu.wasm": {
-      "bytes": 72643,
-      "sha256": "d7ba52202ad606b32d5bf7d9771a9735c9e77876f28900745a4e844042d44b0f",
+      "bytes": 77208,
+      "sha256": "a07a2994b2d1b648377676b442a96c7b1f25ea98f6bac9af2e7c399c4d52d36c",
       "source": "wasm/menu.wasm",
-      "url": "menu.d7ba52202ad606b3.wasm"
+      "url": "menu.a07a2994b2d1b648.wasm"
     },
     "wasm/mission.wasm": {
-      "bytes": 37688,
-      "sha256": "9f08c76261b0799147efbef690aeb26505a8aafe9206fb10ce8ca03e390d059e",
+      "bytes": 40924,
+      "sha256": "ac23f706339b62e36cef700dc5c66039402f7b02d10d79905f6360630c2b1645",
       "source": "wasm/mission.wasm",
-      "url": "mission.9f08c76261b07991.wasm"
+      "url": "mission.ac23f706339b62e3.wasm"
     },
     "wasm/plaque.wasm": {
-      "bytes": 39672,
-      "sha256": "53c46db245f407cef40e925b69ff25c8a1758d419ffff1d393b4abfc8867d982",
+      "bytes": 43143,
+      "sha256": "5a49444d9bd15ee0da1bbb8697175fb7f0ff419494df7f1c2c3ecc106c0b9017",
       "source": "wasm/plaque.wasm",
-      "url": "plaque.53c46db245f407ce.wasm"
+      "url": "plaque.5a49444d9bd15ee0.wasm"
     },
     "wasm/pointer.wasm": {
-      "bytes": 14135,
-      "sha256": "3e9aff01d3a3fd39cf98f76054fad7f308d607497484fb165711c0cccd718597",
+      "bytes": 15836,
+      "sha256": "8783aaca7426dde1139dd7a94fea04ba0b421f9f2033a7c4e5fd7d87ec7d5541",
       "source": "wasm/pointer.wasm",
-      "url": "pointer.3e9aff01d3a3fd39.wasm"
+      "url": "pointer.8783aaca7426dde1.wasm"
     },
     "wasm/relay_parts.wasm": {
-      "bytes": 71615,
-      "sha256": "b9dad188ce98e36fc209f6f01723b427b7b89b29d77bc8f68b973c2a106de893",
+      "bytes": 94599,
+      "sha256": "7538ce39afc1f15042f031c3ae0646f0a19415f9d71ee8f1b5ce655a1aee8bc3",
       "source": "wasm/relay_parts.wasm",
-      "url": "relay_parts.b9dad188ce98e36f.wasm"
+      "url": "relay_parts.7538ce39afc1f150.wasm"
     },
     "wasm/render_scene.wasm": {
-      "bytes": 12165,
-      "sha256": "d4fbe760eeb266c04a9c973ee6f9fa6f728e63efe11b848bafe9ed3b88609f91",
+      "bytes": 12682,
+      "sha256": "102cfa8d3fe30362fb28beff56f3e0204039a80e2353ea80dea8be8c936d43a8",
       "source": "wasm/render_scene.wasm",
-      "url": "render_scene.d4fbe760eeb266c0.wasm"
+      "url": "render_scene.102cfa8d3fe30362.wasm"
     },
     "wasm/session.wasm": {
-      "bytes": 20985,
-      "sha256": "235fa5004e26cf09e65d7d5c893c85c88e6220e6633032862d3a0bebaa2ed0f4",
+      "bytes": 36466,
+      "sha256": "7402494c4f6f408d1e1537b894ce759235a6a16426812266bb2ee12408b5aca3",
       "source": "wasm/session.wasm",
-      "url": "session.235fa5004e26cf09.wasm"
+      "url": "session.7402494c4f6f408d.wasm"
     },
     "wasm/spacecraft.wasm": {
-      "bytes": 16171,
-      "sha256": "e5ee256ddd427f525a3610075b2ed7d7c89b2965b9d7e3eed1712c1cba30bd28",
+      "bytes": 17125,
+      "sha256": "3ff2ac3a26fac0733fe4b7136a97f649a868b9a9e93bd60802c79d279a1ddaba",
       "source": "wasm/spacecraft.wasm",
-      "url": "spacecraft.e5ee256ddd427f52.wasm"
+      "url": "spacecraft.3ff2ac3a26fac073.wasm"
     },
     "wasm/turned_mesh.wasm": {
-      "bytes": 11940,
-      "sha256": "000a90e6a38ce84e4e2341d98731b692f3c740a0ca9ca416090b87340e9822a0",
+      "bytes": 15636,
+      "sha256": "63b348fc075ad2d6c28018ce1a98c85c661d17f2d07c16c50dbcb06cbb2e6482",
       "source": "wasm/turned_mesh.wasm",
-      "url": "turned_mesh.000a90e6a38ce84e.wasm"
+      "url": "turned_mesh.63b348fc075ad2d6.wasm"
     },
     "wasm/visor_text.wasm": {
-      "bytes": 134531,
-      "sha256": "f38f7cd8f619aaf92b9a8c72c3a7f61090e8305227d44098edc01e13b7a6fded",
+      "bytes": 73010,
+      "sha256": "d2226bb734a4e9d4c0865b949431bbbc2c1c7e960d9b0b388d6fb4d729a54825",
       "source": "wasm/visor_text.wasm",
-      "url": "visor_text.f38f7cd8f619aaf9.wasm"
+      "url": "visor_text.d2226bb734a4e9d4.wasm"
     },
     "wasm/warning.wasm": {
       "bytes": 4677,
@@ -3290,89 +3290,11 @@
       "source": "wasm/warning.wasm",
       "url": "warning.b38056fffe343602.wasm"
     },
-    "web/apollo-woven-suit.mjs": {
-      "bytes": 26911,
-      "sha256": "3df3feaa3f214ddb5205c4e473812e6b79fe9fdee1ec044fb40b690d0698126d",
-      "source": "web/apollo-woven-suit.mjs",
-      "url": "apollo-woven-suit.3df3feaa3f214ddb.mjs"
-    },
-    "web/apple-physical.mjs": {
-      "bytes": 8438,
-      "sha256": "2b4bbcfc570e259d554340142065526153712e3a266b899d13789a5f4ab8d48f",
-      "source": "web/apple-physical.mjs",
-      "url": "apple-physical.2b4bbcfc570e259d.mjs"
-    },
-    "web/audio_bridge.mjs": {
-      "bytes": 2753,
-      "sha256": "ef1b2647f0e8de9577c82af87826a5ed95b570f8345584021c4e1f042bafb155",
-      "source": "web/audio_bridge.mjs",
-      "url": "audio_bridge.ef1b2647f0e8de95.mjs"
-    },
-    "web/audio_device.mjs": {
-      "bytes": 3358,
-      "sha256": "0d267ed561ae2130e1941aca2527c2c82e361f84ca31976d16baeb63ea67349a",
-      "source": "web/audio_device.mjs",
-      "url": "audio_device.0d267ed561ae2130.mjs"
-    },
-    "web/cargo-interaction-mix.mjs": {
-      "bytes": 73,
-      "sha256": "d4b7dc37674dc5b17f974de6fb1a5ade5a0b9e35bf8a3ed14cccd81a8436dc54",
-      "source": "web/cargo-interaction-mix.mjs",
-      "url": "cargo-interaction-mix.d4b7dc37674dc5b1.mjs"
-    },
-    "web/contact-ink-cargo-cycle.mjs": {
-      "bytes": 5055,
-      "sha256": "37bd91f6eb633d8078f163a378d3e954441ce25a8bc0be8fb0917c2030825b5c",
-      "source": "web/contact-ink-cargo-cycle.mjs",
-      "url": "contact-ink-cargo-cycle.37bd91f6eb633d80.mjs"
-    },
-    "web/coolant-cartridge-recessed.mjs": {
-      "bytes": 3393,
-      "sha256": "f83667bfab1aa16d64d98c034d45d9e2c8dd593d5f3f6e3fc85108c69a75424b",
-      "source": "web/coolant-cartridge-recessed.mjs",
-      "url": "coolant-cartridge-recessed.f83667bfab1aa16d.mjs"
-    },
-    "web/drift-projection.mjs": {
-      "bytes": 3022,
-      "sha256": "62f20f3505e3f6a1a13bfd0bfe688e54284cd1025ef504158c1c60c0324e6c58",
-      "source": "web/drift-projection.mjs",
-      "url": "drift-projection.62f20f3505e3f6a1.mjs"
-    },
-    "web/earth-detail.mjs": {
-      "bytes": 4913,
-      "sha256": "a89364ae39879ff8a2dabdf8f0caa885087cb0cfbb92c759cff8159bd5c2fc55",
-      "source": "web/earth-detail.mjs",
-      "url": "earth-detail.a89364ae39879ff8.mjs"
-    },
-    "web/equipment-pick.mjs": {
-      "bytes": 3204,
-      "sha256": "b72d0a97892e5f88109ca97eaebdace7ba62c6ec66c47776adc1c62e200c1650",
-      "source": "web/equipment-pick.mjs",
-      "url": "equipment-pick.b72d0a97892e5f88.mjs"
-    },
-    "web/exterior-sky-airglow.mjs": {
-      "bytes": 10704,
-      "sha256": "082b255dab68717e106851508c9a38c1bbe03e1f160766083c26afb6fef292bf",
-      "source": "web/exterior-sky-airglow.mjs",
-      "url": "exterior-sky-airglow.082b255dab68717e.mjs"
-    },
-    "web/field-debris-drawing.mjs": {
-      "bytes": 2417,
-      "sha256": "fcd18187fc8a6a3c3401b5e6a5d1a1d5f52375048c7bcfb4482c82286673fc64",
-      "source": "web/field-debris-drawing.mjs",
-      "url": "field-debris-drawing.fcd18187fc8a6a3c.mjs"
-    },
-    "web/hologram-controls-held.mjs": {
-      "bytes": 7610,
-      "sha256": "5b508b7dd7c0b2e984cd1588ce68593c1a66369c77e05c6d6a0e6006c925dca6",
-      "source": "web/hologram-controls-held.mjs",
-      "url": "hologram-controls-held.5b508b7dd7c0b2e9.mjs"
-    },
-    "web/hologram-interface-layout.mjs": {
-      "bytes": 1079,
-      "sha256": "ef6f1b54849711162c0fd62f5d78eef92a3f902a81cb366aa929d9799f379c22",
-      "source": "web/hologram-interface-layout.mjs",
-      "url": "hologram-interface-layout.ef6f1b5484971116.mjs"
+    "web/browser-boundary.mjs": {
+      "bytes": 137600,
+      "sha256": "f6f8af1deba29a70571376ab585388e624c37e8d47e65d8f6e1e7f12cb4907b8",
+      "source": "web/browser-boundary.mjs",
+      "url": "browser-boundary.f6f8af1deba29a70.mjs"
     },
     "web/hologram-interface.css": {
       "bytes": 2198,
@@ -3381,10 +3303,10 @@
       "url": "hologram-interface.1e953a2fbb0b8338.css"
     },
     "web/host.mjs": {
-      "bytes": 139127,
-      "sha256": "1c384e602e6836cd22bec2bc8516bba828fc5168e397f5d50b493109edaaa097",
+      "bytes": 100244,
+      "sha256": "c59468d5ff599ac1d45890f47e3cf937d38d232492c5d7048b451aff23a80f24",
       "source": "web/host.mjs",
-      "url": "host.1c384e602e6836cd.mjs"
+      "url": "host.c59468d5ff599ac1.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3392,89 +3314,317 @@
       "source": "web/network-visor.css",
       "url": "network-visor.4b1380ba85a2801f.css"
     },
-    "web/pointer-intent.mjs": {
-      "bytes": 1304,
-      "sha256": "dc20cf2c2e21c030ec75a22392962a1cf333855d35ee036630ce568cf9de07da",
-      "source": "web/pointer-intent.mjs",
-      "url": "pointer-intent.dc20cf2c2e21c030.mjs"
-    },
-    "web/power-module-drawing.mjs": {
-      "bytes": 1985,
-      "sha256": "e50ab36a34862804c464cd213baec5ea5775f683df182df9a9f09b6478cbaee7",
-      "source": "web/power-module-drawing.mjs",
-      "url": "power-module-drawing.e50ab36a34862804.mjs"
-    },
-    "web/reentry-glow.mjs": {
-      "bytes": 2938,
-      "sha256": "72f630912e46a4398c1cc2d9028a58cd358e5d0f3f26ac74342411b7c388a42b",
-      "source": "web/reentry-glow.mjs",
-      "url": "reentry-glow.72f630912e46a439.mjs"
-    },
-    "web/relay-effects-continuous.mjs": {
-      "bytes": 2180,
-      "sha256": "f0bdabbee1a3a59f1cf313daa38e020d38b682485501b2fd735a07740a1a8d8f",
-      "source": "web/relay-effects-continuous.mjs",
-      "url": "relay-effects-continuous.f0bdabbee1a3a59f.mjs"
-    },
-    "web/relay-parts-bridge.mjs": {
-      "bytes": 13660,
-      "sha256": "ad8332edbca9aad3d9794e704f680588ca811a14ef5d6d369cbf8ffccf63d374",
-      "source": "web/relay-parts-bridge.mjs",
-      "url": "relay-parts-bridge.ad8332edbca9aad3.mjs"
-    },
     "web/relay-readiness.css": {
       "bytes": 572,
       "sha256": "73af168715c3815e268a18146ee5132448d290351c8bdba909b411bbbb763912",
       "source": "web/relay-readiness.css",
       "url": "relay-readiness.73af168715c3815e.css"
     },
-    "web/rig-wosy-apple-cradle.mjs": {
-      "bytes": 15510,
-      "sha256": "61ce9df7a16d542e283bd9047613c937ecb21a1afa6331b5eabdf874407203bf",
-      "source": "web/rig-wosy-apple-cradle.mjs",
-      "url": "rig-wosy-apple-cradle.61ce9df7a16d542e.mjs"
+    "web/shaders/apollo-woven-suit-fragment-2.glsl": {
+      "bytes": 5147,
+      "sha256": "607ff8ad555954bf1e789338f3e5953313bb7243c8f41ac4b9b954e4b2033ab2",
+      "source": "web/shaders/apollo-woven-suit-fragment-2.glsl",
+      "url": "apollo-woven-suit-fragment-2.607ff8ad555954bf.glsl"
     },
-    "web/scene-render-policy.mjs": {
-      "bytes": 3826,
-      "sha256": "efbbd417b59ad9f000dc4edeb3499601e9bb79839b10c35b7ab65f414639ce79",
-      "source": "web/scene-render-policy.mjs",
-      "url": "scene-render-policy.efbbd417b59ad9f0.mjs"
+    "web/shaders/apollo-woven-suit-fragment-variant-3.glsl": {
+      "bytes": 104,
+      "sha256": "92d708c25d2b3eca980d4000ca2fc5e2d8680adcb7755224be4a2431c4b86d0b",
+      "source": "web/shaders/apollo-woven-suit-fragment-variant-3.glsl",
+      "url": "apollo-woven-suit-fragment-variant-3.92d708c25d2b3eca.glsl"
     },
-    "web/spacecraft-art.mjs": {
-      "bytes": 2842,
-      "sha256": "80695bde2f2e892068d54568bbcb2888049efc14c37f8444e7a1d6e5b9380fcc",
-      "source": "web/spacecraft-art.mjs",
-      "url": "spacecraft-art.80695bde2f2e8920.mjs"
+    "web/shaders/apollo-woven-suit-fragment-variant-4.glsl": {
+      "bytes": 65,
+      "sha256": "9eaa50da3fdf21eb0cd58e1e43d0c638c566a5c8dd47a3ce407fbacf13e5f2ef",
+      "source": "web/shaders/apollo-woven-suit-fragment-variant-4.glsl",
+      "url": "apollo-woven-suit-fragment-variant-4.9eaa50da3fdf21eb.glsl"
+    },
+    "web/shaders/apollo-woven-suit-fragment-variant-5.glsl": {
+      "bytes": 194,
+      "sha256": "456b87d14da00c9cf641815236dac9bbfd2edc944397f55abeb71846f633fce4",
+      "source": "web/shaders/apollo-woven-suit-fragment-variant-5.glsl",
+      "url": "apollo-woven-suit-fragment-variant-5.456b87d14da00c9c.glsl"
+    },
+    "web/shaders/apollo-woven-suit-fragment-variant-6.glsl": {
+      "bytes": 70,
+      "sha256": "2531b71efb115a9d1e8ed245e1334928f291849afc20976a0b5adbdc7f9204c1",
+      "source": "web/shaders/apollo-woven-suit-fragment-variant-6.glsl",
+      "url": "apollo-woven-suit-fragment-variant-6.2531b71efb115a9d.glsl"
+    },
+    "web/shaders/apollo-woven-suit-fragment-variant-7.glsl": {
+      "bytes": 29,
+      "sha256": "e9a6782e2f7a7f1ca2f06e59c36454ac052b87bb98dc47548bfe4e88f3a799fc",
+      "source": "web/shaders/apollo-woven-suit-fragment-variant-7.glsl",
+      "url": "apollo-woven-suit-fragment-variant-7.e9a6782e2f7a7f1c.glsl"
+    },
+    "web/shaders/apollo-woven-suit-fragment-variant-8.glsl": {
+      "bytes": 59,
+      "sha256": "0bd44e4c22869ee5f527154aea55bfc5dd99214ab9ddffb38be0de8e1ec38e17",
+      "source": "web/shaders/apollo-woven-suit-fragment-variant-8.glsl",
+      "url": "apollo-woven-suit-fragment-variant-8.0bd44e4c22869ee5.glsl"
+    },
+    "web/shaders/apollo-woven-suit-fragment-variant-9.glsl": {
+      "bytes": 65,
+      "sha256": "20365b9542207ea35e34754b09ad25ba2ae92da5315a73bef00bb248a679a5ae",
+      "source": "web/shaders/apollo-woven-suit-fragment-variant-9.glsl",
+      "url": "apollo-woven-suit-fragment-variant-9.20365b9542207ea3.glsl"
+    },
+    "web/shaders/apollo-woven-suit-vertex-1.glsl": {
+      "bytes": 1655,
+      "sha256": "30fa28cf776289a479f49dcc2d60f6db8a1eb4267aa4c5b6bbd6e994c10f895a",
+      "source": "web/shaders/apollo-woven-suit-vertex-1.glsl",
+      "url": "apollo-woven-suit-vertex-1.30fa28cf776289a4.glsl"
+    },
+    "web/shaders/apple-physical-fragment-2.glsl": {
+      "bytes": 576,
+      "sha256": "71a26850515b25b2fc52d71381cf3fb827f3d458f969ac1bb2a93e35ceca2f23",
+      "source": "web/shaders/apple-physical-fragment-2.glsl",
+      "url": "apple-physical-fragment-2.71a26850515b25b2.glsl"
+    },
+    "web/shaders/apple-physical-vertex-1.glsl": {
+      "bytes": 620,
+      "sha256": "7032db2942e86944dff2404098d29f8ee547394bc70a1a466701a538f449000f",
+      "source": "web/shaders/apple-physical-vertex-1.glsl",
+      "url": "apple-physical-vertex-1.7032db2942e86944.glsl"
+    },
+    "web/shaders/cargo-interaction-mix-interactionMix-1.glsl": {
+      "bytes": 42,
+      "sha256": "dd5fbb04989053fb29d11654f1bdf1701ff20631a27d15877462f8803e5e8b41",
+      "source": "web/shaders/cargo-interaction-mix-interactionMix-1.glsl",
+      "url": "cargo-interaction-mix-interactionMix-1.dd5fbb04989053fb.glsl"
+    },
+    "web/shaders/contact-ink-cargo-cycle-fragment-2.glsl": {
+      "bytes": 138,
+      "sha256": "03ebfd74e1ee92b62fe7090770dedf39e81a31eea255b2571db9d7adda2e110a",
+      "source": "web/shaders/contact-ink-cargo-cycle-fragment-2.glsl",
+      "url": "contact-ink-cargo-cycle-fragment-2.03ebfd74e1ee92b6.glsl"
+    },
+    "web/shaders/contact-ink-cargo-cycle-vertex-1.glsl": {
+      "bytes": 190,
+      "sha256": "b3b959b159574a9c0bc2f5975a95092e695cbc86306dbdccb39a2051f124f952",
+      "source": "web/shaders/contact-ink-cargo-cycle-vertex-1.glsl",
+      "url": "contact-ink-cargo-cycle-vertex-1.b3b959b159574a9c.glsl"
+    },
+    "web/shaders/coolant-cartridge-recessed-fragment-2.glsl": {
+      "bytes": 1543,
+      "sha256": "81fa16d3087c00ed0e0ed16a089ba0e52644a77144882a722353b02d08f66813",
+      "source": "web/shaders/coolant-cartridge-recessed-fragment-2.glsl",
+      "url": "coolant-cartridge-recessed-fragment-2.81fa16d3087c00ed.glsl"
+    },
+    "web/shaders/coolant-cartridge-recessed-vertex-1.glsl": {
+      "bytes": 671,
+      "sha256": "750cc8e7f5a984c3f9023cfa8ced046e1f5490093e15f18069ae357a28c0f5b3",
+      "source": "web/shaders/coolant-cartridge-recessed-vertex-1.glsl",
+      "url": "coolant-cartridge-recessed-vertex-1.750cc8e7f5a984c3.glsl"
+    },
+    "web/shaders/drift-projection-fragment-2.glsl": {
+      "bytes": 558,
+      "sha256": "e63fc9b10004c11e4bd961bf45c69ba281258be1a30ebf35354567fae6a95335",
+      "source": "web/shaders/drift-projection-fragment-2.glsl",
+      "url": "drift-projection-fragment-2.e63fc9b10004c11e.glsl"
+    },
+    "web/shaders/drift-projection-vertex-1.glsl": {
+      "bytes": 706,
+      "sha256": "07b00eac46fe2606ec0698fc6d0740b361d4f8241fcc55605a8bdbb8d4b00292",
+      "source": "web/shaders/drift-projection-vertex-1.glsl",
+      "url": "drift-projection-vertex-1.07b00eac46fe2606.glsl"
+    },
+    "web/shaders/equipment-pick-pickFragment-2.glsl": {
+      "bytes": 157,
+      "sha256": "5bb6159dc10a877c96a2a41aed266cc7518417f1521a9bfdf5cbfd93e1142049",
+      "source": "web/shaders/equipment-pick-pickFragment-2.glsl",
+      "url": "equipment-pick-pickFragment-2.5bb6159dc10a877c.glsl"
+    },
+    "web/shaders/equipment-pick-targetSurface-1.glsl": {
+      "bytes": 419,
+      "sha256": "2b6413d324cf9801cc125aa6dfcf61d7be034c66994f21fdef4b7366bfdbaddc",
+      "source": "web/shaders/equipment-pick-targetSurface-1.glsl",
+      "url": "equipment-pick-targetSurface-1.2b6413d324cf9801.glsl"
+    },
+    "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl": {
+      "bytes": 10458,
+      "sha256": "beee238bb838a0e649ff1a26082b1209dc6fd4b5b76ffe47117d028525fa093c",
+      "source": "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl",
+      "url": "exterior-sky-airglow-exteriorSky-1.beee238bb838a0e6.glsl"
+    },
+    "web/shaders/field-debris-drawing-fragment-2.glsl": {
+      "bytes": 429,
+      "sha256": "a7e211e236ae445c66bfecdd1c87ffaa4d823b8ea7570c8ac85d95097f39e9af",
+      "source": "web/shaders/field-debris-drawing-fragment-2.glsl",
+      "url": "field-debris-drawing-fragment-2.a7e211e236ae445c.glsl"
+    },
+    "web/shaders/field-debris-drawing-vertex-1.glsl": {
+      "bytes": 461,
+      "sha256": "b240041f041366d69ae6d9c156e9752e6de13e8bbfb541874c396dc744f3de14",
+      "source": "web/shaders/field-debris-drawing-vertex-1.glsl",
+      "url": "field-debris-drawing-vertex-1.b240041f041366d6.glsl"
+    },
+    "web/shaders/hologram-controls-held-fragment-2.glsl": {
+      "bytes": 734,
+      "sha256": "e1e7793288d86fc706db376cdf0577cf275162786f7310fa5deec7be81cbb2bf",
+      "source": "web/shaders/hologram-controls-held-fragment-2.glsl",
+      "url": "hologram-controls-held-fragment-2.e1e7793288d86fc7.glsl"
+    },
+    "web/shaders/hologram-controls-held-vertex-1.glsl": {
+      "bytes": 166,
+      "sha256": "b0c11e5469a2544ed4dfb45d03580d1629aa067e061fe274120ca29805aff2b8",
+      "source": "web/shaders/hologram-controls-held-vertex-1.glsl",
+      "url": "hologram-controls-held-vertex-1.b0c11e5469a2544e.glsl"
+    },
+    "web/shaders/host-depthFS-6.glsl": {
+      "bytes": 55,
+      "sha256": "d5095e9dad4dae9e5ae2b5d0cb2dffdaf97a8f80a8c850c476699f6791b31d52",
+      "source": "web/shaders/host-depthFS-6.glsl",
+      "url": "host-depthFS-6.d5095e9dad4dae9e.glsl"
+    },
+    "web/shaders/host-depthVS-5.glsl": {
+      "bytes": 138,
+      "sha256": "10eb9140dae5a4d5130930c55059c8b08b1375be247f8861f58dd0f57e33b7b0",
+      "source": "web/shaders/host-depthVS-5.glsl",
+      "url": "host-depthVS-5.10eb9140dae5a4d5.glsl"
+    },
+    "web/shaders/host-earthLightingShader-8.glsl": {
+      "bytes": 1071,
+      "sha256": "c982e152ad5fd3c993722413b7bdf43140c831937af50be1f403ff6dac0eb54f",
+      "source": "web/shaders/host-earthLightingShader-8.glsl",
+      "url": "host-earthLightingShader-8.c982e152ad5fd3c9.glsl"
+    },
+    "web/shaders/host-exteriorMaterial-9.glsl": {
+      "bytes": 26236,
+      "sha256": "b61e57073890bc357748921bf515ed15b5c544e264bdf5219ffc7381e6f420cf",
+      "source": "web/shaders/host-exteriorMaterial-9.glsl",
+      "url": "host-exteriorMaterial-9.b61e57073890bc35.glsl"
+    },
+    "web/shaders/host-fs-10.glsl": {
+      "bytes": 3705,
+      "sha256": "5852bcbbd246e84ff9449a53b3cf6d9d860666eb08fc90707a11397a26f84b39",
+      "source": "web/shaders/host-fs-10.glsl",
+      "url": "host-fs-10.5852bcbbd246e84f.glsl"
+    },
+    "web/shaders/host-sfs-12.glsl": {
+      "bytes": 4008,
+      "sha256": "7c9ecb197f4db574d66382a2723644ac0129215f7e4b1ae25659729450d0403e",
+      "source": "web/shaders/host-sfs-12.glsl",
+      "url": "host-sfs-12.7c9ecb197f4db574.glsl"
+    },
+    "web/shaders/host-skinVertex-2.glsl": {
+      "bytes": 154,
+      "sha256": "4eeb26a9a3dc95e10c235705acb92e5187c47fa9603b8593dc2eb23620a58dc8",
+      "source": "web/shaders/host-skinVertex-2.glsl",
+      "url": "host-skinVertex-2.4eeb26a9a3dc95e1.glsl"
+    },
+    "web/shaders/host-skyCopyFS-13.glsl": {
+      "bytes": 148,
+      "sha256": "7d7d2bfc85eb80b622bb1ddc4ba316e00500ec08afd214bc02f759926d69abff",
+      "source": "web/shaders/host-skyCopyFS-13.glsl",
+      "url": "host-skyCopyFS-13.7d7d2bfc85eb80b6.glsl"
+    },
+    "web/shaders/host-sunCompare-7.glsl": {
+      "bytes": 866,
+      "sha256": "4b3bb9e497ef572225ef81f2a2e2991f657924a6fcd841924ea911f1dae02306",
+      "source": "web/shaders/host-sunCompare-7.glsl",
+      "url": "host-sunCompare-7.4b3bb9e497ef5722.glsl"
+    },
+    "web/shaders/host-sunShader-4.glsl": {
+      "bytes": 254,
+      "sha256": "2a6ce1dad86cd2f0be45729e7c6a79f89a92acadc33865479a44a7bc67e85064",
+      "source": "web/shaders/host-sunShader-4.glsl",
+      "url": "host-sunShader-4.2a6ce1dad86cd2f0.glsl"
+    },
+    "web/shaders/host-svs-11.glsl": {
+      "bytes": 156,
+      "sha256": "90ed433dbe2004b76a5afc45edc48ccc991ef8018b865d8be3db87aa75595df6",
+      "source": "web/shaders/host-svs-11.glsl",
+      "url": "host-svs-11.90ed433dbe2004b7.glsl"
+    },
+    "web/shaders/host-view-1.glsl": {
+      "bytes": 318,
+      "sha256": "a8973b231b09de9933f5e7cc960fb09027600a950f5acdafb89057b4e70393c7",
+      "source": "web/shaders/host-view-1.glsl",
+      "url": "host-view-1.a8973b231b09de99.glsl"
+    },
+    "web/shaders/host-vs-3.glsl": {
+      "bytes": 1796,
+      "sha256": "85cb9ddec0629b7af1f8c2307207ad09dd0913fb1077a65e37a340a2d43d237d",
+      "source": "web/shaders/host-vs-3.glsl",
+      "url": "host-vs-3.85cb9ddec0629b7a.glsl"
+    },
+    "web/shaders/power-module-drawing-fragment-2.glsl": {
+      "bytes": 655,
+      "sha256": "fdd2002417937335b3aa082299517eb4a4109365aab69604b49baee972dbbc79",
+      "source": "web/shaders/power-module-drawing-fragment-2.glsl",
+      "url": "power-module-drawing-fragment-2.fdd2002417937335.glsl"
+    },
+    "web/shaders/power-module-drawing-vertex-1.glsl": {
+      "bytes": 326,
+      "sha256": "2982789a811c3492030d59e7c53213dd35abada66bb3dabeb389a3de9f039b1a",
+      "source": "web/shaders/power-module-drawing-vertex-1.glsl",
+      "url": "power-module-drawing-vertex-1.2982789a811c3492.glsl"
+    },
+    "web/shaders/reentry-glow-fragment-2.glsl": {
+      "bytes": 677,
+      "sha256": "e4a6b54d6433086892e8e8ce15f003cc7db3891aa386fab2850b2743490aecd2",
+      "source": "web/shaders/reentry-glow-fragment-2.glsl",
+      "url": "reentry-glow-fragment-2.e4a6b54d64330868.glsl"
+    },
+    "web/shaders/reentry-glow-vertex-1.glsl": {
+      "bytes": 551,
+      "sha256": "d93b8bde0cd9894786ff9d6f30895739871c42cf9897c20626494c207ea026c9",
+      "source": "web/shaders/reentry-glow-vertex-1.glsl",
+      "url": "reentry-glow-vertex-1.d93b8bde0cd98947.glsl"
+    },
+    "web/shaders/relay-effects-continuous-fragment-2.glsl": {
+      "bytes": 205,
+      "sha256": "310af8e13419de54cf234ccb899a2c42560f85da69d7d86d12551b9459d1ff05",
+      "source": "web/shaders/relay-effects-continuous-fragment-2.glsl",
+      "url": "relay-effects-continuous-fragment-2.310af8e13419de54.glsl"
+    },
+    "web/shaders/relay-effects-continuous-vertex-1.glsl": {
+      "bytes": 906,
+      "sha256": "84e1e2082d76d258540c78c126d7e52516df7c8cd36acfc11830db9253bde2f4",
+      "source": "web/shaders/relay-effects-continuous-vertex-1.glsl",
+      "url": "relay-effects-continuous-vertex-1.84e1e2082d76d258.glsl"
+    },
+    "web/shaders/visor-boot-lidar-wosy-fragment-2.glsl": {
+      "bytes": 866,
+      "sha256": "4f7400f3d4bcf5622abbb962ad3fbe02a26758cff1673a1cf131bed910d2e038",
+      "source": "web/shaders/visor-boot-lidar-wosy-fragment-2.glsl",
+      "url": "visor-boot-lidar-wosy-fragment-2.4f7400f3d4bcf562.glsl"
+    },
+    "web/shaders/visor-boot-lidar-wosy-vertex-1.glsl": {
+      "bytes": 550,
+      "sha256": "0813be2a52447f0def966d2a8a0eb520c7e321c74005096c9969a415299e8281",
+      "source": "web/shaders/visor-boot-lidar-wosy-vertex-1.glsl",
+      "url": "visor-boot-lidar-wosy-vertex-1.0813be2a52447f0d.glsl"
+    },
+    "web/shaders/visor-holograph-thin-fragment-2.glsl": {
+      "bytes": 1450,
+      "sha256": "35b40a51fdab0d526bd109862909b5b13f61dc1e2e245c7d9b2c457562829a0c",
+      "source": "web/shaders/visor-holograph-thin-fragment-2.glsl",
+      "url": "visor-holograph-thin-fragment-2.35b40a51fdab0d52.glsl"
+    },
+    "web/shaders/visor-holograph-thin-vertex-1.glsl": {
+      "bytes": 1258,
+      "sha256": "fc021ccb27845094e4ec5c45db7b9659014fadebffd80a9390ba88f2594d4ed0",
+      "source": "web/shaders/visor-holograph-thin-vertex-1.glsl",
+      "url": "visor-holograph-thin-vertex-1.fc021ccb27845094.glsl"
+    },
+    "web/shaders/wosy-wall-plaque-wosy-fragment-2.glsl": {
+      "bytes": 626,
+      "sha256": "feb457645183cba8f779de1516401c3b0100f5c13e7b63d4c49aebb4250332f4",
+      "source": "web/shaders/wosy-wall-plaque-wosy-fragment-2.glsl",
+      "url": "wosy-wall-plaque-wosy-fragment-2.feb457645183cba8.glsl"
+    },
+    "web/shaders/wosy-wall-plaque-wosy-vertex-1.glsl": {
+      "bytes": 271,
+      "sha256": "641e2b109e80099eff0c6c68cc572c8dfea3bc87cf2f80d595c2a835a59c880c",
+      "source": "web/shaders/wosy-wall-plaque-wosy-vertex-1.glsl",
+      "url": "wosy-wall-plaque-wosy-vertex-1.641e2b109e80099e.glsl"
     },
     "web/style.css": {
       "bytes": 124324,
       "sha256": "db63409035c6046ff9d2705c4c5b1406a7b23037233d127f0cb50438ef48aa92",
       "source": "web/style.css",
       "url": "style.db63409035c6046f.css"
-    },
-    "web/suit-loading.mjs": {
-      "bytes": 274,
-      "sha256": "d852e3c06fb012834f74811288c894d7e3b11747e85272710cd0c66162ab6086",
-      "source": "web/suit-loading.mjs",
-      "url": "suit-loading.d852e3c06fb01283.mjs"
-    },
-    "web/turned_mesh_bridge.mjs": {
-      "bytes": 1287,
-      "sha256": "f7f2be4f9da0e8c35e9a7f36e2fd8a40a8d4c43bc2292963ccfa17d722439814",
-      "source": "web/turned_mesh_bridge.mjs",
-      "url": "turned_mesh_bridge.f7f2be4f9da0e8c3.mjs"
-    },
-    "web/visor-boot-lidar-wosy.mjs": {
-      "bytes": 2633,
-      "sha256": "e248dcc9835aba8426cdd7649110a7b487971b33c01915b51218da9b051d58d8",
-      "source": "web/visor-boot-lidar-wosy.mjs",
-      "url": "visor-boot-lidar-wosy.e248dcc9835aba84.mjs"
-    },
-    "web/visor-holograph-thin.mjs": {
-      "bytes": 10324,
-      "sha256": "2edf07776f2dabba0c0bd36c62f87e66bee3fe8bf8207fbb398f93b4da9a60ab",
-      "source": "web/visor-holograph-thin.mjs",
-      "url": "visor-holograph-thin.2edf07776f2dabba.mjs"
     },
     "web/visor-instrument.css": {
       "bytes": 936,
@@ -3487,15 +3637,9 @@
       "sha256": "bdda15b14bff303c936d1c2eda13e36bd93443d8a3bca37e3099d53b26d67524",
       "source": "web/wosy-plaque.css",
       "url": "wosy-plaque.bdda15b14bff303c.css"
-    },
-    "web/wosy-wall-plaque-wosy.mjs": {
-      "bytes": 13780,
-      "sha256": "76882bf7810dcfa2de3176e80a3a85932df88cfce72b7efb6c81bf44c91c9d68",
-      "source": "web/wosy-wall-plaque-wosy.mjs",
-      "url": "wosy-wall-plaque-wosy.76882bf7810dcfa2.mjs"
     }
   },
-  "opening_shell_sha256": "e584930b9a40d128b44ab0b9400b78820d3d4acde2cff4904abe3ebf8bdc0faa",
+  "opening_shell_sha256": "6885b0997e696be970523d35c4c12386aade62ca8202a41a0a491acccccd6f63",
   "source_assets": {
     "apollo-material.webp": {
       "baseline": "9111e307f162214473fc581dd860f7b002ef97e5",
@@ -3522,5 +3666,5 @@
       "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
     }
   },
-  "source_wosy": "2338e7370f63d6fb8bf345e98688d63d2fc34b1f"
+  "source_wosy": "36c0e853db11625240a9629b15b1d77c0c99d448"
 }
