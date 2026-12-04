@@ -3130,9 +3130,9 @@
     },
     "assets/spacecraft-art.mesh": {
       "bytes": 236260,
-      "sha256": "ff9ba34ba4463c927a1bfd3b15979fd8a4d9d5e3211e5b9b10c48f3058951beb",
+      "sha256": "984931894857c311774a455c9d77452e854fe02039c5e489e6f59a9316673d93",
       "source": "assets/spacecraft-art.mesh",
-      "url": "spacecraft-art.ff9ba34ba4463c92.mesh"
+      "url": "spacecraft-art.984931894857c311.mesh"
     },
     "assets/starfield.jpg": {
       "bytes": 518196,
@@ -3172,7 +3172,7 @@
     },
     "index.html": {
       "bytes": 9881,
-      "sha256": "29784d731c65df598903edfb161cef1e2d95ad2f428ea3ec5a838544582dde54",
+      "sha256": "51e793ee90a6428e82edb03183cd1635c51b0005256b1176e41a97e9217fbcd1",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3202,9 +3202,9 @@
     },
     "wasm/engine.wasm": {
       "bytes": 608756,
-      "sha256": "263449030f52a3fd121ee34d17aa5ee0568bb7a7015193fc1e150ef786f41a0f",
+      "sha256": "0ab9077c22c9b4f352c6ab4d242e49d384284d36148b98ba45f99676439a012d",
       "source": "wasm/engine.wasm",
-      "url": "engine.263449030f52a3fd.wasm"
+      "url": "engine.0ab9077c22c9b4f3.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3376,9 +3376,9 @@
     },
     "web/host.mjs": {
       "bytes": 135046,
-      "sha256": "4deb613fdb2f79ebf423db96ff1bd0a6a44ff3c9c46af40e87913f90fb58f437",
+      "sha256": "737e2d8099dd4f7efd1c3eac3ec68aed46182dacf92098e1ff6add291f29711b",
       "source": "web/host.mjs",
-      "url": "host.4deb613fdb2f79eb.mjs"
+      "url": "host.737e2d8099dd4f7e.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3501,8 +3501,8 @@
       "baseline": "0bf99ed593d2312440c99a8c21dbbf910747a87f",
       "baseline_sha256": "beabad87c0890b62813b91e280ad6d4035ff64f521850fbf9d15144f3d6e57f7",
       "recipe": "tools/bake-rack-faces.py",
-      "recipe_sha256": "0625426bcb90dee31247b4b0ef3bd3d6729e6f4385e7d485636ff0a203e5cc50"
+      "recipe_sha256": "c63701319d3d8b89004ead20ce459e48c235428def208cb1892b79f759621b54"
     }
   },
-  "source_wosy": "f7489e94393034c5188ae90b772089454b555f85"
+  "source_wosy": "924a4c7b3aeef3501c0ce2d7eb3535e027bf358e"
 }
