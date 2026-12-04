@@ -3172,7 +3172,7 @@
     },
     "index.html": {
       "bytes": 9881,
-      "sha256": "239068c1a0288d12fa9137a0f0ccbf6471daaa7191758cfd919539443468e41a",
+      "sha256": "4ed372a828bfcc8c6bd8cae5642d5641897eab40d455afec7f4f730a1610a7a6",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3201,10 +3201,10 @@
       "url": "drift.2f92c2828b94476a.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 608562,
-      "sha256": "8491ab7156261f7ce53455dbb2d71f68c37c9ac7de3c1be16031248561d37398",
+      "bytes": 608756,
+      "sha256": "263449030f52a3fd121ee34d17aa5ee0568bb7a7015193fc1e150ef786f41a0f",
       "source": "wasm/engine.wasm",
-      "url": "engine.8491ab7156261f7c.wasm"
+      "url": "engine.263449030f52a3fd.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40142,
@@ -3285,10 +3285,10 @@
       "url": "warning.e1605647dd09341e.wasm"
     },
     "web/apollo-woven-suit.mjs": {
-      "bytes": 34003,
-      "sha256": "f729d8a4353f9fbe3ae781259a68a7ebe624731288cd00c97baa6e9dd4ca8843",
+      "bytes": 34012,
+      "sha256": "81ce1a9460eb41a8ac160022bab30e65b11f088d172355dbf91abbc82b25bbfd",
       "source": "web/apollo-woven-suit.mjs",
-      "url": "apollo-woven-suit.f729d8a4353f9fbe.mjs"
+      "url": "apollo-woven-suit.81ce1a9460eb41a8.mjs"
     },
     "web/apple-physical.mjs": {
       "bytes": 8011,
@@ -3376,9 +3376,9 @@
     },
     "web/host.mjs": {
       "bytes": 135046,
-      "sha256": "ea494e8bb52398ba3eb4da930a3e40faa6417c1c97b488788c2ad5eee01be91a",
+      "sha256": "39a4e2b0aa7677929c72c222ac61d37c4f5c0d853255b717ae82827a82e12f06",
       "source": "web/host.mjs",
-      "url": "host.ea494e8bb52398ba.mjs"
+      "url": "host.39a4e2b0aa767792.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3423,10 +3423,10 @@
       "url": "relay-readiness.73af168715c3815e.css"
     },
     "web/rig-wosy-apple-cradle.mjs": {
-      "bytes": 13472,
-      "sha256": "3bd5582dbfa087248e5658ae27d5ab54ffeea4794c43965f1e8f46aa1a922fc1",
+      "bytes": 13482,
+      "sha256": "6bc6d10dd5b8b88dff062b8a1928eed638e3666b4d06acc3075c2afdcae1616b",
       "source": "web/rig-wosy-apple-cradle.mjs",
-      "url": "rig-wosy-apple-cradle.3bd5582dbfa08724.mjs"
+      "url": "rig-wosy-apple-cradle.6bc6d10dd5b8b88d.mjs"
     },
     "web/scene-render-policy.mjs": {
       "bytes": 1355,
@@ -3504,5 +3504,5 @@
       "recipe_sha256": "0625426bcb90dee31247b4b0ef3bd3d6729e6f4385e7d485636ff0a203e5cc50"
     }
   },
-  "source_wosy": "94dedc9453b6cefde57321f89364077a5afc9b6b"
+  "source_wosy": "bd0e81f4e3f8948e91a30699d152b2524a2e827c"
 }
