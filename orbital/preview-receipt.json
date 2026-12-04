@@ -4,7 +4,7 @@
   "entry_aliases": {
     "preview.html": {
       "bytes": 11645,
-      "sha256": "fe726de8935918ac1d9213b0b05700197fd46daac9301b793277682fcf1bff27",
+      "sha256": "ab062804aa8e717648c0f207b57b1016ea2b405c6abf103733e6ae274531cc1d",
       "target": "index.html",
       "url": "preview.html"
     }
@@ -3180,7 +3180,7 @@
     },
     "index.html": {
       "bytes": 11645,
-      "sha256": "fe726de8935918ac1d9213b0b05700197fd46daac9301b793277682fcf1bff27",
+      "sha256": "ab062804aa8e717648c0f207b57b1016ea2b405c6abf103733e6ae274531cc1d",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3210,9 +3210,9 @@
     },
     "wasm/engine.wasm": {
       "bytes": 610570,
-      "sha256": "c84d00d10f0ccb947300ba11869b421d3ea74bd1eb400c10773c7829f7094493",
+      "sha256": "7ff6a918fce4f6121dc6647a28829570d65c7465a89284cce4d4671bbb7f2d23",
       "source": "wasm/engine.wasm",
-      "url": "engine.c84d00d10f0ccb94.wasm"
+      "url": "engine.7ff6a918fce4f612.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3384,9 +3384,9 @@
     },
     "web/host.mjs": {
       "bytes": 137642,
-      "sha256": "fe98e14028b53f78289d5da8d05959c78b59ca3298ee53b3c17c5f95a8522587",
+      "sha256": "3b61b2b951ed513d47f0b6bbf3f184fa2c276943c339c5d8fde701612ec848aa",
       "source": "web/host.mjs",
-      "url": "host.fe98e14028b53f78.mjs"
+      "url": "host.3b61b2b951ed513d.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3512,5 +3512,5 @@
       "recipe_sha256": "f16e86f55fa20b5ef3b285bd42d89746ca321b1036704d178510b6b6820b6083"
     }
   },
-  "source_wosy": "53760b7f0f185e204c575a760d171e933750fce9"
+  "source_wosy": "0658d3f19c05832a4bcaa7d36a22b9757b233a95"
 }
