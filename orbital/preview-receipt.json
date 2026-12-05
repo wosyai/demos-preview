@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 10889,
-      "sha256": "5360857057f3a5b649cd4a5f21ecb0930a9f7516935417457f4159f26fb61a49",
+      "sha256": "bbafe5b022a10a4b16e4255d1710ebb5a47f56deba2f7b744b7d623fd3e7cc82",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3249,10 +3249,10 @@
       "url": "pointer.d2b78b692644a6d9.wasm"
     },
     "wasm/relay_parts.wasm": {
-      "bytes": 94599,
-      "sha256": "7538ce39afc1f15042f031c3ae0646f0a19415f9d71ee8f1b5ce655a1aee8bc3",
+      "bytes": 94618,
+      "sha256": "e4226a1e7f1b2880823635312ba424e7748d3591d273d2d2573a013db1cc0465",
       "source": "wasm/relay_parts.wasm",
-      "url": "relay_parts.7538ce39afc1f150.wasm"
+      "url": "relay_parts.e4226a1e7f1b2880.wasm"
     },
     "wasm/render_scene.wasm": {
       "bytes": 12682,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100332,
-      "sha256": "2a7920a48aa3281a08f2c8a248477ca395802d48a8dd47392a606468f5fa4e31",
+      "sha256": "a6031ddc1dd802f915dc9aa42b6297f552518000b2c0a8d58f86365f3eccc354",
       "source": "web/host.mjs",
-      "url": "host.2a7920a48aa3281a.mjs"
+      "url": "host.a6031ddc1dd802f9.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3666,5 +3666,5 @@
       "recipe_sha256": "290ad368c6f95f082fffca38c3e77fa4a71a6b3be37a0ce866b3d6ce9b5ccbbf"
     }
   },
-  "source_wosy": "059f0a5856cff88a066385b5bd16c692ac69ef09"
+  "source_wosy": "1fc4814cdf377ad41577329a1aea01e0a7e7fa6f"
 }
