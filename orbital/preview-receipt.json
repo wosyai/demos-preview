@@ -3141,10 +3141,10 @@
       "url": "spacecraft-art.91edaa185239a861.mesh"
     },
     "assets/star-anchors.bin": {
-      "bytes": 464265,
-      "sha256": "b0da56c9258da69ca4c6da137cfd403705efe7a32cc1ed5493702a968321d543",
+      "bytes": 407355,
+      "sha256": "b6e165b898d512a293010fb5723710bc8860bc4056fc0108a4a2fb899edaa3a3",
       "source": "assets/star-anchors.bin",
-      "url": "star-anchors.b0da56c9258da69c.bin"
+      "url": "star-anchors.b6e165b898d512a2.bin"
     },
     "assets/surfaces.jpg": {
       "bytes": 385954,
@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 10889,
-      "sha256": "67fa5618c473bf5032027192cdc306bf7591c36ab1b80c27f00ab62b2e4fc9b8",
+      "sha256": "f77f4eafe2adc8896ce74bf5461b554668386fbeb23f03fcf232d1f39ec38558",
       "source": "index.html",
       "url": "preview.html"
     },
@@ -3207,10 +3207,10 @@
       "url": "drift.05f2610094ea0440.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 612264,
-      "sha256": "d260a77058cdc1b5c42a98b420068fc7a29fadf930b3e94edc8adb06ab1c0194",
+      "bytes": 612815,
+      "sha256": "a84de14a59c834ef4ac59dfdfb166aaca636fdb9dd6a272eb877e8ce3dfc08ed",
       "source": "wasm/engine.wasm",
-      "url": "engine.d260a77058cdc1b5.wasm"
+      "url": "engine.a84de14a59c834ef.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100244,
-      "sha256": "93b30304c0e1c81092b0872073fbee588e1cc7c53e1d5e575d4893dce0d6cdf9",
+      "sha256": "4624630213b0c6098ce54c05c031fac2bb7c3c8ac9f824923f094ddbcb243bd4",
       "source": "web/host.mjs",
-      "url": "host.93b30304c0e1c810.mjs"
+      "url": "host.4624630213b0c609.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3651,7 +3651,7 @@
       "baseline": "0658d3f19c05832a4bcaa7d36a22b9757b233a95",
       "baseline_sha256": "bd9cae1b80688e99ef79b94cb4e918efabff1cabf815295d6a86e43237b5ba78",
       "recipe": "tools/bake-anchored-stars.py",
-      "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
+      "recipe_sha256": "290ad368c6f95f082fffca38c3e77fa4a71a6b3be37a0ce866b3d6ce9b5ccbbf"
     },
     "spacecraft-art.mesh": {
       "baseline": "0bf99ed593d2312440c99a8c21dbbf910747a87f",
@@ -3663,8 +3663,8 @@
       "baseline": "0658d3f19c05832a4bcaa7d36a22b9757b233a95",
       "baseline_sha256": "bd9cae1b80688e99ef79b94cb4e918efabff1cabf815295d6a86e43237b5ba78",
       "recipe": "tools/bake-anchored-stars.py",
-      "recipe_sha256": "f312e66a5a9604be4fb9ba1018d225a3dc0d532c7ac590a90db64f27f07ae683"
+      "recipe_sha256": "290ad368c6f95f082fffca38c3e77fa4a71a6b3be37a0ce866b3d6ce9b5ccbbf"
     }
   },
-  "source_wosy": "51cb29e7456a8d1f3d49b634c76a8828993d27c0"
+  "source_wosy": "c7aa9bc9e155aca1e148376bb349df62afd6a536"
 }
