@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 10880,
-      "sha256": "485b970ca39fa22d933b2bf25104b8be01702ff0294c3747161ab50572288e46",
+      "sha256": "1a4ecc817d87a9b7e17d725118b2370fe87d00fec2d7f62a7d1392c30858cd02",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3207,10 +3207,10 @@
       "url": "drift.05f2610094ea0440.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 640726,
-      "sha256": "d535f0bc22dc95c56d005415680eca536d9803970c72b8d7a89f15327762cbd3",
+      "bytes": 642435,
+      "sha256": "40a3f2830fba3cb2d349709eedb83cc893832816002a3902733da9c0f51b81d9",
       "source": "wasm/engine.wasm",
-      "url": "engine.d535f0bc22dc95c5.wasm"
+      "url": "engine.40a3f2830fba3cb2.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100950,
-      "sha256": "e6247c35d3291a06027e070da887dae72036600e54bc016091e8e3ac538fb711",
+      "sha256": "d0981284a64c657edf04e31cba8bb76f0a6a2252d83419866065d75eae87ba03",
       "source": "web/host.mjs",
-      "url": "host.e6247c35d3291a06.mjs"
+      "url": "host.d0981284a64c657e.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3441,10 +3441,10 @@
       "url": "equipment-pick-targetSurface-1.2b6413d324cf9801.glsl"
     },
     "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl": {
-      "bytes": 12659,
-      "sha256": "f979d6dbe1620ac914549d28aa5f69f4556a0cb9af59a2e7357c8022afd0bda8",
+      "bytes": 13432,
+      "sha256": "ceea4ccdbde13969cf66554ac2ea1d3c352e586b8799ae1b2c2eb66d3b842e77",
       "source": "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl",
-      "url": "exterior-sky-airglow-exteriorSky-1.f979d6dbe1620ac9.glsl"
+      "url": "exterior-sky-airglow-exteriorSky-1.ceea4ccdbde13969.glsl"
     },
     "web/shaders/field-debris-drawing-fragment-2.glsl": {
       "bytes": 371,
@@ -3666,5 +3666,5 @@
       "recipe_sha256": "eea642aeb7af9fa28d29d5e0b132e68420bcf021251ae867d4590f57deeb5b3b"
     }
   },
-  "source_wosy": "67cff4c8e1d782724680455a2bf1d64badbe4de9"
+  "source_wosy": "d25ef15377d9a262bf99f2f0e77ea301d25d67d7"
 }
