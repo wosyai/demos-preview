@@ -3178,7 +3178,7 @@
     },
     "index.html": {
       "bytes": 10880,
-      "sha256": "1a4ecc817d87a9b7e17d725118b2370fe87d00fec2d7f62a7d1392c30858cd02",
+      "sha256": "03b576629a58244a5b1e0c35133213ced5e33784030da0bcad02514cca0726df",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3207,10 +3207,10 @@
       "url": "drift.05f2610094ea0440.wasm"
     },
     "wasm/engine.wasm": {
-      "bytes": 642435,
-      "sha256": "40a3f2830fba3cb2d349709eedb83cc893832816002a3902733da9c0f51b81d9",
+      "bytes": 642446,
+      "sha256": "a2f1be90d7d73f602f9bbec8a89a0ab653c8e0ee4cd741313346b42e4df86e45",
       "source": "wasm/engine.wasm",
-      "url": "engine.40a3f2830fba3cb2.wasm"
+      "url": "engine.a2f1be90d7d73f60.wasm"
     },
     "wasm/flight_hud.wasm": {
       "bytes": 40425,
@@ -3304,9 +3304,9 @@
     },
     "web/host.mjs": {
       "bytes": 100950,
-      "sha256": "d0981284a64c657edf04e31cba8bb76f0a6a2252d83419866065d75eae87ba03",
+      "sha256": "11b9427bea05121b92338f63215e6455e4674e619a0de71d470e0b71bd7c7f8d",
       "source": "web/host.mjs",
-      "url": "host.d0981284a64c657e.mjs"
+      "url": "host.11b9427bea05121b.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3441,10 +3441,10 @@
       "url": "equipment-pick-targetSurface-1.2b6413d324cf9801.glsl"
     },
     "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl": {
-      "bytes": 13432,
-      "sha256": "ceea4ccdbde13969cf66554ac2ea1d3c352e586b8799ae1b2c2eb66d3b842e77",
+      "bytes": 15090,
+      "sha256": "b7709c6bc9f8d05ec589bb2c937b222159c0b94f1225970fad929fd1859bd19f",
       "source": "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl",
-      "url": "exterior-sky-airglow-exteriorSky-1.ceea4ccdbde13969.glsl"
+      "url": "exterior-sky-airglow-exteriorSky-1.b7709c6bc9f8d05e.glsl"
     },
     "web/shaders/field-debris-drawing-fragment-2.glsl": {
       "bytes": 371,
@@ -3495,10 +3495,10 @@
       "url": "host-exteriorMaterial-9.2bcaee418e15fd0f.glsl"
     },
     "web/shaders/host-fs-10.glsl": {
-      "bytes": 3691,
-      "sha256": "bf70f5d9e10753bb97b2bfaa88c3111737bff61891a413f1c4eaa81ffba20111",
+      "bytes": 3302,
+      "sha256": "820a7670456304299f5333a24d1780958502c3e328231e6eb90eecc43ea9af22",
       "source": "web/shaders/host-fs-10.glsl",
-      "url": "host-fs-10.bf70f5d9e10753bb.glsl"
+      "url": "host-fs-10.820a767045630429.glsl"
     },
     "web/shaders/host-sfs-12.glsl": {
       "bytes": 4008,
@@ -3543,10 +3543,10 @@
       "url": "host-view-1.a8973b231b09de99.glsl"
     },
     "web/shaders/host-vs-3.glsl": {
-      "bytes": 1796,
-      "sha256": "85cb9ddec0629b7af1f8c2307207ad09dd0913fb1077a65e37a340a2d43d237d",
+      "bytes": 2134,
+      "sha256": "cfd62fffeae41ab6f2d87e192fa24546f17933d40b61868d310c511a04063ba3",
       "source": "web/shaders/host-vs-3.glsl",
-      "url": "host-vs-3.85cb9ddec0629b7a.glsl"
+      "url": "host-vs-3.cfd62fffeae41ab6.glsl"
     },
     "web/shaders/power-module-drawing-fragment-2.glsl": {
       "bytes": 597,
@@ -3666,5 +3666,5 @@
       "recipe_sha256": "eea642aeb7af9fa28d29d5e0b132e68420bcf021251ae867d4590f57deeb5b3b"
     }
   },
-  "source_wosy": "d25ef15377d9a262bf99f2f0e77ea301d25d67d7"
+  "source_wosy": "e1210ea3c1081f32bb8ac672e4de2bc0e32c8e76"
 }
