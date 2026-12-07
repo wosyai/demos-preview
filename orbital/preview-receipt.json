@@ -3166,7 +3166,7 @@
     },
     "index.html": {
       "bytes": 10879,
-      "sha256": "9155d68c92c7cfb6244f7df933237055bcdf0f5d53ed5e2fc97cb7ac408d3557",
+      "sha256": "ae8e0fa20c62cb52e5941a3b03969bf708e76fbe97dfc50a1583997831779e10",
       "source": "index.html",
       "url": "index.html"
     },
@@ -3292,9 +3292,9 @@
     },
     "web/host.mjs": {
       "bytes": 98319,
-      "sha256": "f8dd73b2d5c55570f415e46eb38e36eef82e80f79690b9ac7733864ba6d26d24",
+      "sha256": "b7aefb30ee3a69df31eba0868d30702a61d5284725f58b25f6ae73a036673909",
       "source": "web/host.mjs",
-      "url": "host.f8dd73b2d5c55570.mjs"
+      "url": "host.b7aefb30ee3a69df.mjs"
     },
     "web/network-visor.css": {
       "bytes": 800,
@@ -3429,10 +3429,10 @@
       "url": "equipment-pick-targetSurface-1.2b6413d324cf9801.glsl"
     },
     "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl": {
-      "bytes": 15513,
-      "sha256": "1db4bc7d5aeb1c371340455fc6142f206d970a7e839af44825e1f2f5c030ff75",
+      "bytes": 17162,
+      "sha256": "be5fe4c8db520a56d7c9384128fd254ec32a83b3d416f00bd0d0f910aa948af0",
       "source": "web/shaders/exterior-sky-airglow-exteriorSky-1.glsl",
-      "url": "exterior-sky-airglow-exteriorSky-1.1db4bc7d5aeb1c37.glsl"
+      "url": "exterior-sky-airglow-exteriorSky-1.be5fe4c8db520a56.glsl"
     },
     "web/shaders/field-debris-drawing-fragment-2.glsl": {
       "bytes": 371,
@@ -3642,5 +3642,5 @@
       "recipe_sha256": "4b8b5e603e464ad45c960708309d33cfc570894d5c45119e6882eb7264990c7e"
     }
   },
-  "source_wosy": "ddec2c9ab7cfd408942108237db84ff42df05956"
+  "source_wosy": "d35c35078ac7d2586024bb6d383fc79986e207ba"
 }
