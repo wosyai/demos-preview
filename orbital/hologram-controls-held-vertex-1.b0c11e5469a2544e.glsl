@@ -1,6 +1,0 @@
-#version 300 es
- out vec2 uv;
- void main(){
-   vec2 q=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));uv=vec2(q.x,1.-q.y);
-   gl_Position=vec4(q*2.-1.,0.,1.);
- }

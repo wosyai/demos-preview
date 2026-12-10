@@ -1,1 +1,0 @@
-export const interactionMix="mix(lit,vec3(.17,.93,.86),.30+.60*rim*rim)";

@@ -1,66 +1,130 @@
 <!doctype html>
-<html lang="en" data-wosy-opening="selecting"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1a20"><title>Wosy — A language for agents</title><meta name="description" content="Explore Wosy through an interactive station simulation in WebAssembly."><style>#wosy-loading{display:none}html:is([data-wosy-opening="loading"],[data-wosy-opening="error"]) #wosy-loading{display:grid}
-#opening-transport{display:none}html[data-wosy-opening="selecting"] #opening-transport{display:grid;position:fixed;inset:0;z-index:9;place-content:center;background:#101010;color:#f2f2eb;text-align:center}
-#opening-transport-warning{visibility:hidden;animation:orbital-opening-delay 12s step-end forwards}
-@keyframes orbital-opening-delay{to{visibility:visible}}html[data-wosy-opening] #intro{display:none!important}</style><link rel="stylesheet" href="./style.db63409035c6046f.css"><script id="orbital-opening-entry" type="module" src="./browser-boundary.a66fd76c87520561.mjs" data-orbital-host="./host.64262dcc942d48c2.mjs" data-wosy-shell="AGFzbQEAAAABNwdgAn9/AX9gAX8Bf2AGf398fHx8AX9gCn98fHx8f3x8fHwBf2ACf38BfGAAAX9gBX9/f39/AX8CMAINb3BlbmluZ19xdWVyeQd1bml0X2F0AAANb3BlbmluZ19xdWVyeQZsZW5ndGgAAQMJCAACAwQFAQEGBQMBAAIGCAF/AUGAiAQLB38HBm1lbW9yeQIADW9wZW5pbmdfc2hlbGwAAg9vcGVuaW5nX3JlcXVlc3QABBZvcGVuaW5nX25hdGl2ZV9yZXF1ZXN0AAYQb3BlbmluZ19yZXNvdXJjZQAHEm9wZW5pbmdfYXNzZXRfbWFzawAID29wZW5pbmdfZmFpbHVyZQAJCp8GCAgAIAAgAXJFC5kDAQF/IABBA0YgAUEERnEgAkQAgBlAHQBbQmFxIANEAAAAAAAAW0BhcSAAQQJGIAFBAUZxIAJEAAAAAACASEBhcSADRAAAAAAAAAAAYXFyIAREAAAAAAAAAABhcSAFRAAAAAAAAAAAYSIGcSAAQQFGIAFBCkZxIAJEAAAcgBzAW0JhcSADRADAGEAZAFlCYXEgBEQAQB2AHEBYQmFxIAVEAAAAAAAAW0BhcXIgAEUgAUEHRnEgAkQAwBuAHIBYQmFxIANEAEAaAB1AWEJhcSAERAAAAAAAAFtAYXEgBnFyIQYCQAJAAkAgAEF+cUEERg0AIABBBkcNAiABQQZGDQEMAgsgAUEGRw0BC0EBIAYgBUQAAAAAAAAAAGEbIAYgBEQAAAAAAAAAAGEbIAYgA0QAQBjAGEBeQmEbIAYgAkQAABtAGcBZQmEbIQYLQQEgBiAFRAAAAAAAAAAAYRsgBiAERAAAAAAAAAAAYRsgBiADRABAGoAbwFlCYRsgBiACRAAAHUAaQFtCYRsgBiABQQZGGyAGIABBB0YbCygAQQAgACABIAIgAyAEEIOAgIAAQQEgBSAGIAcgCCAJEIOAgIAAckULRQEBfyAAIAEQgICAgAAhAiAAIAFBAWoQgICAgAC3RAAAAAAAAPBAoiACt6AgACABQQJqEICAgIAAt0QAAAAAAADwQaKgC2gAQQAQgYCAgABBAEEAEIWAgIAAQQBBAxCFgICAAEEAQQYQhYCAgABBAEEJEIWAgIAAQQEQgYCAgABBAUEAEIWAgIAAQQFBAxCFgICAAEEBQQYQhYCAgABBAUEJEIWAgIAAEISAgIAACxEAQQFBf0EAIAAbIABBAUYbCxUAQf//D0F/Qf+/DyAAGyAAQQFGGwt5AQF/AkACQAJAAkAgAA4CAAIBC0EHIQUgAg0CAkAgAw0AQQsPCyAEQQBHQQR0QQNBASABG3IPC0ECIQUCQCAAQQJHDQAgAQ0CC0ECQQEgARtBACAAQQNGGw8LAkAgA0UNACAEQQBHQQR0DwsgAUEAR0EEdCEFCyAFCw=="></script><link rel="stylesheet" href="./network-visor.4b1380ba85a2801f.css"><link rel="stylesheet" href="./relay-readiness.73af168715c3815e.css"><link rel="stylesheet" href="./visor-instrument.e6570ef4bbb437a0.css"><link rel="stylesheet" href="./wosy-plaque.bdda15b14bff303c.css"><link rel="stylesheet" href="./hologram-interface.1e953a2fbb0b8338.css"><style>@font-face{font-family:Wosy Chassis;src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:swap}
-html[data-wosy-opening],html[data-wosy-opening] body,html[data-wosy-opening] main{background:#101010}
-html[data-wosy-opening] #wosy-loading{
- background:#101010;color:#f2f2eb;font:600 1rem/1.4 "Wosy Chassis",system-ui,sans-serif;
- background-image:radial-gradient(ellipse at 42% 40%,#191919,transparent 70%);
-}
-#wosy-loading .wosy-loading-board{
- width:min(100%,28rem);padding:clamp(1.35rem,5vw,2.25rem);background:transparent;
- border:0;box-shadow:none;
-}
-#wosy-loading h1{
- margin:0 0 .43em;font:600 clamp(3rem,11vw,5rem)/.9 "Wosy Chassis",system-ui,sans-serif;letter-spacing:-.06em;
-}
-#wosy-loading h1+p{color:#f5d34a;font-size:clamp(1.05rem,3.8vw,1.38rem);margin:.25rem 0 1.35rem}
-#wosy-loading #wosy-opening-status{
- color:#c9c8c0;border-top:1px solid #515151;padding-top:.85rem;margin:0 0 1.05rem;
-}
-html[data-wosy-opening="error"] #wosy-loading #wosy-opening-status{color:#f2f2eb}
-#wosy-loading a{
- color:#f5d34a;text-decoration:underline;text-underline-offset:.24em;margin:0 1rem .5rem 0;display:inline-block
-}
-#wosy-loading a[hidden]{display:none}
-#wosy-loading a:focus-visible{outline:2px solid #f5d34a;outline-offset:4px}
-main[data-wosy-intro] #controls{
- width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important;
- padding:0!important;margin:-1px!important;border:0!important;pointer-events:none!important;
-}
-
-:is(#wosy-plaque-link,#wosy-start-action,#wosy-controls-action):not([hidden]){
- position:fixed;z-index:2;margin:0;padding:0;overflow:hidden;white-space:nowrap;
- color:transparent;background:transparent;text-decoration:none;cursor:pointer;touch-action:manipulation;
- -webkit-tap-highlight-color:transparent;
-}
-:is(#wosy-plaque-link,#wosy-start-action,#wosy-controls-action)[hidden]{display:none}
-:is(#wosy-plaque-link,#wosy-start-action,#wosy-controls-action):focus-visible{outline:none}
-#wosy-loading .wosy-loading-board{margin:auto}
-
-#wosy-start-action,#wosy-controls-action{border:0;appearance:none}
-html[data-wosy-brand] header .lockup{display:none!important}
-html[data-wosy-brand] header{justify-content:flex-end}
-main:is([data-wosy-session="ready"],[data-wosy-session="starting"])>:not(#view,#wosy-start-action,#wosy-controls-action,#wosy-plaque-link,#wosy-plaque-summary,#wosy-loading,#wosy-boot-announcement){display:none!important}
-#wosy-boot-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-</style><style>html:not([data-wosy-brand]) .pinned-wosy-source{display:none}.pinned-wosy-source a{color:inherit;text-underline-offset:.2em}</style></head>
-<body><aside id="opening-transport" aria-label="Station connection"><p>Loading station…</p><p id="opening-transport-warning">The station has not started. <a href="">Reload this page</a> to try again.</p></aside><main aria-label="Orbital station simulator">
-<p hidden class="plaque-semantic" id="wosy-plaque-summary" aria-live="polite"></p><a hidden id="wosy-plaque-link" href="https://github.com/wosyai/lang" target="_blank" rel="noopener" aria-describedby="wosy-plaque-summary">Wosy on GitHub</a><button hidden id="wosy-start-action" type="button" aria-describedby="wosy-plaque-summary">Start Mission</button><button hidden id="wosy-controls-action" type="button" aria-controls="wosy-plaque-summary">Controls</button><canvas id="view" aria-label="Kestrel Station view. Move the mouse to look. Space uses the nearby mission equipment. Escape pauses. On touch, drag to look and tap equipment." tabindex="0"></canvas>
-<header><div class="lockup"><div class="orb" aria-hidden="true">◉</div><div><strong>ORBITAL</strong><small>KESTREL STATION</small></div></div><div class="telemetry"><span aria-hidden="true"></span><b id="systems">SYSTEMS ONLINE</b><button id="menu" aria-label="Pause exercise" title="Pause exercise">☰</button><button id="reset" hidden aria-label="Reset exercise">Reset</button></div></header>
-<section class="task visor-instructions" id="visor-instructions" hidden><small id="exercise">EVA / 1 OF 3</small><strong id="objective" aria-live="polite">Approach the airlock rail</strong><p id="help">Tap forward thrust. Tap opposite thrust to slow down.</p><p id="compact-help" hidden></p><p id="equipment-prompt" hidden></p></section>
-<output id="visor-zoom" role="status" aria-live="polite" hidden></output>
-<span id="waypoint" aria-hidden="true" hidden>◇</span>
-<div id="reticle" class="cross" aria-hidden="true">+</div>
+<meta charset="utf-8"><title>Orbital procedural sky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+ html,body{margin:0;height:100%;background:#07131d;color:#d5f9ff;font:16px system-ui;overflow:hidden}
+ #wosy-application{position:relative;width:100%;height:100%;isolation:isolate;
+  --flight-bottom:max(1rem,env(safe-area-inset-bottom));--thumb-size:4.75rem;
+  --flight-top:max(1rem,env(safe-area-inset-top))}
+ #wosy-application{--ink-left:env(safe-area-inset-left,0px);--ink-right:env(safe-area-inset-right,0px);
+  --ink-top:env(safe-area-inset-top,0px);--ink-bottom:env(safe-area-inset-bottom,0px)}
+ #view{display:block;position:absolute;inset:0;width:100%;height:100%}
+ #opening-status{position:absolute;top:var(--flight-top);left:1rem;right:1rem;z-index:3;pointer-events:none}
+ #opening-status :is(h1,p):empty{display:none}
+ html:not([data-wosy-opening]) #wosy-application[data-wosy-session="playing"] #opening-status{display:none}
+ #world-waypoint{position:absolute;pointer-events:none;display:block;width:.7rem;height:.7rem;
+  left:calc(var(--waypoint-x)*1%);top:calc(var(--waypoint-y)*1%);color:#7cecff;
+  transform:translate(-50%,-50%) rotate(calc(var(--waypoint-angle)*1deg));
+  filter:drop-shadow(0 0 .25rem #0c3450)}
+ #world-waypoint[hidden]{display:none}
+ #world-waypoint[data-edge="0"]{border:2px solid currentColor;border-radius:50%}
+ #world-waypoint[data-edge="1"]::after{content:"";display:block;margin:auto;width:.48rem;height:.48rem;
+  border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(45deg)}
+ .mission{position:absolute;top:calc(var(--flight-top) + 3.25rem);left:1rem;right:1rem;max-width:35rem;padding:.75rem 1rem;
+ background:#071722e8;border:1px solid #4790a3;border-radius:.5rem;pointer-events:none}
+ .mission h1{font-size:clamp(1rem,3vw,1.5rem);margin:.25rem 0}
+ #wosy-application[data-wosy-hud-ready] #early-flight{display:none}
+ #visor-instructions{position:absolute;top:calc(var(--flight-top) + 3.25rem);left:1rem;max-width:min(30rem,calc(100% - 2rem));z-index:2;padding:.75rem 1rem;
+ background:#071722e8;border:1px solid #4790a3;border-radius:.5rem;pointer-events:none}
+ #visor-instructions small,#visor-instructions strong{display:block}
+ #flight-instrument{position:absolute;right:1rem;top:calc(var(--flight-top) + 3.25rem);color:#b6e1ee;pointer-events:none}
+ #controls{position:absolute;left:1rem;bottom:var(--flight-bottom);font-size:.75rem;pointer-events:none}
+ @media(pointer:coarse){#controls{display:none}}
+ .mission div:empty,.mission p:empty{display:none}
+ #sound-toggle,#flight-context,#flight-push,#flight-undock{pointer-events:auto;font:inherit;color:inherit;background:#174052;border:1px solid #4790a3;border-radius:.25rem;cursor:pointer}
+ aside{position:absolute;bottom:var(--flight-bottom);left:1rem;box-sizing:border-box;max-width:calc(100% - 2rem);display:flex;flex-wrap:wrap;gap:.35rem 1rem;
+ padding:.65rem 1rem;background:#071722e8;border:1px solid #4790a3;border-radius:.5rem;pointer-events:none}
+ [hidden]{display:none!important}
+ #touch-controls{pointer-events:none}
+ #touch-controls .thumb-zone{position:absolute;bottom:var(--flight-bottom);
+  display:grid;place-items:center;box-sizing:border-box;width:var(--thumb-size);height:var(--thumb-size);pointer-events:auto;touch-action:none;
+  border:1px solid #54c5d9;border-radius:50%;background:#071722b3}
+ #move-stick{left:max(1rem,env(safe-area-inset-left))}
+ #elevation-stick{right:max(1rem,env(safe-area-inset-right))}
+ #menu{position:absolute;top:var(--flight-top);right:max(1rem,env(safe-area-inset-right));z-index:2}
+ @media (pointer:coarse){
+  aside{bottom:calc(var(--flight-bottom) + var(--thumb-size) + .75rem)}
+ }
+ @media (max-width:380px),(max-height:570px){
+  #wosy-application{--thumb-size:4rem}
+  aside{padding:.4rem .6rem;gap:.25rem .6rem}
+  .mission{padding:.5rem .7rem}
+ }
+ #pause{background:#071722;color:#d5f9ff;border:1px solid #4790a3}
+ #pause:not([open]){display:none}
+</style><style>.orbital-timing{position:absolute;right:.6rem;top:4.3rem;z-index:2;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;max-width:90vw;padding:.35rem;background:#0b1929e8;border:1px solid #65828b;border-radius:.45rem;color:#e9f6f5;font:650 .72rem system-ui}
+.orbital-timing[hidden]{display:none}
+.orbital-timing button{min-height:34px;padding:.2rem .46rem}</style>
+<meta data-wosy-select-opening="./opening-selector.a6c07d55f7efdeaf.wasm"><meta id="assets/art/kenney-apple.frag" data-wosy-resource="./kenney-apple-fragment.7eb4933771454efc.glsl">
+<meta id="assets/art/kenney-apple.glb" data-wosy-resource="./kenney-apple.80617eb699d267f4.glb">
+<meta id="assets/art/kenney-apple.mesh" data-wosy-resource="./kenney-apple.a77b9fcd1a654920.mesh">
+<meta id="assets/art/kenney-apple.png" data-wosy-resource="./kenney-apple-color.75baf74d9483a0fc.png">
+<meta id="assets/art/kenney-apple.vert" data-wosy-resource="./kenney-apple-vertex.6d90e1b7360e0a6e.glsl">
+<meta id="assets/relay-debris.mesh" data-wosy-resource="./relay-debris.d177323c7df79a78.mesh">
+<meta id="wasm/drift.wasm" data-wosy-resource="./opening-drift.638acf418d45da7a.wasm">
+<meta id="wasm/engine.wasm" data-wosy-resource="./opening-engine.c21af142f65ed845.wasm">
+<meta id="wasm/flight_hud.wasm" data-wosy-resource="./opening-flight-hud.27115f666346494d.wasm">
+<meta id="wasm/menu.wasm" data-wosy-resource="./opening-menu.20160fe23818ba8a.wasm">
+<meta id="wasm/mission.wasm" data-wosy-resource="./opening-mission.6f4a23938ea9f8c1.wasm">
+<meta id="wasm/pointer.wasm" data-wosy-resource="./opening-pointer.675ccb53e08f1106.wasm">
+<meta id="wasm/relay_parts.wasm" data-wosy-resource="./opening-relay.33a3679384ee17a6.wasm">
+<meta id="wasm/session.wasm" data-wosy-resource="./flight-session.47df53d2e998d2a1.wasm">
+<meta id="wasm/warning.wasm" data-wosy-resource="./opening-warning.e65cc813225bd0b7.wasm">
+<meta id="web/shaders/drift-projection-fragment-2.glsl" data-wosy-resource="./orbital-drift-fragment.e63fc9b10004c11e.glsl">
+<meta id="web/shaders/drift-projection-vertex-1.glsl" data-wosy-resource="./orbital-drift-vertex.0cf79cf16451b130.glsl">
+<meta id="web/shaders/visor-boot-lidar-wosy-fragment-2.glsl" data-wosy-resource="./orbital-boot-fragment.4f7400f3d4bcf562.glsl">
+<meta id="web/shaders/visor-boot-lidar-wosy-vertex-1.glsl" data-wosy-resource="./orbital-boot-vertex.0813be2a52447f0d.glsl">
+<meta id="web/shaders/visor-holograph-thin-fragment-2.glsl" data-wosy-resource="./orbital-flight-visor-fragment.35b40a51fdab0d52.glsl">
+<meta id="web/shaders/visor-holograph-thin-vertex-1.glsl" data-wosy-resource="./orbital-flight-visor-vertex.fc021ccb27845094.glsl"><meta id="wosy-one-bridge-graphics" content="pinned"><meta id="wosy-one-bridge-flight-visor" content="pinned"><style>main[data-wosy-flight-ink=curved] #visor-instructions,main[data-wosy-flight-ink=curved] #network-visor,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>strong,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>span:not(#audio-caption){opacity:0;pointer-events:none}</style><link rel="stylesheet" href="./zoom-status.css"><link rel="stylesheet" href="./network-touch.css">
+<main id="wosy-application">
+<section id="opening-status"><p id="wosy-entry-kicker"></p><h1 id="wosy-entry-title"></h1>
+<p id="wosy-entry-description"></p><p id="wosy-opening-status" role="status"></p><p id="error" role="alert"></p></section>
+<canvas id="view" width="384" height="720" aria-label="Procedural Orbital sky"></canvas>
+<section id="intro">
+<button id="start" type="button" disabled>Begin spacewalk</button>
+<button id="training" type="button" disabled>Indoor training</button>
+<button id="reentry" type="button" disabled>Reentry scenario</button>
+<div id="launch-settings"><label for="render-quality">Resolution
+<select id="render-quality"><option value="auto">Auto</option><option value="full">Full detail</option></select>
+</label></div>
+</section><a hidden id="wosy-plaque-link" href="https://github.com/wosyai/lang" target="_blank" rel="noopener" aria-describedby="wosy-plaque-summary">Wosy on GitHub</a>
+<p hidden class="plaque-semantic" id="wosy-plaque-summary" aria-live="polite"></p>
+<button hidden id="wosy-start-action" type="button" aria-describedby="wosy-plaque-summary">Start Mission</button>
+<button hidden id="wosy-controls-action" type="button" aria-controls="wosy-plaque-summary">Controls</button>
+<output id="wosy-boot-announcement" role="status" aria-live="polite"></output>
 <div class="touch" id="touch-controls" aria-label="Touch flight controls" hidden>
- <div class="thumb-zone" id="move-stick" aria-label="Drag to strafe, rise, or fall"><span aria-hidden="true">✥</span></div>
- <div class="thumb-zone" id="elevation-stick" aria-label="Drag vertically for forward or backward thrust"><span aria-hidden="true">↕</span></div>
+ <div class="thumb-zone" id="move-stick" aria-label="Drag vertically for forward or backward thrust"><span aria-hidden="true">↕</span></div>
+ <div class="thumb-zone" id="elevation-stick" aria-label="Drag to strafe, rise, or fall"><span aria-hidden="true">✥</span></div>
 </div>
-<footer id="controls"><b id="flight-keys">A / D <span>strafe</span> · ↑ / ↓ <span>forward / back</span> · W / S <span>rise / fall</span> · MOUSE / ← / → <span>look</span> · SHIFT <span>fine</span> · SPACE <span>use nearby</span> · ESC <span>pause</span><span id="desktop-mouse-hint" hidden> · Click view to lock cursor · Esc pauses</span></b><b id="entry-keys" hidden>MOUSE <span>look</span> · CAMERA <span>switch view</span> · RESET <span>replay</span></b></footer>
-<div id="flight-instrument" class="flight-instrument" aria-hidden="true" hidden><span id="jet"></span><b id="flight-speed"></b><span id="drift-vector"></span></div>
-<button id="push-off" class="coast" type="button" hidden>Push off</button>
+<button id="menu" aria-label="Pause exercise" title="Pause exercise">☰</button>
+<dialog id="pause" aria-labelledby="pause-heading"><h2 id="pause-heading">Mission paused</h2><button id="resume" type="button" autofocus>Resume mission</button><button id="pause-options" type="button">Suit options</button><button id="pause-controls" type="button">Flight controls</button><button id="pause-restart" type="button">Restart mission</button><button id="pause-back" type="button" hidden>Back to pause</button><button id="camera" type="button" hidden aria-label="Switch to third-person camera">Camera</button><button id="quality-toggle" type="button" hidden>Render detail</button><div id="pause-settings"><button id="pause-suit-audio" type="button"></button></div><p class="flight-guide" id="flight-guide-0" hidden></p><p class="flight-guide" id="flight-guide-1" hidden></p><p class="flight-guide" id="flight-guide-2" hidden></p><p class="flight-guide" id="flight-guide-3" hidden></p><p class="flight-guide" id="flight-guide-4" hidden></p><p class="pinned-wosy-source"><a id="pause-source" href="https://github.com/wosyai/demos/tree/recovery/orbital-slack-940e2c4/orbital" target="_blank" rel="noopener">Read Wosy source</a></p></dialog>
 <button id="coast" class="coast" type="button" aria-pressed="false" hidden></button>
-<div id="intro"><section><small>KESTREL STATION · EVA PROGRAM</small><h1>Orbital<span>.</span></h1><p>Step outside Kestrel Station. Cross the starboard truss and secure a cargo bay latch. Use three handholds to control your drift.</p><button id="start" disabled>Begin spacewalk <span aria-hidden="true">↗</span></button><button id="training" disabled>Indoor training</button><button id="reentry" disabled>Reentry scenario</button><div id="launch-settings"><label class="quality-label" for="render-quality">Resolution <select id="render-quality"><option value="auto">Auto</option><option value="full">Full detail</option></select></label></div><p id="error" role="alert"></p></section></div>
-<output id="wosy-boot-announcement" role="status" aria-live="polite"></output><dialog id="pause" aria-labelledby="pause-heading"><h2 id="pause-heading">Mission paused</h2><button id="resume" type="button" autofocus>Resume mission</button><button id="pause-options" type="button">Suit options</button><button id="pause-controls" type="button">Flight controls</button><button id="pause-restart" type="button">Restart mission</button><button id="pause-back" type="button" hidden>Back to pause</button><button id="camera" type="button" hidden aria-label="Switch to third-person camera">Camera</button><button id="quality-toggle" type="button" hidden>Render detail</button><div id="pause-settings"></div><p class="flight-guide" id="flight-guide-0" hidden></p><p class="flight-guide" id="flight-guide-1" hidden></p><p class="flight-guide" id="flight-guide-2" hidden></p><p class="flight-guide" id="flight-guide-3" hidden></p><p class="flight-guide" id="flight-guide-4" hidden></p><p class="pinned-wosy-source"><a id="pause-source" href="https://github.com/wosyai/demos/tree/preview/orbital-nebula-detail/orbital" target="_blank" rel="noopener">Read Wosy source</a></p></dialog>
-<section id="wosy-loading" aria-label="Wosy"><div class="wosy-loading-board"><h1>Wosy</h1><p>A language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Preparing the station view…</p><a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a></div></section></main></body></html>
+<output id="visor-zoom" role="status" aria-live="polite" hidden></output>
+<section class="task visor-instructions" id="visor-instructions" hidden><small id="exercise">EVA / 1 OF 3</small><strong id="objective" aria-live="polite">Approach the airlock rail</strong><p id="help">Tap forward thrust. Tap opposite thrust to slow down.</p><p id="compact-help" hidden></p><p id="equipment-prompt" hidden></p></section>
+<footer id="controls"><b id="flight-keys">← / → <span>strafe</span> · W / S <span>forward / back</span> · ↑ / ↓ <span>rise / fall</span> · MOUSE / A / D <span>look</span> · SHIFT <span>fine</span> · SPACE <span>use nearby</span> · ESC <span>pause</span><span id="desktop-mouse-hint" hidden> · Click view to lock cursor · Esc pauses</span></b><b id="entry-keys" hidden>MOUSE <span>look</span> · CAMERA <span>switch view</span> · RESET <span>replay</span></b></footer>
+<div id="flight-instrument" class="flight-instrument" aria-hidden="true" hidden><span id="jet"></span><b id="flight-speed"></b><span id="drift-vector"></span></div>
+<button id="push-off" class="coast" type="button" hidden>Push off</button><div id="network-touch" class="network-touch" hidden><button id="network-touch-primary" type="button"></button><button id="network-touch-secondary" type="button"></button></div>
+<div id="relay-asset-panel" class="relay-asset-state" hidden><output id="relay-asset-message" aria-live="polite"></output><button id="relay-asset-retry" type="button"></button></div><div id="network-visor" class="network-visor" role="note" aria-live="off" aria-hidden="true" hidden><span id="network-visor-icon" aria-hidden="true"></span><span id="network-visor-label" class="visor-warning-label" aria-hidden="true"></span><span id="network-visor-accessibility" class="visor-ax-only"></span></div><i id="world-waypoint" aria-hidden="true" hidden></i>
+<section class="mission" aria-label="Flight objective">
+ <div id="early-flight">
+  <small id="section"></small><h1 id="early-objective"></h1><p id="tip"></p>
+  <div id="action"></div><div id="short"></div><div id="instruction"></div>
+ </div>
+ <div id="mission-flight" hidden>
+  <small id="mission-section"></small><h1 id="mission-objective"></h1><p id="mission-help"></p>
+  <div id="mission-compact"></div><div id="mission-action"></div>
+ </div>
+ <button type="button" id="flight-context">Interact</button><button type="button" id="flight-push" hidden>Push off</button>
+ <button type="button" id="flight-undock" hidden>Undock</button>
+ <span id="systems"></span><span id="marker" aria-hidden="true"></span>
+</section>
+<aside aria-label="Flight instruments">
+ <button id="sound-toggle" aria-pressed="true" type="button">Sound</button>
+ <span id="audio-caption" aria-live="polite"></span>
+ <strong id="flight-status">Loading</strong>
+ <span><output id="flight-speed-numeric">0</output> m/s</span>
+ <span>Propellant <output id="flight-fuel">0</output> / <output id="flight-fuel-capacity">0</output> m/s</span>
+ <span>O₂ <output id="flight-oxygen">0</output> s</span>
+</aside><aside id="timing-panel" class="orbital-timing" hidden><output id="timing-readout"></output><button id="timing-start" type="button"></button><button id="timing-save" type="button" disabled></button></aside>
+</main>
+<script type="module" src="./browser.656a16cc88856064.mjs" data-wasm="./main.6977384d1be578aa.wasm"></script>

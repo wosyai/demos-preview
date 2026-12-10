@@ -1,1 +1,0 @@
-if(stationSun&&sun>0.)sun*=shadowAt(world,linerNormal,incidence);
