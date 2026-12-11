@@ -1,4 +1,5 @@
 <!doctype html>
+<html data-wosy-opening='loading'>
 <meta charset="utf-8"><title>Orbital procedural sky</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -68,18 +69,43 @@
 <meta id="wasm/mission.wasm" data-wosy-resource="./opening-mission.6f4a23938ea9f8c1.wasm">
 <meta id="wasm/pointer.wasm" data-wosy-resource="./opening-pointer.675ccb53e08f1106.wasm">
 <meta id="wasm/relay_parts.wasm" data-wosy-resource="./opening-relay.33a3679384ee17a6.wasm">
-<meta id="wasm/session.wasm" data-wosy-resource="./flight-session.47df53d2e998d2a1.wasm">
+<meta id="wasm/session.wasm" data-wosy-resource="./flight-session.fc5a42c5ece27923.wasm">
 <meta id="wasm/warning.wasm" data-wosy-resource="./opening-warning.e65cc813225bd0b7.wasm">
 <meta id="web/shaders/drift-projection-fragment-2.glsl" data-wosy-resource="./orbital-drift-fragment.e63fc9b10004c11e.glsl">
 <meta id="web/shaders/drift-projection-vertex-1.glsl" data-wosy-resource="./orbital-drift-vertex.0cf79cf16451b130.glsl">
 <meta id="web/shaders/visor-boot-lidar-wosy-fragment-2.glsl" data-wosy-resource="./orbital-boot-fragment.4f7400f3d4bcf562.glsl">
 <meta id="web/shaders/visor-boot-lidar-wosy-vertex-1.glsl" data-wosy-resource="./orbital-boot-vertex.0813be2a52447f0d.glsl">
 <meta id="web/shaders/visor-holograph-thin-fragment-2.glsl" data-wosy-resource="./orbital-flight-visor-fragment.35b40a51fdab0d52.glsl">
-<meta id="web/shaders/visor-holograph-thin-vertex-1.glsl" data-wosy-resource="./orbital-flight-visor-vertex.fc021ccb27845094.glsl"><meta id="wosy-one-bridge-graphics" content="pinned"><meta id="wosy-one-bridge-flight-visor" content="pinned"><style>main[data-wosy-flight-ink=curved] #visor-instructions,main[data-wosy-flight-ink=curved] #network-visor,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>strong,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>span:not(#audio-caption){opacity:0;pointer-events:none}</style><link rel="stylesheet" href="./zoom-status.css"><link rel="stylesheet" href="./network-touch.css">
+<meta id="web/shaders/visor-holograph-thin-vertex-1.glsl" data-wosy-resource="./orbital-flight-visor-vertex.fc021ccb27845094.glsl"><meta id="wosy-one-bridge-graphics" content="pinned"><meta id="wosy-one-bridge-flight-visor" content="pinned"><style>main[data-wosy-flight-ink=curved] #visor-instructions,main[data-wosy-flight-ink=curved] #network-visor,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>strong,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>span:not(#audio-caption){opacity:0;pointer-events:none}</style><link rel="stylesheet" href="./zoom-status.css"><style>
+html[data-wosy-opening="loading"] #wosy-application>:not(#view,#opening-status,#wosy-boot-announcement),
+html[data-wosy-opening="error"] #wosy-application>:not(#view,#opening-status,#wosy-boot-announcement){display:none!important}
+#wosy-application:is([data-wosy-session="ready"],[data-wosy-session="starting"])>:not(#view,#opening-status,#intro,#wosy-start-action,#wosy-controls-action,#wosy-plaque-link,#wosy-plaque-summary,#wosy-boot-announcement){display:none!important}
+html:not([data-wosy-opening="error"]) #wosy-application[data-wosy-session="starting"] #opening-status{display:none}
+html:not([data-wosy-opening]) #wosy-application[data-wosy-session="ready"] #wosy-opening-status{display:none}
+#intro:not([hidden]){position:absolute;bottom:var(--flight-bottom);left:1rem;right:1rem;z-index:3;max-width:28rem;
+ display:grid;grid-template-columns:1fr 1fr;gap:.65rem;padding:1rem;
+ background:#071722eb;border:1px solid #4790a3;border-radius:.6rem;box-sizing:border-box}
+#intro button{min-height:44px;border:1px solid #4790a3;border-radius:.25rem;background:#113c4c;color:#d5f9ff;font:inherit}
+#intro #start{grid-column:1/-1;background:#bceee9;color:#102329;font-weight:750}
+#intro button:disabled{opacity:.5}
+#launch-settings{grid-column:1/-1;font-size:.85rem}
+#launch-settings select{color:inherit;background:#102329;border:1px solid #4790a3}
+#opening-status{box-sizing:border-box;max-width:28rem;padding:clamp(1rem,5vw,2rem);border-radius:.6rem;background:#071722ed}
+#opening-status h1{margin:.25em 0;font-size:clamp(2rem,10vw,4.5rem);line-height:1;letter-spacing:-.06em}
+#opening-status p{margin:.65em 0}
+#opening-status [role="alert"]:not(:empty){color:#ffd0a1}
+html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[role="alert"]{display:none}
+:is(#wosy-plaque-link,#wosy-start-action,#wosy-controls-action):not([hidden]){
+ position:fixed;z-index:2;margin:0;padding:0;overflow:hidden;white-space:nowrap;color:transparent;
+ background:transparent;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+#wosy-start-action,#wosy-controls-action{border:0;appearance:none}
+#wosy-boot-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style><link rel="stylesheet" href="./network-touch.css">
 <main id="wosy-application">
 <section id="opening-status"><p id="wosy-entry-kicker"></p><h1 id="wosy-entry-title"></h1>
-<p id="wosy-entry-description"></p><p id="wosy-opening-status" role="status"></p><p id="error" role="alert"></p></section>
-<canvas id="view" width="384" height="720" aria-label="Procedural Orbital sky"></canvas>
+<p id="wosy-entry-description"></p><p id="wosy-opening-status" role="status">Preparing the station view…</p><p id="error" role="alert"></p></section>
+<canvas id="view" width="384" height="720" aria-label="Kestrel Station view" tabindex="0"></canvas>
 <section id="intro">
 <button id="start" type="button" disabled>Begin spacewalk</button>
 <button id="training" type="button" disabled>Indoor training</button>
@@ -127,4 +153,4 @@
  <span>O₂ <output id="flight-oxygen">0</output> s</span>
 </aside><aside id="timing-panel" class="orbital-timing" hidden><output id="timing-readout"></output><button id="timing-start" type="button"></button><button id="timing-save" type="button" disabled></button></aside>
 </main>
-<script type="module" src="./browser.656a16cc88856064.mjs" data-wasm="./main.6977384d1be578aa.wasm"></script>
+<script type="module" src="./browser.656a16cc88856064.mjs" data-wasm="./main.949464292520f02c.wasm"></script>
