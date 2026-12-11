@@ -104,7 +104,7 @@
     },
     "index.html": {
       "bytes": 15877,
-      "sha256": "671f73d370b01499898956918f0ef6d1835519a526af64dddaafe95ae2c6a203",
+      "sha256": "972f4c6b56acf4a5e9ae957e01a06587876b62b159be9036c791f60eb0797d2d",
       "url": "index.html"
     },
     "kenney-apple-color.75baf74d9483a0fc.png": {
@@ -132,10 +132,10 @@
       "sha256": "a77b9fcd1a6549206d01f58d7b32d339133463bdd6f18fd9f0081e4a621223d0",
       "url": "kenney-apple.a77b9fcd1a654920.mesh"
     },
-    "main.f120b2c855139d1f.wasm": {
-      "bytes": 402809,
-      "sha256": "f120b2c855139d1f3bdf26701531165a1bc1af9b02d5a7b4c2d50ebd849091a6",
-      "url": "main.f120b2c855139d1f.wasm"
+    "main.f1f2b285e4338f63.wasm": {
+      "bytes": 404348,
+      "sha256": "f1f2b285e4338f631f91bdcc7c6f5a7626e25fd168d4a17a53fedaa4aaf17f20",
+      "url": "main.f1f2b285e4338f63.wasm"
     },
     "mission-copy.wasm": {
       "bytes": 27746,
@@ -303,10 +303,10 @@
       "url": "zoom-status.css"
     }
   },
-  "inventory_sha256": "75ef8d12c2351ccf3f9ebafabda566a2d032de83eb8e6b358e55eac0a801232f",
+  "inventory_sha256": "408749cbb05dc531d240b9155fcca52d32053d6c5bdd79ee7093631cb418a61d",
   "layout": "one-bridge",
   "opening_shell_sha256": "a6c07d55f7efdeafab0dc92f34f876886b9b7daf04a397a46e58de760691c92c",
-  "source_wosy": "24ac9723bd0cc31ad55327b0b05753bcf8aa3ba3",
+  "source_wosy": "39a73dce28b2298b26ec2139fecacfbd76b065cf",
   "validation": {
     "flight": "exact-package native simulation and rendering commands",
     "interactive_browser": "not performed",
