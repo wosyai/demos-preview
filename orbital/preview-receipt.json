@@ -105,7 +105,7 @@
     },
     "index.html": {
       "bytes": 20528,
-      "sha256": "671095460005456078953d41851920039f98590fcb3b80d968f6929a109fce51",
+      "sha256": "e3f16a859092287dcedddde47de98ebc108b77fb23141c438972173e297a749f",
       "url": "index.html"
     },
     "kenney-apple-color.75baf74d9483a0fc.png": {
@@ -133,10 +133,10 @@
       "sha256": "a77b9fcd1a6549206d01f58d7b32d339133463bdd6f18fd9f0081e4a621223d0",
       "url": "kenney-apple.a77b9fcd1a654920.mesh"
     },
-    "main.7c1c7804100e5ff9.wasm": {
-      "bytes": 455625,
-      "sha256": "7c1c7804100e5ff9e14e016020b4b9bcc43e5a6d7894695817a82c7332f30488",
-      "url": "main.7c1c7804100e5ff9.wasm"
+    "main.e296ebfcfc8de134.wasm": {
+      "bytes": 457162,
+      "sha256": "e296ebfcfc8de1347dc354db9d15b9d292b312f9a3db74a84ac141b8be6c6fee",
+      "url": "main.e296ebfcfc8de134.wasm"
     },
     "mission-copy.wasm": {
       "bytes": 27746,
@@ -354,12 +354,12 @@
       "url": "zoom-status.css"
     }
   },
-  "inventory_sha256": "d764c02520a36b71df726441f860c17a8e1e3fd240c2de6c36514e516b5969a2",
+  "inventory_sha256": "6cbc78ad8231ce1deacfc9f69d235dbefddd5677f6e2f46a763067510c24ac65",
   "layout": "one-bridge",
-  "source_wosy": "be743de5d90d5ce230ed5ad6de5a4b474664c9d6",
+  "source_wosy": "c8e58ab2d969c75b022af349b6f441a191460f87",
   "validation": {
     "interactive_browser": "not performed",
-    "opening": "exact shipped entry on modeled portrait DOM/WebGL: branded open requires original HTML-in-Canvas; native paint, depth, projected press, ignition, playing and touch camera; explicit detached route allows flight without plaque; unsupported WebGL stays unavailable",
+    "opening": "exact shipped entry on modeled portrait DOM/WebGL: branded open requires original HTML-in-Canvas; native sizing/capture/three and six argument uploads, native paint, depth, projected press, ignition, playing and touch camera; explicit detached route allows flight without plaque; unsupported WebGL stays unavailable",
     "visor": "exact visor GLSL rendered on Linux EGL/GLES in portrait and landscape; exact original visor WOSY atlas policy linked through modern application"
   }
 }
