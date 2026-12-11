@@ -1,6 +1,7 @@
 {
-  "binary_assets_source": "demos-preview@95670724bf27c2d193b0bf2cd0ea7def3f85f967",
-  "compiler_sha256": "dbc7719a893da093bc4e6d78a3e9695b4aa659fc4a062cb8401fb555ae64415f",
+  "binary_assets_source": "demos-preview@b669bc5c35099a201f9e2b51822cdb7068e7a63d and demos-preview@0a2b73b1dd077c9532a678b3a86debe7a8cd4490",
+  "compiler_sha256": "aef6a873b9d7191ff7bfe722eb52981d9b9a09658be923484142452ce4ac0c5c",
+  "compiler_source": "e905e4f0a448f71da57a8f9df7b735933d88d4da",
   "files": {
     "apollo-LICENSE": {
       "bytes": 7048,
@@ -47,10 +48,10 @@
       "sha256": "9111408d24e1bd201552ec291e3439ff895ad10728100e501bff252b5d9fee7f",
       "url": "apollo-weighted-vertex.glsl"
     },
-    "browser.656a16cc88856064.mjs": {
-      "bytes": 6097,
-      "sha256": "656a16cc88856064e7b82017be0bbfe6e596df24c78e532d931ce77f7d6197ef",
-      "url": "browser.656a16cc88856064.mjs"
+    "browser.13ed539a30d10c1b.mjs": {
+      "bytes": 6111,
+      "sha256": "13ed539a30d10c1b3f4a0b7f78745210281bcf9221a42ead8447aa8c20436417",
+      "url": "browser.13ed539a30d10c1b.mjs"
     },
     "cargo-fascia.jpg": {
       "bytes": 30644,
@@ -103,8 +104,8 @@
       "url": "flight-session.fc5a42c5ece27923.wasm"
     },
     "index.html": {
-      "bytes": 15877,
-      "sha256": "a4ea51670dc07db0684cb463d986c2d6b7b2f8823f372999de8ed182866fafba",
+      "bytes": 20528,
+      "sha256": "671095460005456078953d41851920039f98590fcb3b80d968f6929a109fce51",
       "url": "index.html"
     },
     "kenney-apple-color.75baf74d9483a0fc.png": {
@@ -132,10 +133,10 @@
       "sha256": "a77b9fcd1a6549206d01f58d7b32d339133463bdd6f18fd9f0081e4a621223d0",
       "url": "kenney-apple.a77b9fcd1a654920.mesh"
     },
-    "main.0a9c1afcc5228249.wasm": {
-      "bytes": 407680,
-      "sha256": "0a9c1afcc5228249d44e042449eeb959911fa8c8f8eca61c0c3befced1986ecb",
-      "url": "main.0a9c1afcc5228249.wasm"
+    "main.7c1c7804100e5ff9.wasm": {
+      "bytes": 455625,
+      "sha256": "7c1c7804100e5ff9e14e016020b4b9bcc43e5a6d7894695817a82c7332f30488",
+      "url": "main.7c1c7804100e5ff9.wasm"
     },
     "mission-copy.wasm": {
       "bytes": 27746,
@@ -232,6 +233,26 @@
       "sha256": "fc021ccb27845094e4ec5c45db7b9659014fadebffd80a9390ba88f2594d4ed0",
       "url": "orbital-flight-visor-vertex.fc021ccb27845094.glsl"
     },
+    "orbital-plaque-camera.a8973b231b09de99.glsl": {
+      "bytes": 318,
+      "sha256": "a8973b231b09de9933f5e7cc960fb09027600a950f5acdafb89057b4e70393c7",
+      "url": "orbital-plaque-camera.a8973b231b09de99.glsl"
+    },
+    "orbital-plaque-fragment.ed92c463e48718c8.glsl": {
+      "bytes": 563,
+      "sha256": "ed92c463e48718c8ac21ebcb1d4a5d6175a8fc6c4ac42e49410c1f737f2aa5e1",
+      "url": "orbital-plaque-fragment.ed92c463e48718c8.glsl"
+    },
+    "orbital-plaque-vertex.4bfdcf5e70a36868.glsl": {
+      "bytes": 264,
+      "sha256": "4bfdcf5e70a368680c1d04218dfbe914e15a42f6cb57fa226c3888a4b80cd388",
+      "url": "orbital-plaque-vertex.4bfdcf5e70a36868.glsl"
+    },
+    "plaque.6704d186477f05ad.wasm": {
+      "bytes": 47723,
+      "sha256": "6704d186477f05ad4f72bdf7784acfe2db94c4ba2a46dc7a18aee9e81cd398b8",
+      "url": "plaque.6704d186477f05ad.wasm"
+    },
     "power-fragment.glsl": {
       "bytes": 621,
       "sha256": "d7d850af70505dde68def6d8e1b03ecff83dca9f5180f3d40da8c82eb1f7a18b",
@@ -307,20 +328,38 @@
       "sha256": "03f39da240fd34cd3ff5d50627fa0011a3c0226295b4b4957d5abe17cdc8608f",
       "url": "turned-mesh.wasm"
     },
+    "visor_text.f9685e111bc94567.wasm": {
+      "bytes": 73461,
+      "sha256": "f9685e111bc94567113d1795833a9d0eab82ef884bbc070b2bb868a888f6d4a4",
+      "url": "visor_text.f9685e111bc94567.wasm"
+    },
+    "woby-original-chalk.2a646aaa9eb14e75.webp": {
+      "bytes": 11352,
+      "sha256": "2a646aaa9eb14e757c93d520f7c3ba6ce0cb0b8337bd06ccd69853df54fbff0d",
+      "url": "woby-original-chalk.2a646aaa9eb14e75.webp"
+    },
+    "wosy-original-annotation.dc603c8b97ea803c.woff2": {
+      "bytes": 22480,
+      "sha256": "dc603c8b97ea803cc1377f15a8cd952ca2fb7408e322b8025099ad1cbf6eaf4f",
+      "url": "wosy-original-annotation.dc603c8b97ea803c.woff2"
+    },
+    "wosy-original-semibold.e99a4258393f7465.woff2": {
+      "bytes": 56196,
+      "sha256": "e99a4258393f746552665fb8a07a7dcdacf2af4834cc0611148761005c7e006d",
+      "url": "wosy-original-semibold.e99a4258393f7465.woff2"
+    },
     "zoom-status.css": {
       "bytes": 516,
       "sha256": "c870942aceb06cce25847fbe108be5f06e53563346cfb5b9864026448ec7145d",
       "url": "zoom-status.css"
     }
   },
-  "inventory_sha256": "555066caed0656d9a8738979df632355f1e7e6b60053f6992ed680839824fa73",
+  "inventory_sha256": "d764c02520a36b71df726441f860c17a8e1e3fd240c2de6c36514e516b5969a2",
   "layout": "one-bridge",
-  "opening_shell_sha256": "a6c07d55f7efdeafab0dc92f34f876886b9b7daf04a397a46e58de760691c92c",
-  "source_wosy": "8e2a868462c3ca99978c007ada6b376a83bd0be6",
+  "source_wosy": "be743de5d90d5ce230ed5ad6de5a4b474664c9d6",
   "validation": {
-    "flight": "exact-package native simulation and rendering commands",
     "interactive_browser": "not performed",
-    "opening": "exact-package import preflight and portrait startup through the shipped entry (modeled DOM/WebGL)",
-    "visor": "native curved visor composition and separate EGL rendering"
+    "opening": "exact shipped entry on modeled portrait DOM/WebGL: branded open requires original HTML-in-Canvas; native paint, depth, projected press, ignition, playing and touch camera; explicit detached route allows flight without plaque; unsupported WebGL stays unavailable",
+    "visor": "exact visor GLSL rendered on Linux EGL/GLES in portrait and landscape; exact original visor WOSY atlas policy linked through modern application"
   }
 }

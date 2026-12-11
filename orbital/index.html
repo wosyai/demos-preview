@@ -9,7 +9,7 @@
   --flight-top:max(1rem,env(safe-area-inset-top))}
  #wosy-application{--ink-left:env(safe-area-inset-left,0px);--ink-right:env(safe-area-inset-right,0px);
   --ink-top:env(safe-area-inset-top,0px);--ink-bottom:env(safe-area-inset-bottom,0px)}
- #view{display:block;position:absolute;inset:0;width:100%;height:100%}
+ #view{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
  #opening-status{position:absolute;top:var(--flight-top);left:1rem;right:1rem;z-index:3;pointer-events:none}
  #opening-status :is(h1,p):empty{display:none}
  html:not([data-wosy-opening]) #wosy-application[data-wosy-session="playing"] #opening-status{display:none}
@@ -56,32 +56,96 @@
 </style><style>.orbital-timing{position:absolute;right:.6rem;top:4.3rem;z-index:2;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;max-width:90vw;padding:.35rem;background:#0b1929e8;border:1px solid #65828b;border-radius:.45rem;color:#e9f6f5;font:650 .72rem system-ui}
 .orbital-timing[hidden]{display:none}
 .orbital-timing button{min-height:34px;padding:.2rem .46rem}</style>
-<meta data-wosy-select-opening="./opening-selector.a6c07d55f7efdeaf.wasm"><meta id="assets/art/kenney-apple.frag" data-wosy-resource="./kenney-apple-fragment.7eb4933771454efc.glsl">
+<meta data-wosy-select-opening="./opening-selector.a6c07d55f7efdeaf.wasm"><style>@font-face{font-family:"Plaque Wosy Sans";src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:block}@font-face{font-family:"Plaque Wosy Annotation";src:url("./wosy-original-annotation.dc603c8b97ea803c.woff2") format("woff2");font-weight:400;font-display:block}@font-face{font-family:"Wosy Chassis";src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:block}/* Semantic keyboard and screen-reader access to the actual drawn plaque. */
+.plaque-semantic:not([hidden]){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;pointer-events:none}
+html[data-wosy-opening],html[data-wosy-opening] body,html[data-wosy-opening] main{background:#101010}
+html:is([data-wosy-opening="loading"],[data-wosy-opening="error"]) #opening-status{
+ inset:0;position:absolute;display:grid;align-content:center;justify-items:center;box-sizing:border-box;padding:clamp(1.35rem,5vw,2.25rem);
+ background:#101010;color:#f2f2eb;font:600 1rem/1.4 "Wosy Chassis",system-ui,sans-serif;
+ background-image:radial-gradient(ellipse at 42% 40%,#191919,transparent 70%);
+}
+#opening-status .wosy-loading-board{
+ width:min(100%,28rem);padding:clamp(1.35rem,5vw,2.25rem);background:transparent;
+ border:0;box-shadow:none;
+}
+#opening-status h1{
+ margin:0 0 .43em;font:600 clamp(3rem,11vw,5rem)/.9 "Wosy Chassis",system-ui,sans-serif;letter-spacing:-.06em;
+}
+#opening-status h1+p{color:#f5d34a;font-size:clamp(1.05rem,3.8vw,1.38rem);margin:.25rem 0 1.35rem}
+#opening-status #wosy-opening-status{
+ color:#c9c8c0;border-top:1px solid #515151;padding-top:.85rem;margin:0 0 1.05rem;
+}
+html[data-wosy-opening="error"] #opening-status #wosy-opening-status{color:#f2f2eb}
+#opening-status a{
+ color:#f5d34a;text-decoration:underline;text-underline-offset:.24em;margin:0 1rem .5rem 0;display:inline-block
+}
+#opening-status a[hidden]{display:none}
+#opening-status a:focus-visible{outline:2px solid #f5d34a;outline-offset:4px}
+
+/* Preserve the historical opening presentation, not a second gameplay overlay. */
+html:not([data-wosy-opening]) #opening-status{display:none}
+#opening-status .wosy-loading-board {margin:auto;box-sizing:border-box}
+#opening-status #wosy-entry-kicker{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#opening-status a{pointer-events:auto}
+#wosy-application{height:100dvh}
+</style><meta id="assets/art/kenney-apple.frag" data-wosy-resource="./kenney-apple-fragment.7eb4933771454efc.glsl">
 <meta id="assets/art/kenney-apple.glb" data-wosy-resource="./kenney-apple.80617eb699d267f4.glb">
 <meta id="assets/art/kenney-apple.mesh" data-wosy-resource="./kenney-apple.a77b9fcd1a654920.mesh">
 <meta id="assets/art/kenney-apple.png" data-wosy-resource="./kenney-apple-color.75baf74d9483a0fc.png">
 <meta id="assets/art/kenney-apple.vert" data-wosy-resource="./kenney-apple-vertex.6d90e1b7360e0a6e.glsl">
 <meta id="assets/relay-debris.mesh" data-wosy-resource="./relay-debris.d177323c7df79a78.mesh">
+<meta id="assets/woby-original-chalk.webp" data-wosy-resource="./woby-original-chalk.2a646aaa9eb14e75.webp">
+<meta id="assets/wosy-original-annotation.woff2" data-wosy-resource="./wosy-original-annotation.dc603c8b97ea803c.woff2">
+<meta id="assets/wosy-original-semibold.woff2" data-wosy-resource="./wosy-original-semibold.e99a4258393f7465.woff2">
 <meta id="wasm/drift.wasm" data-wosy-resource="./opening-drift.638acf418d45da7a.wasm">
 <meta id="wasm/engine.wasm" data-wosy-resource="./opening-engine.c21af142f65ed845.wasm">
 <meta id="wasm/flight_hud.wasm" data-wosy-resource="./opening-flight-hud.27115f666346494d.wasm">
 <meta id="wasm/menu.wasm" data-wosy-resource="./opening-menu.20160fe23818ba8a.wasm">
 <meta id="wasm/mission.wasm" data-wosy-resource="./opening-mission.6f4a23938ea9f8c1.wasm">
+<meta id="wasm/plaque.wasm" data-wosy-resource="./plaque.6704d186477f05ad.wasm">
 <meta id="wasm/pointer.wasm" data-wosy-resource="./opening-pointer.675ccb53e08f1106.wasm">
 <meta id="wasm/relay_parts.wasm" data-wosy-resource="./opening-relay.33a3679384ee17a6.wasm">
 <meta id="wasm/session.wasm" data-wosy-resource="./flight-session.fc5a42c5ece27923.wasm">
+<meta id="wasm/visor_text.wasm" data-wosy-resource="./visor_text.f9685e111bc94567.wasm">
 <meta id="wasm/warning.wasm" data-wosy-resource="./opening-warning.e65cc813225bd0b7.wasm">
 <meta id="web/shaders/drift-projection-fragment-2.glsl" data-wosy-resource="./orbital-drift-fragment.e63fc9b10004c11e.glsl">
 <meta id="web/shaders/drift-projection-vertex-1.glsl" data-wosy-resource="./orbital-drift-vertex.0cf79cf16451b130.glsl">
+<meta id="web/shaders/host-view-1.glsl" data-wosy-resource="./orbital-plaque-camera.a8973b231b09de99.glsl">
 <meta id="web/shaders/visor-boot-lidar-wosy-fragment-2.glsl" data-wosy-resource="./orbital-boot-fragment.4f7400f3d4bcf562.glsl">
 <meta id="web/shaders/visor-boot-lidar-wosy-vertex-1.glsl" data-wosy-resource="./orbital-boot-vertex.0813be2a52447f0d.glsl">
 <meta id="web/shaders/visor-holograph-thin-fragment-2.glsl" data-wosy-resource="./orbital-flight-visor-fragment.35b40a51fdab0d52.glsl">
-<meta id="web/shaders/visor-holograph-thin-vertex-1.glsl" data-wosy-resource="./orbital-flight-visor-vertex.fc021ccb27845094.glsl"><meta id="wosy-one-bridge-graphics" content="pinned"><meta id="wosy-one-bridge-flight-visor" content="pinned"><style>main[data-wosy-flight-ink=curved] #visor-instructions,main[data-wosy-flight-ink=curved] #network-visor,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>strong,main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>span:not(#audio-caption){opacity:0;pointer-events:none}</style><link rel="stylesheet" href="./zoom-status.css"><style>
+<meta id="web/shaders/visor-holograph-thin-vertex-1.glsl" data-wosy-resource="./orbital-flight-visor-vertex.fc021ccb27845094.glsl">
+<meta id="web/shaders/wosy-wall-plaque-wosy-fragment-2.glsl" data-wosy-resource="./orbital-plaque-fragment.ed92c463e48718c8.glsl">
+<meta id="web/shaders/wosy-wall-plaque-wosy-vertex-1.glsl" data-wosy-resource="./orbital-plaque-vertex.4bfdcf5e70a36868.glsl"><meta id="wosy-one-bridge-graphics" content="pinned"><meta id="wosy-one-bridge-flight-visor" content="pinned"><style>main {
+ --ink-top:env(safe-area-inset-top,0px);--ink-right:env(safe-area-inset-right,0px);
+ --ink-bottom:env(safe-area-inset-bottom,0px);--ink-left:env(safe-area-inset-left,0px)
+}
+.network-visor>.visor-warning-label{margin-right:0}
+.visor-ax-only{
+ position:absolute!important;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;
+ white-space:nowrap;pointer-events:none
+}
+/* Keep live readable HUD text for assistive technology, but never paint an
+   HTML card, zoom toast or cursor on top of the active visor projection. */
+main[data-wosy-flight-ink=curved] :is(#visor-instructions,#flight-instrument,#visor-zoom,#waypoint,#reticle,#controls,.network-visor){
+ width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important;
+ padding:0!important;margin:-1px!important;border:0!important;pointer-events:none!important;
+ background:none!important;box-shadow:none!important;text-shadow:none!important
+}
+
+main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]{
+ background:transparent;border:0;box-shadow:none;padding:0
+}
+main[data-wosy-flight-ink=curved] aside[aria-label="Flight instruments"]>:not(button){
+ position:absolute!important;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;pointer-events:none
+}
+</style><link rel="stylesheet" href="./zoom-status.css"><style>
 html[data-wosy-opening="loading"] #wosy-application>:not(#view,#opening-status,#wosy-boot-announcement),
 html[data-wosy-opening="error"] #wosy-application>:not(#view,#opening-status,#wosy-boot-announcement){display:none!important}
 #wosy-application:is([data-wosy-session="ready"],[data-wosy-session="starting"])>:not(#view,#opening-status,#intro,#wosy-start-action,#wosy-controls-action,#wosy-plaque-link,#wosy-plaque-summary,#wosy-boot-announcement){display:none!important}
 html:not([data-wosy-opening="error"]) #wosy-application[data-wosy-session="starting"] #opening-status{display:none}
 html:not([data-wosy-opening]) #wosy-application[data-wosy-session="ready"] #wosy-opening-status{display:none}
+main[data-wosy-native-plaque="ready"]:is([data-wosy-session="ready"],[data-wosy-session="starting"]) #intro{display:none!important}
 #intro:not([hidden]){position:absolute;bottom:var(--flight-bottom);left:1rem;right:1rem;z-index:3;max-width:28rem;
  display:grid;grid-template-columns:1fr 1fr;gap:.65rem;padding:1rem;
  background:#071722eb;border:1px solid #4790a3;border-radius:.6rem;box-sizing:border-box}
@@ -103,8 +167,10 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
 #wosy-boot-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style><link rel="stylesheet" href="./network-touch.css">
 <main id="wosy-application">
-<section id="opening-status"><p id="wosy-entry-kicker"></p><h1 id="wosy-entry-title"></h1>
-<p id="wosy-entry-description"></p><p id="wosy-opening-status" role="status">Preparing the station view…</p><p id="error" role="alert"></p></section>
+<section id="opening-status" aria-label="Wosy"><div class="wosy-loading-board">
+<p id="wosy-entry-kicker" class="visor-ax-only"></p><h1 id="wosy-entry-title">Wosy</h1>
+<p id="wosy-entry-description">A language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Preparing the station view…</p><p id="error" role="alert"></p>
+<a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a></div></section>
 <canvas id="view" width="384" height="720" aria-label="Kestrel Station view" tabindex="0"></canvas>
 <section id="intro">
 <button id="start" type="button" disabled>Begin spacewalk</button>
@@ -153,4 +219,4 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
  <span>O₂ <output id="flight-oxygen">0</output> s</span>
 </aside><aside id="timing-panel" class="orbital-timing" hidden><output id="timing-readout"></output><button id="timing-start" type="button"></button><button id="timing-save" type="button" disabled></button></aside>
 </main>
-<script type="module" src="./browser.656a16cc88856064.mjs" data-wasm="./main.0a9c1afcc5228249.wasm"></script>
+<script type="module" src="./browser.13ed539a30d10c1b.mjs" data-wasm="./main.7c1c7804100e5ff9.wasm"></script>
