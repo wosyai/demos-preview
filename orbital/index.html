@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-wosy-opening='loading'>
+<html data-wosy-opening='selecting'>
 <meta charset="utf-8"><title>Orbital procedural sky</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -58,6 +58,12 @@
 .orbital-timing button{min-height:34px;padding:.2rem .46rem}</style>
 <meta data-wosy-select-opening="./opening-selector.a6c07d55f7efdeaf.wasm"><style>@font-face{font-family:"Plaque Wosy Sans";src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:block}@font-face{font-family:"Plaque Wosy Annotation";src:url("./wosy-original-annotation.dc603c8b97ea803c.woff2") format("woff2");font-weight:400;font-display:block}@font-face{font-family:"Wosy Chassis";src:url("./wosy-original-semibold.e99a4258393f7465.woff2") format("woff2");font-weight:600;font-display:block}/* Semantic keyboard and screen-reader access to the actual drawn plaque. */
 .plaque-semantic:not([hidden]){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;pointer-events:none}
+/* Before Wasm runs, retain the original static recovery link (no JS). */
+#opening-transport{display:none}
+html[data-wosy-opening="selecting"] #opening-transport{display:grid;position:fixed;inset:0;z-index:9;place-content:center;background:#101010;color:#f2f2eb;text-align:center}
+html[data-wosy-opening="selecting"] #wosy-application{visibility:hidden}
+#opening-transport-warning{visibility:hidden;animation:orbital-opening-delay 12s step-end forwards}
+@keyframes orbital-opening-delay{to{visibility:visible}}
 html[data-wosy-opening],html[data-wosy-opening] body,html[data-wosy-opening] main{background:#101010}
 html:is([data-wosy-opening="loading"],[data-wosy-opening="error"]) #opening-status{
  inset:0;position:absolute;display:grid;align-content:center;justify-items:center;box-sizing:border-box;padding:clamp(1.35rem,5vw,2.25rem);
@@ -157,6 +163,8 @@ main[data-wosy-native-plaque="ready"]:is([data-wosy-session="ready"],[data-wosy-
 #opening-status{box-sizing:border-box;max-width:28rem;padding:clamp(1rem,5vw,2rem);border-radius:.6rem;background:#071722ed}
 #opening-status h1{margin:.25em 0;font-size:clamp(2rem,10vw,4.5rem);line-height:1;letter-spacing:-.06em}
 #opening-status p{margin:.65em 0}
+#opening-diagnostics{display:none;margin-top:.75rem;color:#c9c8c0;font-size:.82rem;overflow-wrap:anywhere}
+html[data-wosy-opening="error"] #opening-diagnostics{display:block}
 #opening-status [role="alert"]:not(:empty){color:#ffd0a1}
 html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[role="alert"]{display:none}
 :is(#wosy-plaque-link,#wosy-start-action,#wosy-controls-action):not([hidden]){
@@ -166,11 +174,562 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
 #wosy-start-action,#wosy-controls-action{border:0;appearance:none}
 #wosy-boot-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style><link rel="stylesheet" href="./network-touch.css">
+<aside id="opening-transport" aria-label="Station connection"><p>Loading station…</p><p id="opening-transport-warning">The station has not started. <a href="">Reload this page</a> to try again.</p></aside>
+<meta id="web/shaders/orbital-sky-fragment" data-wosy-resource="./orbital-sky-fragment.071d3bec156d9cb7.glsl">
+<meta id="web/shaders/orbital-sky-vertex" data-wosy-resource="./orbital-sky-vertex.90ed433dbe2004b7.glsl">
+<meta id="assets/earth-detail/00-00.avif" data-wosy-resource="./earth-detail-00-00.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-01.avif" data-wosy-resource="./earth-detail-00-01.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-02.avif" data-wosy-resource="./earth-detail-00-02.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-03.avif" data-wosy-resource="./earth-detail-00-03.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-04.avif" data-wosy-resource="./earth-detail-00-04.e026f401a483397d.avif">
+<meta id="assets/earth-detail/00-05.avif" data-wosy-resource="./earth-detail-00-05.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-06.avif" data-wosy-resource="./earth-detail-00-06.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-07.avif" data-wosy-resource="./earth-detail-00-07.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-08.avif" data-wosy-resource="./earth-detail-00-08.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-09.avif" data-wosy-resource="./earth-detail-00-09.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-10.avif" data-wosy-resource="./earth-detail-00-10.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-11.avif" data-wosy-resource="./earth-detail-00-11.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-12.avif" data-wosy-resource="./earth-detail-00-12.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-13.avif" data-wosy-resource="./earth-detail-00-13.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-14.avif" data-wosy-resource="./earth-detail-00-14.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-15.avif" data-wosy-resource="./earth-detail-00-15.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-16.avif" data-wosy-resource="./earth-detail-00-16.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-17.avif" data-wosy-resource="./earth-detail-00-17.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-18.avif" data-wosy-resource="./earth-detail-00-18.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-19.avif" data-wosy-resource="./earth-detail-00-19.590561375343b90c.avif">
+<meta id="assets/earth-detail/00-20.avif" data-wosy-resource="./earth-detail-00-20.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-21.avif" data-wosy-resource="./earth-detail-00-21.7d4dfa517c5783a5.avif">
+<meta id="assets/earth-detail/00-22.avif" data-wosy-resource="./earth-detail-00-22.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-23.avif" data-wosy-resource="./earth-detail-00-23.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-24.avif" data-wosy-resource="./earth-detail-00-24.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-25.avif" data-wosy-resource="./earth-detail-00-25.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-26.avif" data-wosy-resource="./earth-detail-00-26.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-27.avif" data-wosy-resource="./earth-detail-00-27.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-28.avif" data-wosy-resource="./earth-detail-00-28.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-29.avif" data-wosy-resource="./earth-detail-00-29.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-30.avif" data-wosy-resource="./earth-detail-00-30.f07aeba50f9c5a95.avif">
+<meta id="assets/earth-detail/00-31.avif" data-wosy-resource="./earth-detail-00-31.25ca1c33f5823d0d.avif">
+<meta id="assets/earth-detail/01-00.avif" data-wosy-resource="./earth-detail-01-00.cbbaf73c5f8a7d79.avif">
+<meta id="assets/earth-detail/01-01.avif" data-wosy-resource="./earth-detail-01-01.7cc08d38f57acfb7.avif">
+<meta id="assets/earth-detail/01-02.avif" data-wosy-resource="./earth-detail-01-02.217a3f42be4074b0.avif">
+<meta id="assets/earth-detail/01-03.avif" data-wosy-resource="./earth-detail-01-03.915a19d787f17e01.avif">
+<meta id="assets/earth-detail/01-04.avif" data-wosy-resource="./earth-detail-01-04.b2086dab2ad7c3d9.avif">
+<meta id="assets/earth-detail/01-05.avif" data-wosy-resource="./earth-detail-01-05.3c853d51c67558ea.avif">
+<meta id="assets/earth-detail/01-06.avif" data-wosy-resource="./earth-detail-01-06.6a7b04fee30c3065.avif">
+<meta id="assets/earth-detail/01-07.avif" data-wosy-resource="./earth-detail-01-07.16cf18d5b44de3fe.avif">
+<meta id="assets/earth-detail/01-08.avif" data-wosy-resource="./earth-detail-01-08.bfd6bdb50dd8c1b1.avif">
+<meta id="assets/earth-detail/01-09.avif" data-wosy-resource="./earth-detail-01-09.3655bf9e46cc9a2b.avif">
+<meta id="assets/earth-detail/01-10.avif" data-wosy-resource="./earth-detail-01-10.34554ada6ce822e2.avif">
+<meta id="assets/earth-detail/01-11.avif" data-wosy-resource="./earth-detail-01-11.b017fac8d4817085.avif">
+<meta id="assets/earth-detail/01-12.avif" data-wosy-resource="./earth-detail-01-12.80b91c6cc668ad1d.avif">
+<meta id="assets/earth-detail/01-13.avif" data-wosy-resource="./earth-detail-01-13.92aa58d14244c72c.avif">
+<meta id="assets/earth-detail/01-14.avif" data-wosy-resource="./earth-detail-01-14.186bcf996ccc449d.avif">
+<meta id="assets/earth-detail/01-15.avif" data-wosy-resource="./earth-detail-01-15.1a4da19805472fcb.avif">
+<meta id="assets/earth-detail/01-16.avif" data-wosy-resource="./earth-detail-01-16.c1aaefe1ea61bcf3.avif">
+<meta id="assets/earth-detail/01-17.avif" data-wosy-resource="./earth-detail-01-17.88f750ec7f11ece2.avif">
+<meta id="assets/earth-detail/01-18.avif" data-wosy-resource="./earth-detail-01-18.ba3279885592af45.avif">
+<meta id="assets/earth-detail/01-19.avif" data-wosy-resource="./earth-detail-01-19.9880f2a7cf710c6a.avif">
+<meta id="assets/earth-detail/01-20.avif" data-wosy-resource="./earth-detail-01-20.a972a137ee04bb35.avif">
+<meta id="assets/earth-detail/01-21.avif" data-wosy-resource="./earth-detail-01-21.8a425ae5fa3f3a9c.avif">
+<meta id="assets/earth-detail/01-22.avif" data-wosy-resource="./earth-detail-01-22.08a959a8540b68a8.avif">
+<meta id="assets/earth-detail/01-23.avif" data-wosy-resource="./earth-detail-01-23.607c7595e394e648.avif">
+<meta id="assets/earth-detail/01-24.avif" data-wosy-resource="./earth-detail-01-24.220822bc205c8caf.avif">
+<meta id="assets/earth-detail/01-25.avif" data-wosy-resource="./earth-detail-01-25.5ea4d8a8ffdcc389.avif">
+<meta id="assets/earth-detail/01-26.avif" data-wosy-resource="./earth-detail-01-26.26442eca2a63096c.avif">
+<meta id="assets/earth-detail/01-27.avif" data-wosy-resource="./earth-detail-01-27.390731911cd7718e.avif">
+<meta id="assets/earth-detail/01-28.avif" data-wosy-resource="./earth-detail-01-28.af8c0221ea2060f2.avif">
+<meta id="assets/earth-detail/01-29.avif" data-wosy-resource="./earth-detail-01-29.29f24127a2c9f072.avif">
+<meta id="assets/earth-detail/01-30.avif" data-wosy-resource="./earth-detail-01-30.8617e903ad66f4c1.avif">
+<meta id="assets/earth-detail/01-31.avif" data-wosy-resource="./earth-detail-01-31.721f31d080edf421.avif">
+<meta id="assets/earth-detail/02-00.avif" data-wosy-resource="./earth-detail-02-00.f5b6d78f044ffafd.avif">
+<meta id="assets/earth-detail/02-01.avif" data-wosy-resource="./earth-detail-02-01.8a7bfdbeeaffd725.avif">
+<meta id="assets/earth-detail/02-02.avif" data-wosy-resource="./earth-detail-02-02.69ad6980d68e144e.avif">
+<meta id="assets/earth-detail/02-03.avif" data-wosy-resource="./earth-detail-02-03.98f15756282a8d17.avif">
+<meta id="assets/earth-detail/02-04.avif" data-wosy-resource="./earth-detail-02-04.3a9efee0d47f9262.avif">
+<meta id="assets/earth-detail/02-05.avif" data-wosy-resource="./earth-detail-02-05.80f488fba97b1233.avif">
+<meta id="assets/earth-detail/02-06.avif" data-wosy-resource="./earth-detail-02-06.dcbf22561e738be3.avif">
+<meta id="assets/earth-detail/02-07.avif" data-wosy-resource="./earth-detail-02-07.fbc40ae1291047f2.avif">
+<meta id="assets/earth-detail/02-08.avif" data-wosy-resource="./earth-detail-02-08.30d9381cb3eff458.avif">
+<meta id="assets/earth-detail/02-09.avif" data-wosy-resource="./earth-detail-02-09.ce8f468d2e9a5b9b.avif">
+<meta id="assets/earth-detail/02-10.avif" data-wosy-resource="./earth-detail-02-10.9939450872beb62d.avif">
+<meta id="assets/earth-detail/02-11.avif" data-wosy-resource="./earth-detail-02-11.406cdc497ed71ecc.avif">
+<meta id="assets/earth-detail/02-12.avif" data-wosy-resource="./earth-detail-02-12.051cd55d63137cfe.avif">
+<meta id="assets/earth-detail/02-13.avif" data-wosy-resource="./earth-detail-02-13.9b31ee1451885237.avif">
+<meta id="assets/earth-detail/02-14.avif" data-wosy-resource="./earth-detail-02-14.a45d1cc4675a3de6.avif">
+<meta id="assets/earth-detail/02-15.avif" data-wosy-resource="./earth-detail-02-15.727f498fec7b8a38.avif">
+<meta id="assets/earth-detail/02-16.avif" data-wosy-resource="./earth-detail-02-16.fa4709272ad239e3.avif">
+<meta id="assets/earth-detail/02-17.avif" data-wosy-resource="./earth-detail-02-17.236c91f8067d0b79.avif">
+<meta id="assets/earth-detail/02-18.avif" data-wosy-resource="./earth-detail-02-18.bacfa6139bfb5aed.avif">
+<meta id="assets/earth-detail/02-19.avif" data-wosy-resource="./earth-detail-02-19.02fa61db12a081e8.avif">
+<meta id="assets/earth-detail/02-20.avif" data-wosy-resource="./earth-detail-02-20.866896adfd553090.avif">
+<meta id="assets/earth-detail/02-21.avif" data-wosy-resource="./earth-detail-02-21.82b6c1ed48d01e4e.avif">
+<meta id="assets/earth-detail/02-22.avif" data-wosy-resource="./earth-detail-02-22.6517e8fdf93a515b.avif">
+<meta id="assets/earth-detail/02-23.avif" data-wosy-resource="./earth-detail-02-23.b959845a899c92b4.avif">
+<meta id="assets/earth-detail/02-24.avif" data-wosy-resource="./earth-detail-02-24.a5626fe37a026960.avif">
+<meta id="assets/earth-detail/02-25.avif" data-wosy-resource="./earth-detail-02-25.c25b8d6907d169f9.avif">
+<meta id="assets/earth-detail/02-26.avif" data-wosy-resource="./earth-detail-02-26.f995f17807060490.avif">
+<meta id="assets/earth-detail/02-27.avif" data-wosy-resource="./earth-detail-02-27.c3eca9369d25ff5b.avif">
+<meta id="assets/earth-detail/02-28.avif" data-wosy-resource="./earth-detail-02-28.2e3c05c8fefabb76.avif">
+<meta id="assets/earth-detail/02-29.avif" data-wosy-resource="./earth-detail-02-29.80118db89beed8e3.avif">
+<meta id="assets/earth-detail/02-30.avif" data-wosy-resource="./earth-detail-02-30.da4ed23be2ee17d3.avif">
+<meta id="assets/earth-detail/02-31.avif" data-wosy-resource="./earth-detail-02-31.bf5ec28edf12febf.avif">
+<meta id="assets/earth-detail/03-00.avif" data-wosy-resource="./earth-detail-03-00.c0dc7d9cd21776de.avif">
+<meta id="assets/earth-detail/03-01.avif" data-wosy-resource="./earth-detail-03-01.08d1b3b5eb2c6228.avif">
+<meta id="assets/earth-detail/03-02.avif" data-wosy-resource="./earth-detail-03-02.3fbfb63d9a645cd8.avif">
+<meta id="assets/earth-detail/03-03.avif" data-wosy-resource="./earth-detail-03-03.a8b64301cb16dfbc.avif">
+<meta id="assets/earth-detail/03-04.avif" data-wosy-resource="./earth-detail-03-04.8cb448ada143ad18.avif">
+<meta id="assets/earth-detail/03-05.avif" data-wosy-resource="./earth-detail-03-05.6caf77c2e8f59048.avif">
+<meta id="assets/earth-detail/03-06.avif" data-wosy-resource="./earth-detail-03-06.0f2ce4315f02f843.avif">
+<meta id="assets/earth-detail/03-07.avif" data-wosy-resource="./earth-detail-03-07.7868d1dcb668ffda.avif">
+<meta id="assets/earth-detail/03-08.avif" data-wosy-resource="./earth-detail-03-08.8bad2f252099cb95.avif">
+<meta id="assets/earth-detail/03-09.avif" data-wosy-resource="./earth-detail-03-09.a09fa977b1a817b0.avif">
+<meta id="assets/earth-detail/03-10.avif" data-wosy-resource="./earth-detail-03-10.06f9fbafe2a418d9.avif">
+<meta id="assets/earth-detail/03-11.avif" data-wosy-resource="./earth-detail-03-11.a73e739d30ee11e6.avif">
+<meta id="assets/earth-detail/03-12.avif" data-wosy-resource="./earth-detail-03-12.7901cdc89a4d8d91.avif">
+<meta id="assets/earth-detail/03-13.avif" data-wosy-resource="./earth-detail-03-13.bb2798456fe65ade.avif">
+<meta id="assets/earth-detail/03-14.avif" data-wosy-resource="./earth-detail-03-14.d2bdcbee0525f18c.avif">
+<meta id="assets/earth-detail/03-15.avif" data-wosy-resource="./earth-detail-03-15.9b65ec9eb9582bb9.avif">
+<meta id="assets/earth-detail/03-16.avif" data-wosy-resource="./earth-detail-03-16.56cf658d07b00cbf.avif">
+<meta id="assets/earth-detail/03-17.avif" data-wosy-resource="./earth-detail-03-17.54452fef121ba6a9.avif">
+<meta id="assets/earth-detail/03-18.avif" data-wosy-resource="./earth-detail-03-18.870c3e43cd4cb7e3.avif">
+<meta id="assets/earth-detail/03-19.avif" data-wosy-resource="./earth-detail-03-19.d1930c065a4dd335.avif">
+<meta id="assets/earth-detail/03-20.avif" data-wosy-resource="./earth-detail-03-20.a06c84b5d59ca83c.avif">
+<meta id="assets/earth-detail/03-21.avif" data-wosy-resource="./earth-detail-03-21.f9a5e8f8e985439c.avif">
+<meta id="assets/earth-detail/03-22.avif" data-wosy-resource="./earth-detail-03-22.c1f8df1c9489fb49.avif">
+<meta id="assets/earth-detail/03-23.avif" data-wosy-resource="./earth-detail-03-23.939d21286d0265b7.avif">
+<meta id="assets/earth-detail/03-24.avif" data-wosy-resource="./earth-detail-03-24.b458adaafd48ccd9.avif">
+<meta id="assets/earth-detail/03-25.avif" data-wosy-resource="./earth-detail-03-25.37f3ef092f34247e.avif">
+<meta id="assets/earth-detail/03-26.avif" data-wosy-resource="./earth-detail-03-26.b639d964b7a784c7.avif">
+<meta id="assets/earth-detail/03-27.avif" data-wosy-resource="./earth-detail-03-27.1c3da4b909a1aee3.avif">
+<meta id="assets/earth-detail/03-28.avif" data-wosy-resource="./earth-detail-03-28.c9f8a977c4761a62.avif">
+<meta id="assets/earth-detail/03-29.avif" data-wosy-resource="./earth-detail-03-29.52fe29378de81493.avif">
+<meta id="assets/earth-detail/03-30.avif" data-wosy-resource="./earth-detail-03-30.3732bf6f21174dd1.avif">
+<meta id="assets/earth-detail/03-31.avif" data-wosy-resource="./earth-detail-03-31.5f59f4272cf676a3.avif">
+<meta id="assets/earth-detail/04-00.avif" data-wosy-resource="./earth-detail-04-00.9868c5c35f63ed36.avif">
+<meta id="assets/earth-detail/04-01.avif" data-wosy-resource="./earth-detail-04-01.8e71b80bdad5d0fe.avif">
+<meta id="assets/earth-detail/04-02.avif" data-wosy-resource="./earth-detail-04-02.ebc1bea3e5a1cdd9.avif">
+<meta id="assets/earth-detail/04-03.avif" data-wosy-resource="./earth-detail-04-03.0cdc718f916fa032.avif">
+<meta id="assets/earth-detail/04-04.avif" data-wosy-resource="./earth-detail-04-04.f60c2062c02c6c9e.avif">
+<meta id="assets/earth-detail/04-05.avif" data-wosy-resource="./earth-detail-04-05.3ecaab198ccdbe04.avif">
+<meta id="assets/earth-detail/04-06.avif" data-wosy-resource="./earth-detail-04-06.37b41eae4b287cac.avif">
+<meta id="assets/earth-detail/04-07.avif" data-wosy-resource="./earth-detail-04-07.14cb040078d0b50f.avif">
+<meta id="assets/earth-detail/04-08.avif" data-wosy-resource="./earth-detail-04-08.6f51e0427a47005b.avif">
+<meta id="assets/earth-detail/04-09.avif" data-wosy-resource="./earth-detail-04-09.bcdc0ec38051187e.avif">
+<meta id="assets/earth-detail/04-10.avif" data-wosy-resource="./earth-detail-04-10.2cc4ac57ba260731.avif">
+<meta id="assets/earth-detail/04-11.avif" data-wosy-resource="./earth-detail-04-11.11585fd0258bcf90.avif">
+<meta id="assets/earth-detail/04-12.avif" data-wosy-resource="./earth-detail-04-12.9dfcdbdac9a0ac46.avif">
+<meta id="assets/earth-detail/04-13.avif" data-wosy-resource="./earth-detail-04-13.e28df62da087a911.avif">
+<meta id="assets/earth-detail/04-14.avif" data-wosy-resource="./earth-detail-04-14.52cd8486db3a336a.avif">
+<meta id="assets/earth-detail/04-15.avif" data-wosy-resource="./earth-detail-04-15.40d885e24e7c0966.avif">
+<meta id="assets/earth-detail/04-16.avif" data-wosy-resource="./earth-detail-04-16.a7c192e1ce4eae68.avif">
+<meta id="assets/earth-detail/04-17.avif" data-wosy-resource="./earth-detail-04-17.4e128ac52e7e92a7.avif">
+<meta id="assets/earth-detail/04-18.avif" data-wosy-resource="./earth-detail-04-18.cb13d78654d3dd85.avif">
+<meta id="assets/earth-detail/04-19.avif" data-wosy-resource="./earth-detail-04-19.7ebba30b5998e30a.avif">
+<meta id="assets/earth-detail/04-20.avif" data-wosy-resource="./earth-detail-04-20.ef0b01cd193b1137.avif">
+<meta id="assets/earth-detail/04-21.avif" data-wosy-resource="./earth-detail-04-21.a4967375a5dd7c26.avif">
+<meta id="assets/earth-detail/04-22.avif" data-wosy-resource="./earth-detail-04-22.f2e15bc970cd6158.avif">
+<meta id="assets/earth-detail/04-23.avif" data-wosy-resource="./earth-detail-04-23.4b73b189601e6ef5.avif">
+<meta id="assets/earth-detail/04-24.avif" data-wosy-resource="./earth-detail-04-24.fa8f4d8f8ce5249d.avif">
+<meta id="assets/earth-detail/04-25.avif" data-wosy-resource="./earth-detail-04-25.698c9c740e9c727d.avif">
+<meta id="assets/earth-detail/04-26.avif" data-wosy-resource="./earth-detail-04-26.96510fab381f5e29.avif">
+<meta id="assets/earth-detail/04-27.avif" data-wosy-resource="./earth-detail-04-27.27dd99f6efc11d79.avif">
+<meta id="assets/earth-detail/04-28.avif" data-wosy-resource="./earth-detail-04-28.9b0f678f63022c17.avif">
+<meta id="assets/earth-detail/04-29.avif" data-wosy-resource="./earth-detail-04-29.97ee0426ecccfa3a.avif">
+<meta id="assets/earth-detail/04-30.avif" data-wosy-resource="./earth-detail-04-30.6ef5b55ef985b4dc.avif">
+<meta id="assets/earth-detail/04-31.avif" data-wosy-resource="./earth-detail-04-31.581585e35ce8a190.avif">
+<meta id="assets/earth-detail/05-00.avif" data-wosy-resource="./earth-detail-05-00.6d8fd6a896f77afa.avif">
+<meta id="assets/earth-detail/05-01.avif" data-wosy-resource="./earth-detail-05-01.a2a806f2fc7ef91a.avif">
+<meta id="assets/earth-detail/05-02.avif" data-wosy-resource="./earth-detail-05-02.bcd7bd26bf754334.avif">
+<meta id="assets/earth-detail/05-03.avif" data-wosy-resource="./earth-detail-05-03.753a798233c4d49d.avif">
+<meta id="assets/earth-detail/05-04.avif" data-wosy-resource="./earth-detail-05-04.951f4824ff511a4a.avif">
+<meta id="assets/earth-detail/05-05.avif" data-wosy-resource="./earth-detail-05-05.9ed55bfe78475e38.avif">
+<meta id="assets/earth-detail/05-06.avif" data-wosy-resource="./earth-detail-05-06.4dceb206b2b18822.avif">
+<meta id="assets/earth-detail/05-07.avif" data-wosy-resource="./earth-detail-05-07.8780497373d29ead.avif">
+<meta id="assets/earth-detail/05-08.avif" data-wosy-resource="./earth-detail-05-08.3689badf58dccaa1.avif">
+<meta id="assets/earth-detail/05-09.avif" data-wosy-resource="./earth-detail-05-09.965a50c7412f2fc8.avif">
+<meta id="assets/earth-detail/05-10.avif" data-wosy-resource="./earth-detail-05-10.fab82be22233086d.avif">
+<meta id="assets/earth-detail/05-11.avif" data-wosy-resource="./earth-detail-05-11.bbcc15be47e360e8.avif">
+<meta id="assets/earth-detail/05-12.avif" data-wosy-resource="./earth-detail-05-12.4d53e5a970d49c3c.avif">
+<meta id="assets/earth-detail/05-13.avif" data-wosy-resource="./earth-detail-05-13.529c9697007e5ce0.avif">
+<meta id="assets/earth-detail/05-14.avif" data-wosy-resource="./earth-detail-05-14.dc09f45fd24f77c3.avif">
+<meta id="assets/earth-detail/05-15.avif" data-wosy-resource="./earth-detail-05-15.77b5090645bf936a.avif">
+<meta id="assets/earth-detail/05-16.avif" data-wosy-resource="./earth-detail-05-16.8573872db790bda3.avif">
+<meta id="assets/earth-detail/05-17.avif" data-wosy-resource="./earth-detail-05-17.39a9b5e96a480f46.avif">
+<meta id="assets/earth-detail/05-18.avif" data-wosy-resource="./earth-detail-05-18.c5cebc3c99b643a1.avif">
+<meta id="assets/earth-detail/05-19.avif" data-wosy-resource="./earth-detail-05-19.4220d1d18e4eddf3.avif">
+<meta id="assets/earth-detail/05-20.avif" data-wosy-resource="./earth-detail-05-20.08b14a70b28ee0c2.avif">
+<meta id="assets/earth-detail/05-21.avif" data-wosy-resource="./earth-detail-05-21.20172c3b05153dbb.avif">
+<meta id="assets/earth-detail/05-22.avif" data-wosy-resource="./earth-detail-05-22.52d8d4522d51420f.avif">
+<meta id="assets/earth-detail/05-23.avif" data-wosy-resource="./earth-detail-05-23.2f636b9c5ecfb29e.avif">
+<meta id="assets/earth-detail/05-24.avif" data-wosy-resource="./earth-detail-05-24.7ab911f158bef654.avif">
+<meta id="assets/earth-detail/05-25.avif" data-wosy-resource="./earth-detail-05-25.6ab23a4b9cdec831.avif">
+<meta id="assets/earth-detail/05-26.avif" data-wosy-resource="./earth-detail-05-26.116ebf1f1590ec66.avif">
+<meta id="assets/earth-detail/05-27.avif" data-wosy-resource="./earth-detail-05-27.73d95107fe47402f.avif">
+<meta id="assets/earth-detail/05-28.avif" data-wosy-resource="./earth-detail-05-28.7cc4cef9eb99fe9e.avif">
+<meta id="assets/earth-detail/05-29.avif" data-wosy-resource="./earth-detail-05-29.43066ca1e862a800.avif">
+<meta id="assets/earth-detail/05-30.avif" data-wosy-resource="./earth-detail-05-30.06f8833657f7cc56.avif">
+<meta id="assets/earth-detail/05-31.avif" data-wosy-resource="./earth-detail-05-31.ac465e4e9829a66d.avif">
+<meta id="assets/earth-detail/06-00.avif" data-wosy-resource="./earth-detail-06-00.94f656e2133454e3.avif">
+<meta id="assets/earth-detail/06-01.avif" data-wosy-resource="./earth-detail-06-01.69e9266aeeeb731d.avif">
+<meta id="assets/earth-detail/06-02.avif" data-wosy-resource="./earth-detail-06-02.2ec8bbce548b68b0.avif">
+<meta id="assets/earth-detail/06-03.avif" data-wosy-resource="./earth-detail-06-03.85b832ac8df44a56.avif">
+<meta id="assets/earth-detail/06-04.avif" data-wosy-resource="./earth-detail-06-04.b70137809c4a0534.avif">
+<meta id="assets/earth-detail/06-05.avif" data-wosy-resource="./earth-detail-06-05.90d6be9ccac5c3b4.avif">
+<meta id="assets/earth-detail/06-06.avif" data-wosy-resource="./earth-detail-06-06.e9cfd89ff46ef97a.avif">
+<meta id="assets/earth-detail/06-07.avif" data-wosy-resource="./earth-detail-06-07.779a2a8e2e5b7de5.avif">
+<meta id="assets/earth-detail/06-08.avif" data-wosy-resource="./earth-detail-06-08.195f4a0708e90029.avif">
+<meta id="assets/earth-detail/06-09.avif" data-wosy-resource="./earth-detail-06-09.debe145df1ed665a.avif">
+<meta id="assets/earth-detail/06-10.avif" data-wosy-resource="./earth-detail-06-10.019177ae4f989d5a.avif">
+<meta id="assets/earth-detail/06-11.avif" data-wosy-resource="./earth-detail-06-11.ca3f601378b524f5.avif">
+<meta id="assets/earth-detail/06-12.avif" data-wosy-resource="./earth-detail-06-12.7b3799865fd02542.avif">
+<meta id="assets/earth-detail/06-13.avif" data-wosy-resource="./earth-detail-06-13.3e549b4ebe0cce7d.avif">
+<meta id="assets/earth-detail/06-14.avif" data-wosy-resource="./earth-detail-06-14.2480de20b898286b.avif">
+<meta id="assets/earth-detail/06-15.avif" data-wosy-resource="./earth-detail-06-15.395b6f33b455af82.avif">
+<meta id="assets/earth-detail/06-16.avif" data-wosy-resource="./earth-detail-06-16.1e604e192976e808.avif">
+<meta id="assets/earth-detail/06-17.avif" data-wosy-resource="./earth-detail-06-17.80049a76933a338e.avif">
+<meta id="assets/earth-detail/06-18.avif" data-wosy-resource="./earth-detail-06-18.67b997c369b7891a.avif">
+<meta id="assets/earth-detail/06-19.avif" data-wosy-resource="./earth-detail-06-19.2baaa9d06e2221d7.avif">
+<meta id="assets/earth-detail/06-20.avif" data-wosy-resource="./earth-detail-06-20.6ecc4ed835ae68e8.avif">
+<meta id="assets/earth-detail/06-21.avif" data-wosy-resource="./earth-detail-06-21.2d2e8da53de1e346.avif">
+<meta id="assets/earth-detail/06-22.avif" data-wosy-resource="./earth-detail-06-22.9d7d26dbe12a058e.avif">
+<meta id="assets/earth-detail/06-23.avif" data-wosy-resource="./earth-detail-06-23.9d079da3a8b08a8c.avif">
+<meta id="assets/earth-detail/06-24.avif" data-wosy-resource="./earth-detail-06-24.8a871c07e9e3d453.avif">
+<meta id="assets/earth-detail/06-25.avif" data-wosy-resource="./earth-detail-06-25.02744dde81c2b84c.avif">
+<meta id="assets/earth-detail/06-26.avif" data-wosy-resource="./earth-detail-06-26.3c162751e57069b7.avif">
+<meta id="assets/earth-detail/06-27.avif" data-wosy-resource="./earth-detail-06-27.dc3ca4d771352f52.avif">
+<meta id="assets/earth-detail/06-28.avif" data-wosy-resource="./earth-detail-06-28.09ee3a46952b918a.avif">
+<meta id="assets/earth-detail/06-29.avif" data-wosy-resource="./earth-detail-06-29.26de7909cfa09dd6.avif">
+<meta id="assets/earth-detail/06-30.avif" data-wosy-resource="./earth-detail-06-30.c6b1c51f4e7e57ed.avif">
+<meta id="assets/earth-detail/06-31.avif" data-wosy-resource="./earth-detail-06-31.36326c76c50bc788.avif">
+<meta id="assets/earth-detail/07-00.avif" data-wosy-resource="./earth-detail-07-00.61c24ec2c0617dd9.avif">
+<meta id="assets/earth-detail/07-01.avif" data-wosy-resource="./earth-detail-07-01.6d9e0bc345f4b433.avif">
+<meta id="assets/earth-detail/07-02.avif" data-wosy-resource="./earth-detail-07-02.8ff62526db0e7ca3.avif">
+<meta id="assets/earth-detail/07-03.avif" data-wosy-resource="./earth-detail-07-03.00ae03c2a5cc0265.avif">
+<meta id="assets/earth-detail/07-04.avif" data-wosy-resource="./earth-detail-07-04.51f768ace10cc283.avif">
+<meta id="assets/earth-detail/07-05.avif" data-wosy-resource="./earth-detail-07-05.827dea8d75ae78ad.avif">
+<meta id="assets/earth-detail/07-06.avif" data-wosy-resource="./earth-detail-07-06.57796940c19595fa.avif">
+<meta id="assets/earth-detail/07-07.avif" data-wosy-resource="./earth-detail-07-07.3ec580f8e0854cad.avif">
+<meta id="assets/earth-detail/07-08.avif" data-wosy-resource="./earth-detail-07-08.dc6b0c066ae96586.avif">
+<meta id="assets/earth-detail/07-09.avif" data-wosy-resource="./earth-detail-07-09.b67663c11f09bec1.avif">
+<meta id="assets/earth-detail/07-10.avif" data-wosy-resource="./earth-detail-07-10.8622a42891e5e364.avif">
+<meta id="assets/earth-detail/07-11.avif" data-wosy-resource="./earth-detail-07-11.c762b245b62244f8.avif">
+<meta id="assets/earth-detail/07-12.avif" data-wosy-resource="./earth-detail-07-12.f639493fc89edff0.avif">
+<meta id="assets/earth-detail/07-13.avif" data-wosy-resource="./earth-detail-07-13.44d1e14634c5d320.avif">
+<meta id="assets/earth-detail/07-14.avif" data-wosy-resource="./earth-detail-07-14.6e5327fef640d01b.avif">
+<meta id="assets/earth-detail/07-15.avif" data-wosy-resource="./earth-detail-07-15.47df50c5b4cc0a3e.avif">
+<meta id="assets/earth-detail/07-16.avif" data-wosy-resource="./earth-detail-07-16.7177e9d1e5b67a28.avif">
+<meta id="assets/earth-detail/07-17.avif" data-wosy-resource="./earth-detail-07-17.9f6a5899c020a5e9.avif">
+<meta id="assets/earth-detail/07-18.avif" data-wosy-resource="./earth-detail-07-18.6eb20b332fead83f.avif">
+<meta id="assets/earth-detail/07-19.avif" data-wosy-resource="./earth-detail-07-19.4665712bbdece26a.avif">
+<meta id="assets/earth-detail/07-20.avif" data-wosy-resource="./earth-detail-07-20.e0532ea265ba3db6.avif">
+<meta id="assets/earth-detail/07-21.avif" data-wosy-resource="./earth-detail-07-21.d727210c0afff535.avif">
+<meta id="assets/earth-detail/07-22.avif" data-wosy-resource="./earth-detail-07-22.9691d5c8819d0799.avif">
+<meta id="assets/earth-detail/07-23.avif" data-wosy-resource="./earth-detail-07-23.5fa9a813e809ad6e.avif">
+<meta id="assets/earth-detail/07-24.avif" data-wosy-resource="./earth-detail-07-24.03c2c50e0768c541.avif">
+<meta id="assets/earth-detail/07-25.avif" data-wosy-resource="./earth-detail-07-25.521c3ab6496c0545.avif">
+<meta id="assets/earth-detail/07-26.avif" data-wosy-resource="./earth-detail-07-26.0b9c690ec5a41e54.avif">
+<meta id="assets/earth-detail/07-27.avif" data-wosy-resource="./earth-detail-07-27.df099ad0cc40fe7a.avif">
+<meta id="assets/earth-detail/07-28.avif" data-wosy-resource="./earth-detail-07-28.7162b1f61ed26ac4.avif">
+<meta id="assets/earth-detail/07-29.avif" data-wosy-resource="./earth-detail-07-29.5621a73a85c582ef.avif">
+<meta id="assets/earth-detail/07-30.avif" data-wosy-resource="./earth-detail-07-30.29262b04e784ccb4.avif">
+<meta id="assets/earth-detail/07-31.avif" data-wosy-resource="./earth-detail-07-31.a258da5dbc0fe01d.avif">
+<meta id="assets/earth-detail/08-00.avif" data-wosy-resource="./earth-detail-08-00.ba18ff4bae0beecc.avif">
+<meta id="assets/earth-detail/08-01.avif" data-wosy-resource="./earth-detail-08-01.4da07dcaff061b3b.avif">
+<meta id="assets/earth-detail/08-02.avif" data-wosy-resource="./earth-detail-08-02.ff111e4f21306179.avif">
+<meta id="assets/earth-detail/08-03.avif" data-wosy-resource="./earth-detail-08-03.5b9c298988699702.avif">
+<meta id="assets/earth-detail/08-04.avif" data-wosy-resource="./earth-detail-08-04.eb14500bfa4bf157.avif">
+<meta id="assets/earth-detail/08-05.avif" data-wosy-resource="./earth-detail-08-05.847309180aa60540.avif">
+<meta id="assets/earth-detail/08-06.avif" data-wosy-resource="./earth-detail-08-06.764aa09523b68377.avif">
+<meta id="assets/earth-detail/08-07.avif" data-wosy-resource="./earth-detail-08-07.998e3ca78a5abe6f.avif">
+<meta id="assets/earth-detail/08-08.avif" data-wosy-resource="./earth-detail-08-08.aa0367b0fe42bfe5.avif">
+<meta id="assets/earth-detail/08-09.avif" data-wosy-resource="./earth-detail-08-09.1aaea5c9272f98af.avif">
+<meta id="assets/earth-detail/08-10.avif" data-wosy-resource="./earth-detail-08-10.ade9c787ba6f175e.avif">
+<meta id="assets/earth-detail/08-11.avif" data-wosy-resource="./earth-detail-08-11.97ff9e731e9f43d6.avif">
+<meta id="assets/earth-detail/08-12.avif" data-wosy-resource="./earth-detail-08-12.95943ac3f48a0141.avif">
+<meta id="assets/earth-detail/08-13.avif" data-wosy-resource="./earth-detail-08-13.f58d24f304e095bf.avif">
+<meta id="assets/earth-detail/08-14.avif" data-wosy-resource="./earth-detail-08-14.03715533ae775918.avif">
+<meta id="assets/earth-detail/08-15.avif" data-wosy-resource="./earth-detail-08-15.8238455926feb009.avif">
+<meta id="assets/earth-detail/08-16.avif" data-wosy-resource="./earth-detail-08-16.2ed4313a17b21f59.avif">
+<meta id="assets/earth-detail/08-17.avif" data-wosy-resource="./earth-detail-08-17.eee8e6cd650c3def.avif">
+<meta id="assets/earth-detail/08-18.avif" data-wosy-resource="./earth-detail-08-18.0bbadb6888b0aca6.avif">
+<meta id="assets/earth-detail/08-19.avif" data-wosy-resource="./earth-detail-08-19.755f42af81a3c14e.avif">
+<meta id="assets/earth-detail/08-20.avif" data-wosy-resource="./earth-detail-08-20.cef6cb8536310ec0.avif">
+<meta id="assets/earth-detail/08-21.avif" data-wosy-resource="./earth-detail-08-21.75a6e08b1eca0f11.avif">
+<meta id="assets/earth-detail/08-22.avif" data-wosy-resource="./earth-detail-08-22.38885b77c33f3ec4.avif">
+<meta id="assets/earth-detail/08-23.avif" data-wosy-resource="./earth-detail-08-23.b74fe88707ed79a9.avif">
+<meta id="assets/earth-detail/08-24.avif" data-wosy-resource="./earth-detail-08-24.af611ab3c7241276.avif">
+<meta id="assets/earth-detail/08-25.avif" data-wosy-resource="./earth-detail-08-25.d439163a0f60f79b.avif">
+<meta id="assets/earth-detail/08-26.avif" data-wosy-resource="./earth-detail-08-26.05bbd597a1a718f4.avif">
+<meta id="assets/earth-detail/08-27.avif" data-wosy-resource="./earth-detail-08-27.586b56e7ac12b49b.avif">
+<meta id="assets/earth-detail/08-28.avif" data-wosy-resource="./earth-detail-08-28.e06a9784bf77c480.avif">
+<meta id="assets/earth-detail/08-29.avif" data-wosy-resource="./earth-detail-08-29.21142e32c55ea585.avif">
+<meta id="assets/earth-detail/08-30.avif" data-wosy-resource="./earth-detail-08-30.579c9971f9758128.avif">
+<meta id="assets/earth-detail/08-31.avif" data-wosy-resource="./earth-detail-08-31.3bb2f715111daef7.avif">
+<meta id="assets/earth-detail/09-00.avif" data-wosy-resource="./earth-detail-09-00.1a23e2d05deb01fa.avif">
+<meta id="assets/earth-detail/09-01.avif" data-wosy-resource="./earth-detail-09-01.c78b62d4176ccf0c.avif">
+<meta id="assets/earth-detail/09-02.avif" data-wosy-resource="./earth-detail-09-02.7f5cb7af6cce7f25.avif">
+<meta id="assets/earth-detail/09-03.avif" data-wosy-resource="./earth-detail-09-03.5599973344bf42f8.avif">
+<meta id="assets/earth-detail/09-04.avif" data-wosy-resource="./earth-detail-09-04.ddfab85bf3da859c.avif">
+<meta id="assets/earth-detail/09-05.avif" data-wosy-resource="./earth-detail-09-05.2ef6e48b77dbe6c1.avif">
+<meta id="assets/earth-detail/09-06.avif" data-wosy-resource="./earth-detail-09-06.61011b70c0bfbffa.avif">
+<meta id="assets/earth-detail/09-07.avif" data-wosy-resource="./earth-detail-09-07.b341a0ed51ae3fd8.avif">
+<meta id="assets/earth-detail/09-08.avif" data-wosy-resource="./earth-detail-09-08.2004d083d73054b7.avif">
+<meta id="assets/earth-detail/09-09.avif" data-wosy-resource="./earth-detail-09-09.b9b19ca30c03f4e0.avif">
+<meta id="assets/earth-detail/09-10.avif" data-wosy-resource="./earth-detail-09-10.8e92b02159ce6a2d.avif">
+<meta id="assets/earth-detail/09-11.avif" data-wosy-resource="./earth-detail-09-11.32b96a68d3107500.avif">
+<meta id="assets/earth-detail/09-12.avif" data-wosy-resource="./earth-detail-09-12.325e1ea6b9217d7d.avif">
+<meta id="assets/earth-detail/09-13.avif" data-wosy-resource="./earth-detail-09-13.46154ca45afdae86.avif">
+<meta id="assets/earth-detail/09-14.avif" data-wosy-resource="./earth-detail-09-14.b03605cdf1b15738.avif">
+<meta id="assets/earth-detail/09-15.avif" data-wosy-resource="./earth-detail-09-15.41a0e1410f5c456a.avif">
+<meta id="assets/earth-detail/09-16.avif" data-wosy-resource="./earth-detail-09-16.86c9fc01a602b818.avif">
+<meta id="assets/earth-detail/09-17.avif" data-wosy-resource="./earth-detail-09-17.e0ff2c11c42953e1.avif">
+<meta id="assets/earth-detail/09-18.avif" data-wosy-resource="./earth-detail-09-18.e76bb1695d7e4fe7.avif">
+<meta id="assets/earth-detail/09-19.avif" data-wosy-resource="./earth-detail-09-19.5a18ab757675b942.avif">
+<meta id="assets/earth-detail/09-20.avif" data-wosy-resource="./earth-detail-09-20.0c8a0af2214ef490.avif">
+<meta id="assets/earth-detail/09-21.avif" data-wosy-resource="./earth-detail-09-21.c6dedd2ea977b26b.avif">
+<meta id="assets/earth-detail/09-22.avif" data-wosy-resource="./earth-detail-09-22.84096587b755f422.avif">
+<meta id="assets/earth-detail/09-23.avif" data-wosy-resource="./earth-detail-09-23.c901b28f95caba6b.avif">
+<meta id="assets/earth-detail/09-24.avif" data-wosy-resource="./earth-detail-09-24.d5658e9b2aecfa89.avif">
+<meta id="assets/earth-detail/09-25.avif" data-wosy-resource="./earth-detail-09-25.371d38e216419b6a.avif">
+<meta id="assets/earth-detail/09-26.avif" data-wosy-resource="./earth-detail-09-26.162843105bee3acf.avif">
+<meta id="assets/earth-detail/09-27.avif" data-wosy-resource="./earth-detail-09-27.ee87794503227a3d.avif">
+<meta id="assets/earth-detail/09-28.avif" data-wosy-resource="./earth-detail-09-28.18fdb2fc90ad2515.avif">
+<meta id="assets/earth-detail/09-29.avif" data-wosy-resource="./earth-detail-09-29.e10a9361cc029c80.avif">
+<meta id="assets/earth-detail/09-30.avif" data-wosy-resource="./earth-detail-09-30.644465e9523c5526.avif">
+<meta id="assets/earth-detail/09-31.avif" data-wosy-resource="./earth-detail-09-31.7a2072440690b66e.avif">
+<meta id="assets/earth-detail/10-00.avif" data-wosy-resource="./earth-detail-10-00.00a75719cd82112e.avif">
+<meta id="assets/earth-detail/10-01.avif" data-wosy-resource="./earth-detail-10-01.223a4492993d14d4.avif">
+<meta id="assets/earth-detail/10-02.avif" data-wosy-resource="./earth-detail-10-02.4261a04528711453.avif">
+<meta id="assets/earth-detail/10-03.avif" data-wosy-resource="./earth-detail-10-03.61e3769008a42294.avif">
+<meta id="assets/earth-detail/10-04.avif" data-wosy-resource="./earth-detail-10-04.084101d72cc8355b.avif">
+<meta id="assets/earth-detail/10-05.avif" data-wosy-resource="./earth-detail-10-05.01f74a575b45245b.avif">
+<meta id="assets/earth-detail/10-06.avif" data-wosy-resource="./earth-detail-10-06.25902957474f1e62.avif">
+<meta id="assets/earth-detail/10-07.avif" data-wosy-resource="./earth-detail-10-07.ea6a8d23c7156a57.avif">
+<meta id="assets/earth-detail/10-08.avif" data-wosy-resource="./earth-detail-10-08.dd8818b08b09c343.avif">
+<meta id="assets/earth-detail/10-09.avif" data-wosy-resource="./earth-detail-10-09.66e72ed39bcf95b5.avif">
+<meta id="assets/earth-detail/10-10.avif" data-wosy-resource="./earth-detail-10-10.c038509216f05b16.avif">
+<meta id="assets/earth-detail/10-11.avif" data-wosy-resource="./earth-detail-10-11.b8c88d4f956ca3ab.avif">
+<meta id="assets/earth-detail/10-12.avif" data-wosy-resource="./earth-detail-10-12.a221aaae3407a1f5.avif">
+<meta id="assets/earth-detail/10-13.avif" data-wosy-resource="./earth-detail-10-13.51fac404ef963b2e.avif">
+<meta id="assets/earth-detail/10-14.avif" data-wosy-resource="./earth-detail-10-14.dc5e36440c2de267.avif">
+<meta id="assets/earth-detail/10-15.avif" data-wosy-resource="./earth-detail-10-15.82c7161e16296e14.avif">
+<meta id="assets/earth-detail/10-16.avif" data-wosy-resource="./earth-detail-10-16.218c72f832f33476.avif">
+<meta id="assets/earth-detail/10-17.avif" data-wosy-resource="./earth-detail-10-17.55be52b63454908a.avif">
+<meta id="assets/earth-detail/10-18.avif" data-wosy-resource="./earth-detail-10-18.41d91ee4efaca2ff.avif">
+<meta id="assets/earth-detail/10-19.avif" data-wosy-resource="./earth-detail-10-19.28971c3e9ea3be30.avif">
+<meta id="assets/earth-detail/10-20.avif" data-wosy-resource="./earth-detail-10-20.b1ce89af1836599c.avif">
+<meta id="assets/earth-detail/10-21.avif" data-wosy-resource="./earth-detail-10-21.13d092fe6e6883e4.avif">
+<meta id="assets/earth-detail/10-22.avif" data-wosy-resource="./earth-detail-10-22.d10b2fdf4de95c02.avif">
+<meta id="assets/earth-detail/10-23.avif" data-wosy-resource="./earth-detail-10-23.aef12aafc64e43df.avif">
+<meta id="assets/earth-detail/10-24.avif" data-wosy-resource="./earth-detail-10-24.aba5106b0f298d81.avif">
+<meta id="assets/earth-detail/10-25.avif" data-wosy-resource="./earth-detail-10-25.1c01cc1acdd2fa8b.avif">
+<meta id="assets/earth-detail/10-26.avif" data-wosy-resource="./earth-detail-10-26.71f58533ed078d6d.avif">
+<meta id="assets/earth-detail/10-27.avif" data-wosy-resource="./earth-detail-10-27.e0d53deace78abaf.avif">
+<meta id="assets/earth-detail/10-28.avif" data-wosy-resource="./earth-detail-10-28.807ad310795c1542.avif">
+<meta id="assets/earth-detail/10-29.avif" data-wosy-resource="./earth-detail-10-29.d9662f00d2854852.avif">
+<meta id="assets/earth-detail/10-30.avif" data-wosy-resource="./earth-detail-10-30.fab6f6b1236d11bb.avif">
+<meta id="assets/earth-detail/10-31.avif" data-wosy-resource="./earth-detail-10-31.2f58ec063ab2b6cd.avif">
+<meta id="assets/earth-detail/11-00.avif" data-wosy-resource="./earth-detail-11-00.02dfe0f125ba306b.avif">
+<meta id="assets/earth-detail/11-01.avif" data-wosy-resource="./earth-detail-11-01.7bb52442cdb3fa3d.avif">
+<meta id="assets/earth-detail/11-02.avif" data-wosy-resource="./earth-detail-11-02.c763c63f1194cb13.avif">
+<meta id="assets/earth-detail/11-03.avif" data-wosy-resource="./earth-detail-11-03.1893ac5e6aed1741.avif">
+<meta id="assets/earth-detail/11-04.avif" data-wosy-resource="./earth-detail-11-04.3b5648cbbef81ce2.avif">
+<meta id="assets/earth-detail/11-05.avif" data-wosy-resource="./earth-detail-11-05.add7f10e6fb30298.avif">
+<meta id="assets/earth-detail/11-06.avif" data-wosy-resource="./earth-detail-11-06.7cb627ed4aacd2ac.avif">
+<meta id="assets/earth-detail/11-07.avif" data-wosy-resource="./earth-detail-11-07.e8f72b3b98abc633.avif">
+<meta id="assets/earth-detail/11-08.avif" data-wosy-resource="./earth-detail-11-08.8acc7af8dd8b2b63.avif">
+<meta id="assets/earth-detail/11-09.avif" data-wosy-resource="./earth-detail-11-09.8e30cdfc04e021f2.avif">
+<meta id="assets/earth-detail/11-10.avif" data-wosy-resource="./earth-detail-11-10.a7ffdbe5cb7c0d4d.avif">
+<meta id="assets/earth-detail/11-11.avif" data-wosy-resource="./earth-detail-11-11.faabbeb6bc36e231.avif">
+<meta id="assets/earth-detail/11-12.avif" data-wosy-resource="./earth-detail-11-12.26841a0fa2e3f013.avif">
+<meta id="assets/earth-detail/11-13.avif" data-wosy-resource="./earth-detail-11-13.9f21e532d9d751e3.avif">
+<meta id="assets/earth-detail/11-14.avif" data-wosy-resource="./earth-detail-11-14.f3bf8c0e8c6e3ba2.avif">
+<meta id="assets/earth-detail/11-15.avif" data-wosy-resource="./earth-detail-11-15.e6dc78723d3b2478.avif">
+<meta id="assets/earth-detail/11-16.avif" data-wosy-resource="./earth-detail-11-16.5422d0f4c342a0f9.avif">
+<meta id="assets/earth-detail/11-17.avif" data-wosy-resource="./earth-detail-11-17.b63a10cfba7e16d9.avif">
+<meta id="assets/earth-detail/11-18.avif" data-wosy-resource="./earth-detail-11-18.77a28d1c5e742e42.avif">
+<meta id="assets/earth-detail/11-19.avif" data-wosy-resource="./earth-detail-11-19.4e878a7a0f9e117d.avif">
+<meta id="assets/earth-detail/11-20.avif" data-wosy-resource="./earth-detail-11-20.15a4cb80b2589607.avif">
+<meta id="assets/earth-detail/11-21.avif" data-wosy-resource="./earth-detail-11-21.3ce5a15c0529f6d6.avif">
+<meta id="assets/earth-detail/11-22.avif" data-wosy-resource="./earth-detail-11-22.2314d7ffc0e4c7e3.avif">
+<meta id="assets/earth-detail/11-23.avif" data-wosy-resource="./earth-detail-11-23.e172aa77295ced26.avif">
+<meta id="assets/earth-detail/11-24.avif" data-wosy-resource="./earth-detail-11-24.2e1c2a4214d6b84f.avif">
+<meta id="assets/earth-detail/11-25.avif" data-wosy-resource="./earth-detail-11-25.33fb1ca24f80feba.avif">
+<meta id="assets/earth-detail/11-26.avif" data-wosy-resource="./earth-detail-11-26.9313c77e8df4072b.avif">
+<meta id="assets/earth-detail/11-27.avif" data-wosy-resource="./earth-detail-11-27.7d2207741ba6467d.avif">
+<meta id="assets/earth-detail/11-28.avif" data-wosy-resource="./earth-detail-11-28.d8eb6505969ba126.avif">
+<meta id="assets/earth-detail/11-29.avif" data-wosy-resource="./earth-detail-11-29.8d75e72eebbd6cb2.avif">
+<meta id="assets/earth-detail/11-30.avif" data-wosy-resource="./earth-detail-11-30.f91f5d79b54fb234.avif">
+<meta id="assets/earth-detail/11-31.avif" data-wosy-resource="./earth-detail-11-31.5cc6e15b2e73f894.avif">
+<meta id="assets/earth-detail/12-00.avif" data-wosy-resource="./earth-detail-12-00.e49904a5c834e510.avif">
+<meta id="assets/earth-detail/12-01.avif" data-wosy-resource="./earth-detail-12-01.6f9b83c1d2d6a331.avif">
+<meta id="assets/earth-detail/12-02.avif" data-wosy-resource="./earth-detail-12-02.23a9c8d894f7b241.avif">
+<meta id="assets/earth-detail/12-03.avif" data-wosy-resource="./earth-detail-12-03.d6837703880c6955.avif">
+<meta id="assets/earth-detail/12-04.avif" data-wosy-resource="./earth-detail-12-04.98348aac6e52e778.avif">
+<meta id="assets/earth-detail/12-05.avif" data-wosy-resource="./earth-detail-12-05.d0eee1e1cb3a232f.avif">
+<meta id="assets/earth-detail/12-06.avif" data-wosy-resource="./earth-detail-12-06.886f91dedce2f8bd.avif">
+<meta id="assets/earth-detail/12-07.avif" data-wosy-resource="./earth-detail-12-07.b93060ca1be30bf0.avif">
+<meta id="assets/earth-detail/12-08.avif" data-wosy-resource="./earth-detail-12-08.7139b77ea1b85df1.avif">
+<meta id="assets/earth-detail/12-09.avif" data-wosy-resource="./earth-detail-12-09.ad81d8413c2f76ca.avif">
+<meta id="assets/earth-detail/12-10.avif" data-wosy-resource="./earth-detail-12-10.b948adac3dc66b69.avif">
+<meta id="assets/earth-detail/12-11.avif" data-wosy-resource="./earth-detail-12-11.3c2a8e48156d262a.avif">
+<meta id="assets/earth-detail/12-12.avif" data-wosy-resource="./earth-detail-12-12.e2ec8bc6f061b259.avif">
+<meta id="assets/earth-detail/12-13.avif" data-wosy-resource="./earth-detail-12-13.1c0ac70631d2abd9.avif">
+<meta id="assets/earth-detail/12-14.avif" data-wosy-resource="./earth-detail-12-14.ef9b3440191c031b.avif">
+<meta id="assets/earth-detail/12-15.avif" data-wosy-resource="./earth-detail-12-15.63f02e183b9663cf.avif">
+<meta id="assets/earth-detail/12-16.avif" data-wosy-resource="./earth-detail-12-16.e21eee9a1d7ce294.avif">
+<meta id="assets/earth-detail/12-17.avif" data-wosy-resource="./earth-detail-12-17.c479c5d30dbe0456.avif">
+<meta id="assets/earth-detail/12-18.avif" data-wosy-resource="./earth-detail-12-18.03b543e76d78f85e.avif">
+<meta id="assets/earth-detail/12-19.avif" data-wosy-resource="./earth-detail-12-19.784694c578ea9d23.avif">
+<meta id="assets/earth-detail/12-20.avif" data-wosy-resource="./earth-detail-12-20.07414fc5e1639b89.avif">
+<meta id="assets/earth-detail/12-21.avif" data-wosy-resource="./earth-detail-12-21.26ec176cf0c21179.avif">
+<meta id="assets/earth-detail/12-22.avif" data-wosy-resource="./earth-detail-12-22.1f68142a59614bed.avif">
+<meta id="assets/earth-detail/12-23.avif" data-wosy-resource="./earth-detail-12-23.b286a844bae6a4bf.avif">
+<meta id="assets/earth-detail/12-24.avif" data-wosy-resource="./earth-detail-12-24.a11c4b27bf70ce86.avif">
+<meta id="assets/earth-detail/12-25.avif" data-wosy-resource="./earth-detail-12-25.74822c83634ee689.avif">
+<meta id="assets/earth-detail/12-26.avif" data-wosy-resource="./earth-detail-12-26.8ef05d89be48b24e.avif">
+<meta id="assets/earth-detail/12-27.avif" data-wosy-resource="./earth-detail-12-27.e9413ccf7e9f4473.avif">
+<meta id="assets/earth-detail/12-28.avif" data-wosy-resource="./earth-detail-12-28.6d75904db677a816.avif">
+<meta id="assets/earth-detail/12-29.avif" data-wosy-resource="./earth-detail-12-29.444c057b0f2b8de9.avif">
+<meta id="assets/earth-detail/12-30.avif" data-wosy-resource="./earth-detail-12-30.8093f76b8164796b.avif">
+<meta id="assets/earth-detail/12-31.avif" data-wosy-resource="./earth-detail-12-31.9c3a9dba7bf2e92e.avif">
+<meta id="assets/earth-detail/13-00.avif" data-wosy-resource="./earth-detail-13-00.6a9d88221f9f53a3.avif">
+<meta id="assets/earth-detail/13-01.avif" data-wosy-resource="./earth-detail-13-01.460967a29341aa5a.avif">
+<meta id="assets/earth-detail/13-02.avif" data-wosy-resource="./earth-detail-13-02.1e0173029310008b.avif">
+<meta id="assets/earth-detail/13-03.avif" data-wosy-resource="./earth-detail-13-03.da01fb4122c2612f.avif">
+<meta id="assets/earth-detail/13-04.avif" data-wosy-resource="./earth-detail-13-04.131b69462e41842b.avif">
+<meta id="assets/earth-detail/13-05.avif" data-wosy-resource="./earth-detail-13-05.fb633192b8cdcf44.avif">
+<meta id="assets/earth-detail/13-06.avif" data-wosy-resource="./earth-detail-13-06.5e4b840a89a2b7ac.avif">
+<meta id="assets/earth-detail/13-07.avif" data-wosy-resource="./earth-detail-13-07.854796430e73f9a6.avif">
+<meta id="assets/earth-detail/13-08.avif" data-wosy-resource="./earth-detail-13-08.fbbb608b963948eb.avif">
+<meta id="assets/earth-detail/13-09.avif" data-wosy-resource="./earth-detail-13-09.4f3a245c0d976b47.avif">
+<meta id="assets/earth-detail/13-10.avif" data-wosy-resource="./earth-detail-13-10.8cf39347b66e7f2a.avif">
+<meta id="assets/earth-detail/13-11.avif" data-wosy-resource="./earth-detail-13-11.605e75f95a18ed94.avif">
+<meta id="assets/earth-detail/13-12.avif" data-wosy-resource="./earth-detail-13-12.5702c7861aaaec3e.avif">
+<meta id="assets/earth-detail/13-13.avif" data-wosy-resource="./earth-detail-13-13.6a9fb7a7ea3ebfc1.avif">
+<meta id="assets/earth-detail/13-14.avif" data-wosy-resource="./earth-detail-13-14.e32191d58cf1720c.avif">
+<meta id="assets/earth-detail/13-15.avif" data-wosy-resource="./earth-detail-13-15.d5816c793346364f.avif">
+<meta id="assets/earth-detail/13-16.avif" data-wosy-resource="./earth-detail-13-16.9e0e90afb2a8ed17.avif">
+<meta id="assets/earth-detail/13-17.avif" data-wosy-resource="./earth-detail-13-17.1f7435391d06b26e.avif">
+<meta id="assets/earth-detail/13-18.avif" data-wosy-resource="./earth-detail-13-18.6e67d33b66d9d45f.avif">
+<meta id="assets/earth-detail/13-19.avif" data-wosy-resource="./earth-detail-13-19.fa95c15cfd3c2614.avif">
+<meta id="assets/earth-detail/13-20.avif" data-wosy-resource="./earth-detail-13-20.78601cd9000682aa.avif">
+<meta id="assets/earth-detail/13-21.avif" data-wosy-resource="./earth-detail-13-21.7a2883a928bafd17.avif">
+<meta id="assets/earth-detail/13-22.avif" data-wosy-resource="./earth-detail-13-22.2e8bdbc4058f8be0.avif">
+<meta id="assets/earth-detail/13-23.avif" data-wosy-resource="./earth-detail-13-23.d446d0a5815f8076.avif">
+<meta id="assets/earth-detail/13-24.avif" data-wosy-resource="./earth-detail-13-24.8d08a63612dca34f.avif">
+<meta id="assets/earth-detail/13-25.avif" data-wosy-resource="./earth-detail-13-25.6a7c4ecc5af43026.avif">
+<meta id="assets/earth-detail/13-26.avif" data-wosy-resource="./earth-detail-13-26.73de8c1a7d2f9f39.avif">
+<meta id="assets/earth-detail/13-27.avif" data-wosy-resource="./earth-detail-13-27.addd80cfa0e47816.avif">
+<meta id="assets/earth-detail/13-28.avif" data-wosy-resource="./earth-detail-13-28.e867a7747c79e069.avif">
+<meta id="assets/earth-detail/13-29.avif" data-wosy-resource="./earth-detail-13-29.c5a6b85db412d9a2.avif">
+<meta id="assets/earth-detail/13-30.avif" data-wosy-resource="./earth-detail-13-30.4fc3f1eb32b5fa0c.avif">
+<meta id="assets/earth-detail/13-31.avif" data-wosy-resource="./earth-detail-13-31.26aede859064ae96.avif">
+<meta id="assets/earth-detail/14-00.avif" data-wosy-resource="./earth-detail-14-00.f6447e1313ed75d4.avif">
+<meta id="assets/earth-detail/14-01.avif" data-wosy-resource="./earth-detail-14-01.daffae9405e0a7d5.avif">
+<meta id="assets/earth-detail/14-02.avif" data-wosy-resource="./earth-detail-14-02.d055d73efaedc840.avif">
+<meta id="assets/earth-detail/14-03.avif" data-wosy-resource="./earth-detail-14-03.d0d0546fefdf2d7b.avif">
+<meta id="assets/earth-detail/14-04.avif" data-wosy-resource="./earth-detail-14-04.b75a73c74e137820.avif">
+<meta id="assets/earth-detail/14-05.avif" data-wosy-resource="./earth-detail-14-05.d3fb5a089726bce1.avif">
+<meta id="assets/earth-detail/14-06.avif" data-wosy-resource="./earth-detail-14-06.173df45815b95951.avif">
+<meta id="assets/earth-detail/14-07.avif" data-wosy-resource="./earth-detail-14-07.67f91d6bdaf2bc8c.avif">
+<meta id="assets/earth-detail/14-08.avif" data-wosy-resource="./earth-detail-14-08.b8f30c9f8624ec69.avif">
+<meta id="assets/earth-detail/14-09.avif" data-wosy-resource="./earth-detail-14-09.4588674b1b596e00.avif">
+<meta id="assets/earth-detail/14-10.avif" data-wosy-resource="./earth-detail-14-10.b045e924487f27fd.avif">
+<meta id="assets/earth-detail/14-11.avif" data-wosy-resource="./earth-detail-14-11.261cbf72434c0484.avif">
+<meta id="assets/earth-detail/14-12.avif" data-wosy-resource="./earth-detail-14-12.51b429a309865518.avif">
+<meta id="assets/earth-detail/14-13.avif" data-wosy-resource="./earth-detail-14-13.c9efd15ac0878e24.avif">
+<meta id="assets/earth-detail/14-14.avif" data-wosy-resource="./earth-detail-14-14.3af77666b6e6bac5.avif">
+<meta id="assets/earth-detail/14-15.avif" data-wosy-resource="./earth-detail-14-15.690d00196f40cf40.avif">
+<meta id="assets/earth-detail/14-16.avif" data-wosy-resource="./earth-detail-14-16.53faf9ac14465f04.avif">
+<meta id="assets/earth-detail/14-17.avif" data-wosy-resource="./earth-detail-14-17.29411b6cfca8327b.avif">
+<meta id="assets/earth-detail/14-18.avif" data-wosy-resource="./earth-detail-14-18.c9e8c3e71285b969.avif">
+<meta id="assets/earth-detail/14-19.avif" data-wosy-resource="./earth-detail-14-19.c426c49964e1390e.avif">
+<meta id="assets/earth-detail/14-20.avif" data-wosy-resource="./earth-detail-14-20.7d74a2668013cb0e.avif">
+<meta id="assets/earth-detail/14-21.avif" data-wosy-resource="./earth-detail-14-21.2c5e0ec5de784a0d.avif">
+<meta id="assets/earth-detail/14-22.avif" data-wosy-resource="./earth-detail-14-22.3bf07790770247fe.avif">
+<meta id="assets/earth-detail/14-23.avif" data-wosy-resource="./earth-detail-14-23.4925b1a937fb57dc.avif">
+<meta id="assets/earth-detail/14-24.avif" data-wosy-resource="./earth-detail-14-24.5097d194edce3f23.avif">
+<meta id="assets/earth-detail/14-25.avif" data-wosy-resource="./earth-detail-14-25.e0a0e41164bab944.avif">
+<meta id="assets/earth-detail/14-26.avif" data-wosy-resource="./earth-detail-14-26.0b9aa782b81accc5.avif">
+<meta id="assets/earth-detail/14-27.avif" data-wosy-resource="./earth-detail-14-27.0f4c2e68151469ef.avif">
+<meta id="assets/earth-detail/14-28.avif" data-wosy-resource="./earth-detail-14-28.854b79c0c95cbd74.avif">
+<meta id="assets/earth-detail/14-29.avif" data-wosy-resource="./earth-detail-14-29.5f7165ff353fb169.avif">
+<meta id="assets/earth-detail/14-30.avif" data-wosy-resource="./earth-detail-14-30.d2013996214cd9bd.avif">
+<meta id="assets/earth-detail/14-31.avif" data-wosy-resource="./earth-detail-14-31.a8827576995991c7.avif">
+<meta id="assets/earth-detail/15-00.avif" data-wosy-resource="./earth-detail-15-00.13855d40f1363373.avif">
+<meta id="assets/earth-detail/15-01.avif" data-wosy-resource="./earth-detail-15-01.e20bb86eaa07a42c.avif">
+<meta id="assets/earth-detail/15-02.avif" data-wosy-resource="./earth-detail-15-02.feb9ffb64a9e3079.avif">
+<meta id="assets/earth-detail/15-03.avif" data-wosy-resource="./earth-detail-15-03.265bff3bdafc8008.avif">
+<meta id="assets/earth-detail/15-04.avif" data-wosy-resource="./earth-detail-15-04.e472524dbed1a6e9.avif">
+<meta id="assets/earth-detail/15-05.avif" data-wosy-resource="./earth-detail-15-05.6a869bda68a929f8.avif">
+<meta id="assets/earth-detail/15-06.avif" data-wosy-resource="./earth-detail-15-06.7cf3736484a0d2b0.avif">
+<meta id="assets/earth-detail/15-07.avif" data-wosy-resource="./earth-detail-15-07.da99274a32948fa7.avif">
+<meta id="assets/earth-detail/15-08.avif" data-wosy-resource="./earth-detail-15-08.aeb64bc0ef585241.avif">
+<meta id="assets/earth-detail/15-09.avif" data-wosy-resource="./earth-detail-15-09.77f54a6e3dd25b87.avif">
+<meta id="assets/earth-detail/15-10.avif" data-wosy-resource="./earth-detail-15-10.1d515b9535c5ad9d.avif">
+<meta id="assets/earth-detail/15-11.avif" data-wosy-resource="./earth-detail-15-11.cdba89335e964019.avif">
+<meta id="assets/earth-detail/15-12.avif" data-wosy-resource="./earth-detail-15-12.3d0132683ae450ad.avif">
+<meta id="assets/earth-detail/15-13.avif" data-wosy-resource="./earth-detail-15-13.c38535f54faa9d20.avif">
+<meta id="assets/earth-detail/15-14.avif" data-wosy-resource="./earth-detail-15-14.ee18704ee0339034.avif">
+<meta id="assets/earth-detail/15-15.avif" data-wosy-resource="./earth-detail-15-15.5ba2eb372ceeb83f.avif">
+<meta id="assets/earth-detail/15-16.avif" data-wosy-resource="./earth-detail-15-16.1979de9a2eff9041.avif">
+<meta id="assets/earth-detail/15-17.avif" data-wosy-resource="./earth-detail-15-17.c06d0f6bbc438fd4.avif">
+<meta id="assets/earth-detail/15-18.avif" data-wosy-resource="./earth-detail-15-18.1bafc75170da61cf.avif">
+<meta id="assets/earth-detail/15-19.avif" data-wosy-resource="./earth-detail-15-19.39963aec940eb253.avif">
+<meta id="assets/earth-detail/15-20.avif" data-wosy-resource="./earth-detail-15-20.c8a26c9c2be99941.avif">
+<meta id="assets/earth-detail/15-21.avif" data-wosy-resource="./earth-detail-15-21.905045feec03a080.avif">
+<meta id="assets/earth-detail/15-22.avif" data-wosy-resource="./earth-detail-15-22.1e243bd5fb1c07b5.avif">
+<meta id="assets/earth-detail/15-23.avif" data-wosy-resource="./earth-detail-15-23.571604609b70e1a6.avif">
+<meta id="assets/earth-detail/15-24.avif" data-wosy-resource="./earth-detail-15-24.6fb525df138ffa77.avif">
+<meta id="assets/earth-detail/15-25.avif" data-wosy-resource="./earth-detail-15-25.5b7711053ff29c7e.avif">
+<meta id="assets/earth-detail/15-26.avif" data-wosy-resource="./earth-detail-15-26.e343bfc55cc71179.avif">
+<meta id="assets/earth-detail/15-27.avif" data-wosy-resource="./earth-detail-15-27.b979b775401d6492.avif">
+<meta id="assets/earth-detail/15-28.avif" data-wosy-resource="./earth-detail-15-28.f17b7a48895c6f1c.avif">
+<meta id="assets/earth-detail/15-29.avif" data-wosy-resource="./earth-detail-15-29.b9b5bc4856194ad6.avif">
+<meta id="assets/earth-detail/15-30.avif" data-wosy-resource="./earth-detail-15-30.d8e86dc7b112bfec.avif">
+<meta id="assets/earth-detail/15-31.avif" data-wosy-resource="./earth-detail-15-31.758f746ce26c75ca.avif">
+<meta id="web/shaders/orbital-station-vertex" data-wosy-resource="./orbital-station-vertex.06add17a0e22c5b8.glsl">
+<meta id="web/shaders/orbital-stock-vertex" data-wosy-resource="./orbital-stock-vertex.7fdbfe04932dbaee.glsl">
+<meta id="web/shaders/orbital-stock-fragment" data-wosy-resource="./orbital-stock-fragment.c21abbf8886df9f6.glsl">
+<meta id="web/apollo/vertices.mesh" data-wosy-resource="./apollo-original-vertices.c2b54fd6e400ac56.mesh">
+<meta id="web/apollo/elements.mesh" data-wosy-resource="./apollo-original-elements.a398c74b704425fa.mesh">
+<meta id="web/apollo/plan.json" data-wosy-resource="./apollo-original-plan.c4f4d9043360e7da.json">
+<meta id="web/apollo/plume.mesh" data-wosy-resource="./apollo-original-plume.d64aa59fede6a8c4.mesh">
+<meta id="web/apollo/texture-0.jpg" data-wosy-resource="./apollo-original-texture-0.9bc0a67e05cd55fd.jpg">
+<meta id="web/apollo/texture-1.jpg" data-wosy-resource="./apollo-original-texture-1.0943624996aefda9.jpg">
+<meta id="web/apollo/texture-2.jpg" data-wosy-resource="./apollo-original-texture-2.f9339d6d144552aa.jpg">
+<meta id="web/apollo/texture-3.jpg" data-wosy-resource="./apollo-original-texture-3.b49a4c77c70a70e9.jpg">
+<meta id="web/apollo/texture-4.jpg" data-wosy-resource="./apollo-original-texture-4.505552a792b9004b.jpg">
+<meta id="web/apollo/texture-5.jpg" data-wosy-resource="./apollo-original-texture-5.a2792a7060e42ef1.jpg">
+<meta id="web/apollo/texture-6.jpg" data-wosy-resource="./apollo-original-texture-6.6102179e3cc7c5db.jpg">
+<meta id="web/apollo/texture-7.jpg" data-wosy-resource="./apollo-original-texture-7.a63703f244dc1844.jpg">
+<meta id="wasm/apollo-pose.wasm" data-wosy-resource="./apollo-original-pose.576a70d7390254fd.wasm">
+<meta id="web/shaders/apollo-original-vertex" data-wosy-resource="./apollo-original-vertex.c8183e3c14ec3657.glsl">
+<meta id="web/shaders/apollo-original-fragment" data-wosy-resource="./apollo-original-fragment.83a02d56fc2855f5.glsl">
+<meta id="assets/surfaces.jpg" data-wosy-resource="./surfaces.d5d73a93822733a7.jpg">
+<meta id="assets/apollo-material.webp" data-wosy-resource="./apollo-material.dc4fbd6c72e0f0f3.webp">
+<meta id="assets/thermal-panel.jpg" data-wosy-resource="./thermal-panel.76848c762e6d96ac.jpg">
+<meta id="assets/pressure-skin.jpg" data-wosy-resource="./pressure-skin.f4fc5fd5bf75ed8e.jpg">
+<meta id="assets/cargo-fascia.jpg" data-wosy-resource="./cargo-fascia.3a6057ae54d51fd3.jpg">
+<meta id="assets/hull-coat-wear.webp" data-wosy-resource="./hull-coat-wear.e794b130191905a7.webp">
+<meta id="web/shaders/orbital-reentry-vertex" data-wosy-resource="./orbital-reentry-vertex.d93b8bde0cd98947.glsl">
+<meta id="web/shaders/orbital-reentry-fragment" data-wosy-resource="./orbital-reentry-fragment.e4a6b54d64330868.glsl">
 <main id="wosy-application">
 <section id="opening-status" aria-label="Wosy"><div class="wosy-loading-board">
 <p id="wosy-entry-kicker" class="visor-ax-only"></p><h1 id="wosy-entry-title">Wosy</h1>
 <p id="wosy-entry-description">A language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Preparing the station view…</p><p id="error" role="alert"></p>
-<a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a></div></section>
+<a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a>
+<details id="opening-diagnostics"><summary>Technical details</summary>
+<p>Build: <code>main.ac6c25b9d36c091a.wasm</code></p>
+<p>Stopped at: <span id="opening-diag-stage">Loading the build</span></p>
+<p>Native API probe: <code id="opening-diag-api">not reached</code></p>
+<ul><li>requestPaint: <span id="opening-diag-paint">not checked</span></li>
+<li>getElementImageDefaultSize: <span id="opening-diag-measure">not checked</span></li>
+<li>captureElementImage: <span id="opening-diag-capture">not checked</span></li>
+<li>texElementSubImage2D: <span id="opening-diag-sub-upload">not checked</span></li>
+<li>texElementImage2D: <span id="opening-diag-legacy-upload">not checked</span></li></ul>
+<p>Shown only on this device; nothing is sent.</p></details></div></section>
 <canvas id="view" width="384" height="720" aria-label="Kestrel Station view" tabindex="0"></canvas>
 <section id="intro">
 <button id="start" type="button" disabled>Begin spacewalk</button>
@@ -192,6 +751,7 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
 <dialog id="pause" aria-labelledby="pause-heading"><h2 id="pause-heading">Mission paused</h2><button id="resume" type="button" autofocus>Resume mission</button><button id="pause-options" type="button">Suit options</button><button id="pause-controls" type="button">Flight controls</button><button id="pause-restart" type="button">Restart mission</button><button id="pause-back" type="button" hidden>Back to pause</button><button id="camera" type="button" hidden aria-label="Switch to third-person camera">Camera</button><button id="quality-toggle" type="button" hidden>Render detail</button><div id="pause-settings"><button id="pause-suit-audio" type="button"></button></div><p class="flight-guide" id="flight-guide-0" hidden></p><p class="flight-guide" id="flight-guide-1" hidden></p><p class="flight-guide" id="flight-guide-2" hidden></p><p class="flight-guide" id="flight-guide-3" hidden></p><p class="flight-guide" id="flight-guide-4" hidden></p><p class="pinned-wosy-source"><a id="pause-source" href="https://github.com/wosyai/demos/tree/recovery/orbital-slack-940e2c4/orbital" target="_blank" rel="noopener">Read Wosy source</a></p></dialog>
 <button id="coast" class="coast" type="button" aria-pressed="false" hidden></button>
 <output id="visor-zoom" role="status" aria-live="polite" hidden></output>
+<button id="reset" hidden aria-label="Reset exercise">Reset</button>
 <section class="task visor-instructions" id="visor-instructions" hidden><small id="exercise">EVA / 1 OF 3</small><strong id="objective" aria-live="polite">Approach the airlock rail</strong><p id="help">Tap forward thrust. Tap opposite thrust to slow down.</p><p id="compact-help" hidden></p><p id="equipment-prompt" hidden></p></section>
 <footer id="controls"><b id="flight-keys">← / → <span>strafe</span> · W / S <span>forward / back</span> · ↑ / ↓ <span>rise / fall</span> · MOUSE / A / D <span>look</span> · SHIFT <span>fine</span> · SPACE <span>use nearby</span> · ESC <span>pause</span><span id="desktop-mouse-hint" hidden> · Click view to lock cursor · Esc pauses</span></b><b id="entry-keys" hidden>MOUSE <span>look</span> · CAMERA <span>switch view</span> · RESET <span>replay</span></b></footer>
 <div id="flight-instrument" class="flight-instrument" aria-hidden="true" hidden><span id="jet"></span><b id="flight-speed"></b><span id="drift-vector"></span></div>
@@ -219,4 +779,4 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
  <span>O₂ <output id="flight-oxygen">0</output> s</span>
 </aside><aside id="timing-panel" class="orbital-timing" hidden><output id="timing-readout"></output><button id="timing-start" type="button"></button><button id="timing-save" type="button" disabled></button></aside>
 </main>
-<script type="module" src="./browser.13ed539a30d10c1b.mjs" data-wasm="./main.e296ebfcfc8de134.wasm"></script>
+<script type="module" src="./browser.13ed539a30d10c1b.mjs" data-wasm="./main.ac6c25b9d36c091a.wasm"></script>
