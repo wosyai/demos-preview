@@ -104,7 +104,7 @@
     },
     "index.html": {
       "bytes": 15877,
-      "sha256": "972f4c6b56acf4a5e9ae957e01a06587876b62b159be9036c791f60eb0797d2d",
+      "sha256": "a4ea51670dc07db0684cb463d986c2d6b7b2f8823f372999de8ed182866fafba",
       "url": "index.html"
     },
     "kenney-apple-color.75baf74d9483a0fc.png": {
@@ -132,10 +132,10 @@
       "sha256": "a77b9fcd1a6549206d01f58d7b32d339133463bdd6f18fd9f0081e4a621223d0",
       "url": "kenney-apple.a77b9fcd1a654920.mesh"
     },
-    "main.f1f2b285e4338f63.wasm": {
-      "bytes": 404348,
-      "sha256": "f1f2b285e4338f631f91bdcc7c6f5a7626e25fd168d4a17a53fedaa4aaf17f20",
-      "url": "main.f1f2b285e4338f63.wasm"
+    "main.0a9c1afcc5228249.wasm": {
+      "bytes": 407680,
+      "sha256": "0a9c1afcc5228249d44e042449eeb959911fa8c8f8eca61c0c3befced1986ecb",
+      "url": "main.0a9c1afcc5228249.wasm"
     },
     "mission-copy.wasm": {
       "bytes": 27746,
@@ -262,10 +262,20 @@
       "sha256": "749400f8408ad542d41a591895ed8406dd37c5867c731ee17b0fbf0ef31505a5",
       "url": "sky-vertex.glsl"
     },
+    "station-fragment-shadow-packed-v1.glsl": {
+      "bytes": 4987,
+      "sha256": "a461cc16ea249b3d855c569187f9ec9600f19927f851f49aecddd20c7992fe4e",
+      "url": "station-fragment-shadow-packed-v1.glsl"
+    },
     "station-fragment.glsl": {
       "bytes": 4894,
       "sha256": "f12e53e7bcebf53a125320cd2f9e0444d3e5b323d6d8b47f7aa40a38c22dc398",
       "url": "station-fragment.glsl"
+    },
+    "station-shadow-fragment-packed-v1.glsl": {
+      "bytes": 238,
+      "sha256": "ba217a52e9dac3f85961997fefc93d8aee0de89a7c50abfdea83e2e10e002d07",
+      "url": "station-shadow-fragment-packed-v1.glsl"
     },
     "station-shadow-fragment.glsl": {
       "bytes": 55,
@@ -303,10 +313,10 @@
       "url": "zoom-status.css"
     }
   },
-  "inventory_sha256": "408749cbb05dc531d240b9155fcca52d32053d6c5bdd79ee7093631cb418a61d",
+  "inventory_sha256": "555066caed0656d9a8738979df632355f1e7e6b60053f6992ed680839824fa73",
   "layout": "one-bridge",
   "opening_shell_sha256": "a6c07d55f7efdeafab0dc92f34f876886b9b7daf04a397a46e58de760691c92c",
-  "source_wosy": "39a73dce28b2298b26ec2139fecacfbd76b065cf",
+  "source_wosy": "8e2a868462c3ca99978c007ada6b376a83bd0be6",
   "validation": {
     "flight": "exact-package native simulation and rendering commands",
     "interactive_browser": "not performed",
