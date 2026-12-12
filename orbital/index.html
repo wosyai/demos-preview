@@ -94,11 +94,11 @@ html:not([data-wosy-opening]) #opening-status{display:none}
 #opening-status #wosy-entry-kicker{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #opening-status a{pointer-events:auto}
 #wosy-application{height:100dvh}
-</style><meta id="assets/art/kenney-apple.frag" data-wosy-resource="./kenney-apple-fragment.7eb4933771454efc.glsl">
+</style><meta id="assets/art/kenney-apple.frag" data-wosy-resource="./kenney-apple-fragment.c62118e01d1aa154.glsl">
 <meta id="assets/art/kenney-apple.glb" data-wosy-resource="./kenney-apple.80617eb699d267f4.glb">
 <meta id="assets/art/kenney-apple.mesh" data-wosy-resource="./kenney-apple.a77b9fcd1a654920.mesh">
-<meta id="assets/art/kenney-apple.png" data-wosy-resource="./kenney-apple-color.75baf74d9483a0fc.png">
-<meta id="assets/art/kenney-apple.vert" data-wosy-resource="./kenney-apple-vertex.6d90e1b7360e0a6e.glsl">
+<meta id="assets/art/kenney-apple.png" data-wosy-resource="./kenney-apple-color.b927635e67400aea.png">
+<meta id="assets/art/kenney-apple.vert" data-wosy-resource="./kenney-apple-vertex.6077417e2d65d682.glsl">
 <meta id="assets/relay-debris.mesh" data-wosy-resource="./relay-debris.d177323c7df79a78.mesh">
 <meta id="assets/woby-original-chalk.webp" data-wosy-resource="./woby-original-chalk.2a646aaa9eb14e75.webp">
 <meta id="assets/wosy-original-annotation.woff2" data-wosy-resource="./wosy-original-annotation.dc603c8b97ea803c.woff2">
@@ -691,7 +691,7 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
 <meta id="assets/earth-detail/15-31.avif" data-wosy-resource="./earth-detail-15-31.758f746ce26c75ca.avif">
 <meta id="web/shaders/orbital-station-vertex" data-wosy-resource="./orbital-station-vertex.06add17a0e22c5b8.glsl">
 <meta id="web/shaders/orbital-stock-vertex" data-wosy-resource="./orbital-stock-vertex.7fdbfe04932dbaee.glsl">
-<meta id="web/shaders/orbital-stock-fragment" data-wosy-resource="./orbital-stock-fragment.c21abbf8886df9f6.glsl">
+<meta id="web/shaders/orbital-stock-fragment" data-wosy-resource="./orbital-stock-fragment.b2f471399070c431.glsl">
 <meta id="web/apollo/vertices.mesh" data-wosy-resource="./apollo-original-vertices.c2b54fd6e400ac56.mesh">
 <meta id="web/apollo/elements.mesh" data-wosy-resource="./apollo-original-elements.a398c74b704425fa.mesh">
 <meta id="web/apollo/plan.json" data-wosy-resource="./apollo-original-plan.c4f4d9043360e7da.json">
@@ -706,22 +706,26 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
 <meta id="web/apollo/texture-7.jpg" data-wosy-resource="./apollo-original-texture-7.a63703f244dc1844.jpg">
 <meta id="wasm/apollo-pose.wasm" data-wosy-resource="./apollo-original-pose.576a70d7390254fd.wasm">
 <meta id="web/shaders/apollo-original-vertex" data-wosy-resource="./apollo-original-vertex.c8183e3c14ec3657.glsl">
-<meta id="web/shaders/apollo-original-fragment" data-wosy-resource="./apollo-original-fragment.83a02d56fc2855f5.glsl">
+<meta id="web/shaders/apollo-original-fragment" data-wosy-resource="./apollo-original-fragment.b9984f7e40b70e3f.glsl">
 <meta id="assets/surfaces.jpg" data-wosy-resource="./surfaces.d5d73a93822733a7.jpg">
 <meta id="assets/apollo-material.webp" data-wosy-resource="./apollo-material.dc4fbd6c72e0f0f3.webp">
 <meta id="assets/thermal-panel.jpg" data-wosy-resource="./thermal-panel.76848c762e6d96ac.jpg">
 <meta id="assets/pressure-skin.jpg" data-wosy-resource="./pressure-skin.f4fc5fd5bf75ed8e.jpg">
 <meta id="assets/cargo-fascia.jpg" data-wosy-resource="./cargo-fascia.3a6057ae54d51fd3.jpg">
-<meta id="assets/hull-coat-wear.webp" data-wosy-resource="./hull-coat-wear.e794b130191905a7.webp">
+<meta id="assets/hull-service.webp" data-wosy-resource="./hull-service.29d8fa6d45b503f1.webp">
 <meta id="web/shaders/orbital-reentry-vertex" data-wosy-resource="./orbital-reentry-vertex.d93b8bde0cd98947.glsl">
 <meta id="web/shaders/orbital-reentry-fragment" data-wosy-resource="./orbital-reentry-fragment.e4a6b54d64330868.glsl">
+<meta id="web/shaders/cartridge-fragment" data-wosy-resource="./cartridge-fragment.8dd584a95a9cbe7f.glsl">
+<meta id="web/shaders/debris-fragment" data-wosy-resource="./debris-fragment.6ea69a6c533fdc1f.glsl">
+<meta id="web/shaders/debris-vertex" data-wosy-resource="./debris-vertex.e95e0d16f3b85215.glsl">
+<meta id="web/shaders/power-fragment" data-wosy-resource="./power-fragment.59b708123da01ca9.glsl">
 <main id="wosy-application">
 <section id="opening-status" aria-label="Wosy"><div class="wosy-loading-board">
 <p id="wosy-entry-kicker" class="visor-ax-only"></p><h1 id="wosy-entry-title">Wosy</h1>
 <p id="wosy-entry-description">A language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Preparing the station view…</p><p id="error" role="alert"></p>
 <a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a>
 <details id="opening-diagnostics"><summary>Technical details</summary>
-<p>Build: <code>main.2804d69c6e51f00f.wasm</code></p>
+<p>Build: <code>main.5fc706cfc07a4b0d.wasm</code></p>
 <p>Stopped at: <span id="opening-diag-stage">Loading the build</span></p>
 <p>Native API probe: <code id="opening-diag-api">not reached</code></p>
 <ul><li>requestPaint: <span id="opening-diag-paint">not checked</span></li>
@@ -779,4 +783,4 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
  <span>O₂ <output id="flight-oxygen">0</output> s</span>
 </aside><aside id="timing-panel" class="orbital-timing" hidden><output id="timing-readout"></output><button id="timing-start" type="button"></button><button id="timing-save" type="button" disabled></button></aside>
 </main>
-<script type="module" src="./browser.13ed539a30d10c1b.mjs" data-wasm="./main.2804d69c6e51f00f.wasm"></script>
+<script type="module" src="./browser.13ed539a30d10c1b.mjs" data-wasm="./main.5fc706cfc07a4b0d.wasm"></script>
