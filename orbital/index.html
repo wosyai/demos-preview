@@ -163,7 +163,7 @@ main[data-wosy-native-plaque="ready"]:is([data-wosy-session="ready"],[data-wosy-
 #opening-status{box-sizing:border-box;max-width:28rem;padding:clamp(1rem,5vw,2rem);border-radius:.6rem;background:#071722ed}
 #opening-status h1{margin:.25em 0;font-size:clamp(2rem,10vw,4.5rem);line-height:1;letter-spacing:-.06em}
 #opening-status p{margin:.65em 0}
-#opening-diagnostics{display:none;margin-top:.75rem;color:#c9c8c0;font-size:.82rem;overflow-wrap:anywhere}
+#opening-diagnostics{display:none;pointer-events:auto;margin-top:.75rem;color:#c9c8c0;font-size:.82rem;overflow-wrap:anywhere}
 html[data-wosy-opening="error"] #opening-diagnostics{display:block}
 #opening-status [role="alert"]:not(:empty){color:#ffd0a1}
 html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[role="alert"]{display:none}
@@ -721,7 +721,7 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
 <p id="wosy-entry-description">A language for agents.</p><p id="wosy-opening-status" role="status" aria-live="polite">Preparing the station view…</p><p id="error" role="alert"></p>
 <a href="https://github.com/wosyai/lang" target="_blank" rel="noopener">GitHub ↗</a>
 <details id="opening-diagnostics"><summary>Technical details</summary>
-<p>Build: <code>main.ac6c25b9d36c091a.wasm</code></p>
+<p>Build: <code>main.2804d69c6e51f00f.wasm</code></p>
 <p>Stopped at: <span id="opening-diag-stage">Loading the build</span></p>
 <p>Native API probe: <code id="opening-diag-api">not reached</code></p>
 <ul><li>requestPaint: <span id="opening-diag-paint">not checked</span></li>
@@ -779,4 +779,4 @@ html[data-wosy-opening="error"] #opening-status [role="status"]:not(:empty)+[rol
  <span>O₂ <output id="flight-oxygen">0</output> s</span>
 </aside><aside id="timing-panel" class="orbital-timing" hidden><output id="timing-readout"></output><button id="timing-start" type="button"></button><button id="timing-save" type="button" disabled></button></aside>
 </main>
-<script type="module" src="./browser.13ed539a30d10c1b.mjs" data-wasm="./main.ac6c25b9d36c091a.wasm"></script>
+<script type="module" src="./browser.13ed539a30d10c1b.mjs" data-wasm="./main.2804d69c6e51f00f.wasm"></script>
