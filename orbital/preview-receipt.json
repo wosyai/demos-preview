@@ -2784,7 +2784,7 @@
     },
     "index.html": {
       "bytes": 237842,
-      "sha256": "d232ead985db636930bebe9f542a1f147dcc48cfb3f38a5e42ba9cbfb1d72c1e",
+      "sha256": "12f9a545f8967b92e88df5d21e036e8c965bf98d42ccf343fa4f382b22bb53e8",
       "url": "index.html"
     },
     "kenney-apple-color.75baf74d9483a0fc.png": {
@@ -2952,10 +2952,10 @@
       "sha256": "06add17a0e22c5b83d874268882ff52cb2d448076a90db1deb6309e9edba7115",
       "url": "orbital-station-vertex.06add17a0e22c5b8.glsl"
     },
-    "orbital-stock-fragment.2e386643e49df819.glsl": {
-      "bytes": 39657,
-      "sha256": "2e386643e49df81977bbe8f3ba1813aa07cd059018f8dc97581f684f7d8bdee1",
-      "url": "orbital-stock-fragment.2e386643e49df819.glsl"
+    "orbital-stock-fragment.4167ffeecd2e7015.glsl": {
+      "bytes": 41892,
+      "sha256": "4167ffeecd2e70159592ab49862bb52da403edbce794a27613d9ac11431feaf0",
+      "url": "orbital-stock-fragment.4167ffeecd2e7015.glsl"
     },
     "orbital-stock-vertex.7fdbfe04932dbaee.glsl": {
       "bytes": 2498,
@@ -3118,10 +3118,10 @@
       "url": "zoom-status.css"
     }
   },
-  "inventory_sha256": "79ffb075a5dddc651e5822e3d8d148890886e4b9a58826b73618ecd4d15d3e64",
+  "inventory_sha256": "18f93a31b0341b66330014d4d13e47e083b8da82d9764b5dea6f0f74a75dd75a",
   "layout": "one-bridge",
   "opening_shell_sha256": "a6c07d55f7efdeafab0dc92f34f876886b9b7daf04a397a46e58de760691c92c",
-  "source_wosy": "a81d9e22daee5666408b8381d6e69a6d71981ffa",
+  "source_wosy": "5d033d26275102b49b8a4318bc97f2d49c223a4c",
   "validation": {
     "flight": "exact-package native simulation and rendering commands",
     "interactive_browser": "not performed",
