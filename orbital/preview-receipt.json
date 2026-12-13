@@ -2784,7 +2784,7 @@
     },
     "index.html": {
       "bytes": 237842,
-      "sha256": "192902c4159f40e6a74fe008310c540e4207f00be9b877837a9348c587473902",
+      "sha256": "b2027a19208571c586a203eb015763952d6439561a19045a942a92d2c001d097",
       "url": "index.html"
     },
     "kenney-apple-color.75baf74d9483a0fc.png": {
@@ -2812,10 +2812,10 @@
       "sha256": "a77b9fcd1a6549206d01f58d7b32d339133463bdd6f18fd9f0081e4a621223d0",
       "url": "kenney-apple.a77b9fcd1a654920.mesh"
     },
-    "main.af4e4a6c01b75e92.wasm": {
+    "main.8f308696ea14a57c.wasm": {
       "bytes": 578294,
-      "sha256": "af4e4a6c01b75e9214ea8af9c47990e5615c496e2eb5be46f576a87569137fd8",
-      "url": "main.af4e4a6c01b75e92.wasm"
+      "sha256": "8f308696ea14a57c66b31700010fb7ebea2a6bccfaddfadf0b233303a451e274",
+      "url": "main.8f308696ea14a57c.wasm"
     },
     "mission-copy.wasm": {
       "bytes": 27746,
@@ -2952,10 +2952,10 @@
       "sha256": "06add17a0e22c5b83d874268882ff52cb2d448076a90db1deb6309e9edba7115",
       "url": "orbital-station-vertex.06add17a0e22c5b8.glsl"
     },
-    "orbital-stock-fragment.77d5c2825b4c2c0d.glsl": {
-      "bytes": 38609,
-      "sha256": "77d5c2825b4c2c0d4650639caaf1c05e0a753806e5be3445a82429bcea2b76f7",
-      "url": "orbital-stock-fragment.77d5c2825b4c2c0d.glsl"
+    "orbital-stock-fragment.2e386643e49df819.glsl": {
+      "bytes": 39657,
+      "sha256": "2e386643e49df81977bbe8f3ba1813aa07cd059018f8dc97581f684f7d8bdee1",
+      "url": "orbital-stock-fragment.2e386643e49df819.glsl"
     },
     "orbital-stock-vertex.7fdbfe04932dbaee.glsl": {
       "bytes": 2498,
@@ -3027,10 +3027,10 @@
       "sha256": "749400f8408ad542d41a591895ed8406dd37c5867c731ee17b0fbf0ef31505a5",
       "url": "sky-vertex.glsl"
     },
-    "spacecraft-art.c6b70e46ab44b4ed.mesh": {
+    "spacecraft-art.aacd7617d9bb8b8b.mesh": {
       "bytes": 236260,
-      "sha256": "c6b70e46ab44b4ed007da4de84d34e938c5b30ab9b295a2dd02df994cec7b033",
-      "url": "spacecraft-art.c6b70e46ab44b4ed.mesh"
+      "sha256": "aacd7617d9bb8b8b9a068cc513402b1051bf3b29968abf6d9a649f6bcff7604b",
+      "url": "spacecraft-art.aacd7617d9bb8b8b.mesh"
     },
     "spacecraft.2bcdb569a7cc1dc6.wasm": {
       "bytes": 16119,
@@ -3118,10 +3118,10 @@
       "url": "zoom-status.css"
     }
   },
-  "inventory_sha256": "76c5eee4054a55c7fd97b94a7f445479fb41d1462be07ef5bf256c5b43c70c86",
+  "inventory_sha256": "5a5cca57c9d5f389bf9980bf826d67c4047cb101307e31c7d05832a56107a9b8",
   "layout": "one-bridge",
   "opening_shell_sha256": "a6c07d55f7efdeafab0dc92f34f876886b9b7daf04a397a46e58de760691c92c",
-  "source_wosy": "23c1cbf1dc5599a558ae3da70736d36aa8c7ea09",
+  "source_wosy": "82c539449a78a784b4790e8e8bff7bda71e849b2",
   "validation": {
     "flight": "exact-package native simulation and rendering commands",
     "interactive_browser": "not performed",
