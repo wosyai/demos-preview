@@ -1,0 +1,1 @@
+if(stationSun&&earthLighting.w>0.)diffuseFill=earthFill(N);

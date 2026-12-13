@@ -1,0 +1,16 @@
+main {
+ --ink-top:env(safe-area-inset-top,0px);--ink-right:env(safe-area-inset-right,0px);
+ --ink-bottom:env(safe-area-inset-bottom,0px);--ink-left:env(safe-area-inset-left,0px)
+}
+.network-visor>.visor-warning-label{margin-right:0}
+.visor-ax-only{
+ position:absolute!important;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;
+ white-space:nowrap;pointer-events:none
+}
+/* Keep live readable HUD text for assistive technology, but never paint an
+   HTML card, zoom toast or cursor on top of the active visor projection. */
+html[data-orbital-ink=visor] :is(#visor-instructions,#flight-instrument,#visor-zoom,#waypoint,#reticle,#controls,.network-visor){
+ width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important;
+ padding:0!important;margin:-1px!important;border:0!important;pointer-events:none!important;
+ background:none!important;box-shadow:none!important;text-shadow:none!important
+}

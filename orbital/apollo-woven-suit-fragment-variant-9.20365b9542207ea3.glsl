@@ -1,0 +1,1 @@
+if(stationSun&&earthLighting.w>0.)lit+=earthMetal(N,V,metal*.30);

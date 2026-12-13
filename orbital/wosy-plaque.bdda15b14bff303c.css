@@ -1,0 +1,2 @@
+/* Semantic keyboard and screen-reader access to the actual drawn plaque. */
+.plaque-semantic:not([hidden]){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;pointer-events:none}

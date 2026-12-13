@@ -1,7 +1,6 @@
 {
-  "binary_assets_source": "demos-preview@b669bc5c35099a201f9e2b51822cdb7068e7a63d and demos-preview@0a2b73b1dd077c9532a678b3a86debe7a8cd4490",
-  "compiler_sha256": "aef6a873b9d7191ff7bfe722eb52981d9b9a09658be923484142452ce4ac0c5c",
-  "compiler_source": "e905e4f0a448f71da57a8f9df7b735933d88d4da",
+  "binary_assets_source": "demos-preview@95670724bf27c2d193b0bf2cd0ea7def3f85f967",
+  "compiler_sha256": "dbc7719a893da093bc4e6d78a3e9695b4aa659fc4a062cb8401fb555ae64415f",
   "files": {
     "apollo-LICENSE": {
       "bytes": 7048,
@@ -43,10 +42,10 @@
       "sha256": "a398c74b704425fa71bfdc4cce4ce924282d5d7c9a805a4a59db2d0578c84029",
       "url": "apollo-original-elements.a398c74b704425fa.mesh"
     },
-    "apollo-original-fragment.b9984f7e40b70e3f.glsl": {
-      "bytes": 8748,
-      "sha256": "b9984f7e40b70e3f3b90c70b4220ea35a330965b4ecbc0b920d00a3b3cc2c121",
-      "url": "apollo-original-fragment.b9984f7e40b70e3f.glsl"
+    "apollo-original-fragment.45feb6f44e35058e.glsl": {
+      "bytes": 7748,
+      "sha256": "45feb6f44e35058e3495c426a248adda5dff317f41d995727113ecb5a25d44fa",
+      "url": "apollo-original-fragment.45feb6f44e35058e.glsl"
     },
     "apollo-original-plan.c4f4d9043360e7da.json": {
       "bytes": 1786,
@@ -103,6 +102,11 @@
       "sha256": "a63703f244dc184492333cb6e80bac65d2654005367062c7e4e558d716332d5a",
       "url": "apollo-original-texture-7.a63703f244dc1844.jpg"
     },
+    "apollo-original-unlit.a612ab33d0de9d54.glsl": {
+      "bytes": 5098,
+      "sha256": "a612ab33d0de9d54630fb38cd59029b705f039bbe13637a69b831b3cb5a4df7a",
+      "url": "apollo-original-unlit.a612ab33d0de9d54.glsl"
+    },
     "apollo-original-vertex.c8183e3c14ec3657.glsl": {
       "bytes": 1691,
       "sha256": "c8183e3c14ec3657f03a8f8201678fd8087cd01593095ec92deb127e2cb7bbde",
@@ -128,10 +132,10 @@
       "sha256": "9111408d24e1bd201552ec291e3439ff895ad10728100e501bff252b5d9fee7f",
       "url": "apollo-weighted-vertex.glsl"
     },
-    "browser.13ed539a30d10c1b.mjs": {
-      "bytes": 6111,
-      "sha256": "13ed539a30d10c1b3f4a0b7f78745210281bcf9221a42ead8447aa8c20436417",
-      "url": "browser.13ed539a30d10c1b.mjs"
+    "browser.46b7ea7bc280c272.mjs": {
+      "bytes": 7385,
+      "sha256": "46b7ea7bc280c272842e055dcaf22cfb976868ac69b19260e54d491aec9d1421",
+      "url": "browser.46b7ea7bc280c272.mjs"
     },
     "cargo-fascia.3a6057ae54d51fd3.jpg": {
       "bytes": 30644,
@@ -158,10 +162,20 @@
       "sha256": "6eec10ea4df1a37c1062edfbcb961ac24bbccf1d451ebd9749df48ebd6d31aea",
       "url": "cartridge-fragment.glsl"
     },
+    "cartridge-vertex.8665058c5b4f11d1.glsl": {
+      "bytes": 976,
+      "sha256": "8665058c5b4f11d15d7db0b48cf2ebe27493a092c9754a0f198a27ad8d4db6d1",
+      "url": "cartridge-vertex.8665058c5b4f11d1.glsl"
+    },
     "cartridge-vertex.glsl": {
       "bytes": 928,
       "sha256": "eef44d30dbe26687a89b4a53bc7d043e127e0272b75d309dd776a94c250f5b90",
       "url": "cartridge-vertex.glsl"
+    },
+    "contact_layout.6bc4273cd3fb58df.wasm": {
+      "bytes": 23410,
+      "sha256": "6bc4273cd3fb58df3ec135850ed704d6192fc9ea3c927cd1f50ce845097ab32d",
+      "url": "contact_layout.6bc4273cd3fb58df.wasm"
     },
     "debris-fragment.6ea69a6c533fdc1f.glsl": {
       "bytes": 886,
@@ -178,10 +192,10 @@
       "sha256": "b9e0ac098f874214c50d4b4ef8a005bae8d9ad3db1af17f8b9be8abb0848d089",
       "url": "debris-policy.wasm"
     },
-    "debris-vertex.e95e0d16f3b85215.glsl": {
-      "bytes": 743,
-      "sha256": "e95e0d16f3b8521552cac13ffd2374b1286decb25de8bf77b161e5f4cb58a1fa",
-      "url": "debris-vertex.e95e0d16f3b85215.glsl"
+    "debris-vertex.8af875860cd2e1e3.glsl": {
+      "bytes": 791,
+      "sha256": "8af875860cd2e1e3ed6a84287925fa3fbb552d515d01e719a8245639ae4f2f86",
+      "url": "debris-vertex.8af875860cd2e1e3.glsl"
     },
     "debris-vertex.glsl": {
       "bytes": 718,
@@ -2769,24 +2783,24 @@
       "url": "hull-service.29d8fa6d45b503f1.webp"
     },
     "index.html": {
-      "bytes": 80414,
-      "sha256": "4fc96cd4afe50b75feece9c8cd9549bb65e7d9f2f9fc31146e325448b9dc134c",
+      "bytes": 237842,
+      "sha256": "192902c4159f40e6a74fe008310c540e4207f00be9b877837a9348c587473902",
       "url": "index.html"
     },
-    "kenney-apple-color.b927635e67400aea.png": {
-      "bytes": 41274,
-      "sha256": "b927635e67400aeaa14172bec8fd9f90e93ad54aa50afb150785f47f9531e850",
-      "url": "kenney-apple-color.b927635e67400aea.png"
+    "kenney-apple-color.75baf74d9483a0fc.png": {
+      "bytes": 10715,
+      "sha256": "75baf74d9483a0fc56ac21ceba346fbe16fc24a2a1bf0524c53e6bbe802e1153",
+      "url": "kenney-apple-color.75baf74d9483a0fc.png"
     },
-    "kenney-apple-fragment.c62118e01d1aa154.glsl": {
-      "bytes": 1366,
-      "sha256": "c62118e01d1aa15470976f75590b9c358106e05a4dce2a337c9629abf8332b1b",
-      "url": "kenney-apple-fragment.c62118e01d1aa154.glsl"
+    "kenney-apple-fragment.7eb4933771454efc.glsl": {
+      "bytes": 588,
+      "sha256": "7eb4933771454efc686d2fc0a7dacaa87ce90281c88be67cd0ade37f31a149b4",
+      "url": "kenney-apple-fragment.7eb4933771454efc.glsl"
     },
-    "kenney-apple-vertex.6077417e2d65d682.glsl": {
-      "bytes": 985,
-      "sha256": "6077417e2d65d6827fcb00e62fb56a8914986b1cb3db6f23c03a2e07d66ed3da",
-      "url": "kenney-apple-vertex.6077417e2d65d682.glsl"
+    "kenney-apple-vertex.6d90e1b7360e0a6e.glsl": {
+      "bytes": 962,
+      "sha256": "6d90e1b7360e0a6e3080ba69c5957b55921ce2e6148dd2f26c10e82cfe6bd3ce",
+      "url": "kenney-apple-vertex.6d90e1b7360e0a6e.glsl"
     },
     "kenney-apple.80617eb699d267f4.glb": {
       "bytes": 25120,
@@ -2798,10 +2812,10 @@
       "sha256": "a77b9fcd1a6549206d01f58d7b32d339133463bdd6f18fd9f0081e4a621223d0",
       "url": "kenney-apple.a77b9fcd1a654920.mesh"
     },
-    "main.5fc706cfc07a4b0d.wasm": {
-      "bytes": 511258,
-      "sha256": "5fc706cfc07a4b0d5d08fa36e103bc2f39b7c973aa80cbf4f02668cee901e388",
-      "url": "main.5fc706cfc07a4b0d.wasm"
+    "main.af4e4a6c01b75e92.wasm": {
+      "bytes": 578294,
+      "sha256": "af4e4a6c01b75e9214ea8af9c47990e5615c496e2eb5be46f576a87569137fd8",
+      "url": "main.af4e4a6c01b75e92.wasm"
     },
     "mission-copy.wasm": {
       "bytes": 27746,
@@ -2938,10 +2952,10 @@
       "sha256": "06add17a0e22c5b83d874268882ff52cb2d448076a90db1deb6309e9edba7115",
       "url": "orbital-station-vertex.06add17a0e22c5b8.glsl"
     },
-    "orbital-stock-fragment.b2f471399070c431.glsl": {
-      "bytes": 39298,
-      "sha256": "b2f471399070c431df2e49a5fc5a68223d9dda2a4ffe855eac6064731929e6e0",
-      "url": "orbital-stock-fragment.b2f471399070c431.glsl"
+    "orbital-stock-fragment.77d5c2825b4c2c0d.glsl": {
+      "bytes": 38609,
+      "sha256": "77d5c2825b4c2c0d4650639caaf1c05e0a753806e5be3445a82429bcea2b76f7",
+      "url": "orbital-stock-fragment.77d5c2825b4c2c0d.glsl"
     },
     "orbital-stock-vertex.7fdbfe04932dbaee.glsl": {
       "bytes": 2498,
@@ -2963,6 +2977,11 @@
       "sha256": "d7d850af70505dde68def6d8e1b03ecff83dca9f5180f3d40da8c82eb1f7a18b",
       "url": "power-fragment.glsl"
     },
+    "power-vertex.f989c65f91f7e801.glsl": {
+      "bytes": 631,
+      "sha256": "f989c65f91f7e801724ef400eca9b88d50154790e19469e2048f3c24da5352b5",
+      "url": "power-vertex.f989c65f91f7e801.glsl"
+    },
     "power-vertex.glsl": {
       "bytes": 583,
       "sha256": "067c1d42b7a8858f141d19a817e7008a111ea23f36d18db9f7ec63e3bfd022a9",
@@ -2978,6 +2997,21 @@
       "sha256": "f4fc5fd5bf75ed8e215b1230902a01ef19caefd095e8763523fdc31c85cb42ca",
       "url": "pressure-skin.jpg"
     },
+    "procedural-rigid-elements.31eca497def29ef8.mesh": {
+      "bytes": 269136,
+      "sha256": "31eca497def29ef839bb0753a17b9874abd9399a2f6ac7376870df171fadf594",
+      "url": "procedural-rigid-elements.31eca497def29ef8.mesh"
+    },
+    "procedural-rigid.79e8a6b4577fad86.json": {
+      "bytes": 110,
+      "sha256": "79e8a6b4577fad86a85d687a3559e401c4a6b1965fd028b2a0e61e634a5aeda1",
+      "url": "procedural-rigid.79e8a6b4577fad86.json"
+    },
+    "procedural-rigid.812623a325eedb02.mesh": {
+      "bytes": 588022,
+      "sha256": "812623a325eedb02cc692c10c0451e0cad130ef39fb07d7d3c115498ca5de8b2",
+      "url": "procedural-rigid.812623a325eedb02.mesh"
+    },
     "relay-debris.d177323c7df79a78.mesh": {
       "bytes": 126712,
       "sha256": "d177323c7df79a7801dd007e1377ed026394629716fa24070aa3f28f8934891d",
@@ -2992,6 +3026,16 @@
       "bytes": 130,
       "sha256": "749400f8408ad542d41a591895ed8406dd37c5867c731ee17b0fbf0ef31505a5",
       "url": "sky-vertex.glsl"
+    },
+    "spacecraft-art.c6b70e46ab44b4ed.mesh": {
+      "bytes": 236260,
+      "sha256": "c6b70e46ab44b4ed007da4de84d34e938c5b30ab9b295a2dd02df994cec7b033",
+      "url": "spacecraft-art.c6b70e46ab44b4ed.mesh"
+    },
+    "spacecraft.2bcdb569a7cc1dc6.wasm": {
+      "bytes": 16119,
+      "sha256": "2bcdb569a7cc1dc634e939c50ceb471a66b312e38f6d27d1b4769a38a8664cfd",
+      "url": "spacecraft.2bcdb569a7cc1dc6.wasm"
     },
     "station-fragment-shadow-packed-v1.glsl": {
       "bytes": 4987,
@@ -3074,17 +3118,14 @@
       "url": "zoom-status.css"
     }
   },
-  "inventory_sha256": "bcd8f31b0bd7c0247a2c5aae7f8afc36b548c8219b0b05a36fe1e10d6d4ebee8",
+  "inventory_sha256": "76c5eee4054a55c7fd97b94a7f445479fb41d1462be07ef5bf256c5b43c70c86",
   "layout": "one-bridge",
-  "source_wosy": "6a3471068f9a9ee5b67d935f206baff8cb9dfdea",
+  "opening_shell_sha256": "a6c07d55f7efdeafab0dc92f34f876886b9b7daf04a397a46e58de760691c92c",
+  "source_wosy": "23c1cbf1dc5599a558ae3da70736d36aa8c7ea09",
   "validation": {
-    "chalk_art": "Verified the original plaque recipe's 8 s deadline separately for both fonts and image decode. Each late response is ignored, signals plaque-art exactly once and never enters native paint. The subsequent native paint lifetime is separate (4 s).",
-    "flight": "Packaged WOSY and WASM driven by the registered input path through projected plaque press, ignition, Kestrel, Cooling, Relay and Power to All stations restored using a modeled DOM, query responses and WebGL; not a physical Android or real-browser hit-test qualification.",
-    "interactive_browser": "Linux cloud Chromium on the prior live package did not have working WebGL2 or inspectable native HTML-in-Canvas methods. No physical Android qualification or full visual equivalence claim.",
-    "materials": "Three satellite meshes at seven views in EGL, twenty small-object readbacks and three Apollo poses. The complete modeled mission loads all four modified component shaders from digest URLs. Legacy GLSL URLs retain the exact historical bytes. No physical mobile timing claim.",
-    "opening": "exact shipped entry on modeled portrait DOM/WebGL: branded open requires original HTML-in-Canvas; native sizing/capture/three and six argument uploads with explicit drawable activation and local failure diagnostics, native paint, depth, projected press, ignition, playing and touch camera; explicit detached route allows flight without plaque; unsupported WebGL stays unavailable",
-    "static_transport": "Same original selecting-state aside, copy, same-URL reload link, 12s delayed CSS and no JS dependency. Unchanged opening markup except material resource pins and main WASM; the local Chromium launcher has no browser binary, so no timed real browser assertion is claimed.",
-    "visor": "exact visor GLSL rendered on Linux EGL/GLES in portrait and landscape; exact original visor WOSY atlas policy linked through modern application",
-    "visual": "Actual product entry checks original pause/resume, pause-gated transfer between internal/external cameras, and hardware Full shadow, all 13 station material layers (10 manual mips for three layers), five material availability bits, four mip levels for Earth residency, and hot engine-driven reentry producing 1536 vertices per plasma draw. Original Apollo native draw partitions, eight source sRGB textures, pressure-glove masks and registered first-person visor pass tested. The exact original and restored engine and pose solver agree on the first handrail frame and three byte-identical pose palettes for equivalent logical input. The suit palette and textures render distinctly across three actual GLES framebuffers. Actual GLES links the sky/reentry/scene/suit shaders; portrait/landscape non-flat sky readback differs across front/back/roll/classic."
+    "flight": "exact-package native simulation and rendering commands",
+    "interactive_browser": "not performed",
+    "opening": "exact-package import preflight and portrait startup through the shipped entry (modeled DOM/WebGL)",
+    "visor": "native curved visor composition and separate EGL rendering"
   }
 }
